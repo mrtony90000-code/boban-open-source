@@ -1,0 +1,20 @@
+.workspace-reset-entry { border: 0; background: none; color: #c56a63; font: inherit; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; padding: 10px 0 2px; cursor: pointer; }
+.workspace-reset-entry:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.workspace-reset-backdrop { position: fixed; inset: 0; z-index: 140; background: rgb(12 17 27 / 58%); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.workspace-reset-dialog { width: min(100%, 520px); max-height: calc(100dvh - 40px); overflow-y: auto; border: 1px solid var(--line, #dedee4); border-radius: 18px; padding: 28px; background: var(--card, #fff); color: var(--ink, #222); box-shadow: 0 16px 64px rgb(0 0 0 / 20%); outline: none; }
+.workspace-reset-dialog h2 { margin: 0 0 18px; font-size: 21px; }
+.workspace-reset-dialog p, .workspace-reset-dialog li { font-size: 14px; line-height: 1.75; }
+.workspace-reset-dialog ul { max-height: 150px; overflow: auto; padding-left: 22px; }
+.workspace-reset-preserved { padding: 12px 14px; background: var(--bg, #f3f4f7); border-radius: 10px; }
+.workspace-reset-error { color: #b23f36; }
+.workspace-reset-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.workspace-reset-confirm { background: #a84037; color: white; border-color: #a84037; }
+@media (max-width: 480px) { .workspace-reset-backdrop { padding: 12px; } .workspace-reset-dialog { padding: 22px 18px; max-height: calc(100dvh - 24px); } }
+/* 的「更多」样式在 design-tokens.css（它在 design.css 之后加载，才能压过 design.css 里的定位规则）。 */
+
+/* 入口挪到页面最底部；左下角平时什么都不显示，只在清空进行中显示「查看进度」。 */
+.workspace-reset-control:not(:has(button, .workspace-reset-backdrop)) { display: none; }
+.workspace-reset-bottom { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 32px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); }
+.workspace-reset-bottom .workspace-reset-entry { color: var(--danger); background: transparent; border: 1px solid var(--line); min-height: var(--touch-min, 40px); }
+.workspace-reset-bottom small { font-size: var(--fs-12); color: var(--muted); }
+.mm-reset { margin: 16px 16px 8px; }

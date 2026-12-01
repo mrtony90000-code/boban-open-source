@@ -1,0 +1,19 @@
+/* 「更新日志」：弹窗、帮助按钮上的小红点、菜单里的「新」字。只用 design-tokens.css 的变量。 */
+.bb-changelog-day { margin: 0 0 16px; }
+.bb-changelog-day h3 { font-size: var(--fs-16); margin: 0 0 8px; color: var(--ink); }
+.bb-changelog-day ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.bb-changelog-day li { display: flex; align-items: flex-start; gap: 8px; font-size: var(--fs-14); line-height: 1.7; color: var(--ink-2); }
+.bb-changelog-tag { flex: none; min-width: 4.5em; text-align: center; box-sizing: border-box; margin-top: 2px; padding: 0 8px; border-radius: 999px; font-size: var(--fs-12); line-height: 22px; border: 1px solid; }
+.bb-changelog-new { color: var(--ok-ink); background: var(--ok-bg); border-color: var(--ok-line); }
+.bb-changelog-better { color: var(--info-ink); background: var(--info-bg); border-color: var(--info-bg); }
+.bb-changelog-fix { color: var(--attention-ink); background: var(--attention-bg); border-color: var(--attention-line); }
+.bb-changelog-text { min-width: 0; }
+.bb-changelog-empty { color: var(--muted); font-size: var(--fs-14); margin: 8px 0; }
+
+/* 帮助按钮右上角的小红点：没看过的新内容才有，打开日志后消失；自己陪跑时不显示（App 里控制）。 */
+.tg-help > summary { position: relative; }
+.bb-new-dot { position: absolute; top: 4px; right: 4px; width: 8px; height: 8px; border-radius: 50%; background: var(--danger); box-shadow: 0 0 0 2px var(--surface); pointer-events: none; }
+/* 手机底部「我的」：红点贴在图标右上角。 */
+.nav .nav-me { position: relative; }
+.bb-new-dot-tab { top: 6px; right: calc(50% - 16px); }
+.bb-new-badge { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 999px; font-size: var(--fs-12); line-height: 18px; color: var(--danger-ink); background: var(--danger-bg); vertical-align: 1px; }

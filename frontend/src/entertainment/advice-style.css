@@ -1,0 +1,7 @@
+/* 陪跑设置里的「建议风格」输入框。 */
+.live-style-setting { display: flex; flex-direction: column; gap: 4px; }
+.live-style-setting label { font-weight: 600; }
+.live-style-row { display: flex; gap: 8px; }
+.live-style-row input { flex: 1; min-width: 0; min-height: 40px; padding: 6px 10px; border: 1px solid var(--line, #ddd); border-radius: 8px; font: inherit; background: var(--surface, #fff); color: inherit; }
+.live-style-row .btn { min-height: 40px; white-space: nowrap; }
+.live-style-setting small { color: var(--muted); font-size: var(--fs-12); }

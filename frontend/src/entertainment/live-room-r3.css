@@ -1,0 +1,118 @@
+/* R3 线 2（陪跑页）：只用 design-tokens 的变量。 */
+
+/* L-1: one fixed-height slot for every notice above the stage. The first notice shows; the rest
+   fold behind 「还有 N 条」 and, when opened, lie over the page — the stage never moves. */
+.live-workspace { --live-slot-h: 52px; }
+/* above the stage (its highest layer is the sticky controls at 12) but below the topbar (15),
+   whose help and account menus drop over this slot; 30 covered them. */
+.live-workspace .live-slot { position: relative; flex: none; height: var(--live-slot-h); z-index: 14; }
+.live-workspace .live-slot > .live-status-stack { position: absolute; top: 0; left: 0; right: 0; max-height: var(--live-slot-h); overflow: hidden; display: flex; flex-direction: column; gap: var(--sp-2); border-radius: var(--radius); }
+.live-workspace .live-slot[data-count] > .live-status-stack { background: var(--surface); }
+.live-workspace .live-slot.open > .live-status-stack { max-height: min(70vh, 560px); overflow: auto; padding: var(--sp-2); box-shadow: var(--shadow); border: 1px solid var(--line); }
+.live-workspace .live-slot-item > * { margin: 0; }
+.live-workspace .live-slot:not(.open) .live-slot-item:first-child > .card,
+.live-workspace .live-slot:not(.open) .live-slot-item:first-child > .alert { height: var(--live-slot-h); box-sizing: border-box; display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; gap: var(--sp-3); padding: var(--sp-2) var(--sp-3); }
+.live-workspace .live-slot:not(.open) .live-slot-item:first-child > .card > div { display: flex; align-items: baseline; gap: var(--sp-2); min-width: 0; flex: 1; overflow: hidden; }
+.live-workspace .live-slot:not(.open) .live-slot-item:first-child h3 { margin: 0; white-space: nowrap; font-size: var(--fs-16); max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.live-workspace .live-slot:not(.open) .live-slot-item:first-child p,
+.live-workspace .live-slot:not(.open) .live-slot-item:first-child .alert > span { margin: 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.live-workspace .live-slot:not(.open) .live-slot-item:first-child .btn { flex: none; white-space: nowrap; }
+/* Status notices (sound / 弹幕 / picture / service / portrait) fold to one row too: title, one line of body, actions on the right. */
+.live-workspace .live-slot:not(.open) .live-slot-item:first-child .bb-status { height: var(--live-slot-h); box-sizing: border-box; margin: 0; padding: var(--sp-1) var(--sp-3); display: flex; align-items: center; gap: var(--sp-2); }
+.live-workspace .live-slot:not(.open) .live-slot-item:first-child .bb-status-body { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--sp-2); min-width: 0; flex: 1; }
+.live-workspace .live-slot:not(.open) .live-slot-item:first-child .bb-status { min-width: 0; }
+.live-workspace .live-slot:not(.open) .live-slot-item:first-child .bb-status-body h4 { margin: 0; white-space: nowrap; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.live-workspace .live-slot:not(.open) .live-slot-item:first-child .bb-status-body p { margin: 0; min-width: 0; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.live-workspace .live-slot:not(.open) .live-slot-item:first-child .live-channel-notice-actions,
+.live-workspace .live-slot:not(.open) .live-slot-item:first-child .bb-status-body > .bb-notice-btn { flex: none; flex-wrap: nowrap; margin-left: auto; }
+.live-workspace .live-slot[data-count]:not([data-count="1"]):not(.open) > .live-status-stack { right: 96px; }
+.live-workspace .live-slot-more { position: absolute; right: 0; top: 50%; transform: translateY(-50%); min-height: 36px; padding: 0 var(--sp-3); border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font-size: var(--fs-12); cursor: pointer; z-index: 2; }
+.live-workspace .live-slot.open .live-slot-more { top: auto; bottom: auto; transform: none; top: var(--sp-2); right: var(--sp-2); }
+@media (max-width: 760px) {
+  .live-workspace { --live-slot-h: 60px; }
+  .live-workspace .live-slot:not(.open) .live-slot-item:first-child > .card > div { flex-direction: column; align-items: stretch; gap: 2px; }
+  .live-workspace .live-slot:not(.open) .live-slot-item:first-child h3 { font-size: var(--fs-14); }
+  .live-workspace .live-slot:not(.open) .live-slot-item:first-child p { font-size: var(--fs-12); }
+  .live-workspace .live-slot[data-count]:not([data-count="1"]):not(.open) > .live-status-stack { right: 84px; }
+  /* Phone: the body line gives way so the title and 立即重连 / 知道了 always fit. */
+  .live-workspace .live-slot:not(.open) .live-slot-item:first-child .bb-status-body p { display: none; }
+  .live-workspace .live-slot:not(.open) .live-slot-item:first-child .bb-status-icon { display: none; }
+  /* Phone: the title takes what is left and ends in …; the buttons never leave the screen. */
+  .live-workspace .live-slot:not(.open) .live-slot-item:first-child .bb-status-body h4 { flex: 1 1 0; }
+  /* Phone: the end-of-session banner keeps its title (ending in …) and the whole button in one row. */
+  .live-workspace .live-slot:not(.open) .live-slot-item:first-child > .live-review-banner > div p { display: none; }
+  .live-workspace .live-slot:not(.open) .live-slot-item:first-child > .live-review-banner .btn { min-height: 40px; padding: 0 var(--sp-3); }
+}
+
+/* L-1: the tablet lights row keeps its height before a session too. */
+.live-workspace .live-lights-row { min-height: 24px; }
+
+/* L-3: on phones each light keeps one character (弹 / 音 / 画); elsewhere the full name. */
+.live-light-short { display: none; }
+@media (max-width: 760px) {
+  .live-light .live-light-name { display: none; }
+  .live-light .live-light-short { display: inline; font-size: var(--fs-12); }
+}
+
+/* L-7: 「先不开始」 — present, but not a button that competes with 停止陪跑. */
+.live-undo-start { border: 0; background: none; padding: 0 var(--sp-1); color: inherit; opacity: .75; font-size: var(--fs-12); text-decoration: underline; cursor: pointer; white-space: nowrap; }
+.live-undo-start:disabled { cursor: default; opacity: .4; }
+
+/* L-8: the running sessions, each with 停止这场 / 去看看. */
+.live-limit { display: flex; flex-direction: column; gap: var(--sp-2); margin-top: var(--sp-2); }
+.live-limit-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
+.live-limit-list li { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); flex-wrap: wrap; padding: var(--sp-2) var(--sp-3); border: 1px solid var(--line); border-radius: var(--r-s); background: var(--surface); }
+.live-limit-who { display: flex; flex-direction: column; min-width: 0; }
+.live-limit-who small { color: var(--muted); font-size: var(--fs-12); }
+.live-limit-actions { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+.live-limit-done { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); flex-wrap: wrap; }
+.live-limit-empty, .live-limit-error, .live-limit-loading { margin: 0; font-size: var(--fs-14); }
+
+/* L-2: the room number sits under 详情 in the settings panel. */
+.live-room-details summary { cursor: pointer; color: var(--muted); font-size: var(--fs-12); }
+
+/* L-5: the one control left on the picture — sound on / off. */
+.live-workspace .video-stage { position: relative; }
+.live-workspace .video-stage .live-sound-toggle { position: absolute; right: var(--sp-2); bottom: var(--sp-2); z-index: 2; min-height: 32px; padding: 0 var(--sp-3); border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: var(--fs-12); cursor: pointer; opacity: .9; }
+/* L-5: no native player chrome (Safari drew its play bar over the picture). */
+.live-workspace .video-stage video::-webkit-media-controls { display: none !important; }
+.live-workspace .video-stage video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
+
+/* ⑨: 「节目桥段」 switch in 陪跑设置. */
+.live-bridge-setting { display: flex; flex-direction: column; gap: 2px; }
+.live-bridge-setting small { color: var(--muted); font-size: var(--fs-12); }
+
+/* 线 3a 后续：源流没有声音——收音这盏灯划掉（桌面「收音」、手机「音」），宽度不变，和普通「未开启」区分开。 */
+.live-light.is-noaudio .live-light-name, .live-light.is-noaudio .live-light-short { text-decoration: line-through; }
+
+/* Expanded slot: room above the notices for 「收起」, so it never covers their text. */
+.live-workspace .live-slot.open.has-more > .live-status-stack { padding-top: 48px; }
+@media (max-width: 760px) {
+  /* Phone: the login notice may wrap to two lines (the shared-login message is long). */
+  .live-workspace .live-slot:not(.open) .live-slot-item:first-child > .live-login-expired > span { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: var(--fs-12); line-height: 1.35; }
+  /* Phone: the no-sound notice shows the backend's sentence itself (it already starts with 「这场直播的拉流里没有声音」)
+     in up to two lines, next to 「知道了」; the short title would only repeat it. */
+  .live-workspace .live-slot:not(.open) .live-slot-item:first-child [data-channels="no-audio"] .bb-status-body { display: flex; flex-wrap: nowrap; align-items: center; }
+  .live-workspace .live-slot:not(.open) .live-slot-item:first-child [data-channels="no-audio"] .bb-status-body h4 { display: none; }
+  .live-workspace .live-slot:not(.open) .live-slot-item:first-child [data-channels="no-audio"] .bb-status-body p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; white-space: normal; overflow: hidden; flex: 1 1 0; min-width: 0; font-size: var(--fs-12); line-height: 1.35; }
+}
+/* a picture that stays one solid colour (voice-chat rooms) is covered with an explanation. */
+.live-workspace .video-stage .live-no-picture { z-index: 1; background: var(--stage); }
+/* A11：手机提示槽只有 60px，一行放不下的提示被截成「自己…」「可以先…」。
+   - 未开始的「自己还没开播？」：这条占槽时槽加高，文字在上（最多两行），按钮在下占满一行。
+     （手机上槽空着时本来就收成 0 高，开始陪跑时舞台本来就会移动，加高不破坏 L-1。）
+   - 试看那条：收起时只说「试看中 · 不影响对方」，旁边「说明」点开看全文（展开提示槽）。 */
+.tg-live-trial .tg-trial-short, .tg-live-trial .tg-trial-more { display: none; }
+@media (max-width: 760px) {
+  .live-workspace .live-slot:not(.open):has(> .live-status-stack > .live-slot-item:first-child > .tg-try-card) { --live-slot-h: 120px; }
+  .live-workspace .live-slot:not(.open) .live-slot-item:first-child > .tg-try-card { height: var(--live-slot-h); box-sizing: border-box; flex-direction: column; flex-wrap: nowrap; align-items: stretch; justify-content: center; gap: 6px; padding: 8px 12px; }
+  .live-workspace .live-slot:not(.open) .live-slot-item:first-child > .tg-try-card > div { flex: none; }
+  .live-workspace .live-slot:not(.open) .live-slot-item:first-child > .tg-try-card p { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.4; }
+  .live-workspace .live-slot:not(.open) .live-slot-item:first-child > .tg-try-card .btn { width: 100%; min-height: 40px; }
+  .live-workspace .live-slot:not(.open) .live-slot-item:first-child > .tg-live-trial .tg-trial-short { display: inline; }
+  .live-workspace .live-slot:not(.open) .live-slot-item:first-child > .tg-live-trial .tg-trial-full { display: none; }
+  .live-workspace .live-slot:not(.open) .live-slot-item:first-child > .tg-live-trial .tg-trial-more,
+  .live-workspace .live-slot.open[data-count="1"] .tg-live-trial .tg-trial-more { display: inline-flex; align-items: center; flex: none; margin-left: auto; min-height: 44px; padding: 0 8px; border: 0; background: transparent; color: var(--teal-d); font: inherit; font-size: var(--fs-14); cursor: pointer; }
+  .live-workspace .live-slot.open[data-count="1"] .tg-live-trial { display: flex; align-items: flex-start; gap: var(--sp-2); }
+  .live-workspace .live-slot.open[data-count="1"] .tg-live-trial > span { flex: 1 1 auto; min-width: 0; }
+}

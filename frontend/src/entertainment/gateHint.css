@@ -1,0 +1,23 @@
+.gate-hint{display:grid;gap:6px;padding:12px 16px;border-radius:12px;border:1px solid #f1d29b;background:#fff8ec;color:#5a3d00;font-size:15px;line-height:1.6}
+.gate-hint.info{border-color:#bfe3da;background:#f1fbf8;color:#1f4a43}
+.gate-hint>b{font-size:15px}
+.gate-hint ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.gate-hint li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.gate-hint li::before{content:"•";color:#c88400}
+.gate-hint.info li::before{color:#0b9e8f}
+.gate-jump{border:1px solid #0b9e8f;background:#fff;color:#08867a;border-radius:8px;padding:4px 12px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.gate-jump:hover{background:#e9f8f4}
+.ob-body .gate-hint{margin:18px auto 0;max-width:760px;text-align:left}
+.match-badge{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:#e4f7f3;color:#08867a;font-size:12px;font-weight:600;vertical-align:middle}
+.match-badge.weak{background:#eef3f6;color:#5f7380}
+.lookup-tip{font-size:14px;color:#5c706b}
+
+/* F14: three-step share illustration (我 → ⋯ → 分享主页). Neutral, compact, wraps at 390. */
+.share-steps{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;counter-reset:none}
+.share-steps li{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 8px;border:1px solid #e3eaef;border-radius:10px;background:#fff;text-align:center;min-width:0}
+.share-steps-key{display:flex;align-items:center;justify-content:center;min-width:44px;height:30px;padding:0 10px;border-radius:15px;background:#f1f5f8;color:#294151;font-size:13px;font-weight:600;white-space:nowrap}
+.share-steps small{font-size:12px;line-height:1.5;color:#5d7380;overflow-wrap:anywhere}
+.share-steps small b{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-right:4px;border-radius:50%;background:#294151;color:#fff;font-size:10px;font-weight:600;vertical-align:1px}
+@media(max-width:480px){.share-steps{grid-template-columns:1fr}.share-steps li{flex-direction:row;text-align:left;padding:8px 10px}}
+.share-steps-lead{margin:10px 0 0;font-size:13px;color:#4d5b64}
+.cand-unverified,.onboarding-dialog .ob-candidate-main em.cand-unverified,.onboarding-dialog .ob-candidate-main small em.cand-unverified{margin-left:4px;font-style:normal;font-size:11px!important;font-weight:400;color:#5f6b74!important;line-height:1}

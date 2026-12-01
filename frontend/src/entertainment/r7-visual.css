@@ -1,0 +1,45 @@
+/* 对比度和 1280×720 侧栏溢出。
+   只用 design-tokens.css 的变量（design-lint --strict 检查）。选择器前加 html body，盖过各页按需加载的样式表。
+   */
+
+/* 帮助菜单：陪跑中「新手引导」「找个主播试试」是禁用的，原来整项 .55 透明，说明小字只有 2.3:1（夜间 3.23:1）。
+   改成不透明、标题和说明都用 --muted（≥4.5:1）；不跟手、没有悬停底色，仍看得出点不了。 */
+html body .tg-menu button:disabled { opacity: 1; color: var(--muted); }
+html body .tg-menu button:disabled small { color: var(--muted); }
+
+/* A6 画像：「点开任意一部分查看细节」4.2:1、标签强度「很明显」3.9:1、「看看数据概况」4.4:1 → 换成达标的变量 */
+html body .pr-detail-title small { color: var(--muted); }
+html body .pr-chip em { color: var(--teal-d); }
+html body .pr-facts > summary { color: var(--teal-d); }
+
+/* 建议区里没有头像图的观众：首字底色换浅一档（沉底回复卡原来 3.45:1） */
+html body .advice-stage .avatar.av-warm { background: var(--av-warm-stage); }
+
+/* 1280×720 侧栏溢出约 84px，整页能上下滚
+   1) 侧栏底部给「重新开始 · 查看进度」留的 48px，只在它真的显示时才留（平时入口在页面底部，E7）；
+   2) 84px 窄侧栏里账号框原来横排，手机号被截断、「账号设置」竖着溢出到建议卡上：改成只留「账号设置」按钮，
+      手机号放进它的说明（读屏、悬停都能看到），和手机顶栏的「账号」一样；
+   3) 窗口矮（501–760）时导航项上下各收 4px；≤500 是手机横屏，归 mobile.css 的 B2 压缩，不碰。
+   窄侧栏从 761 宽起就有（≤760 换底栏），账号框那条从 761 起；侧栏底部让位那条只管 ≥901（≤900 时进度入口在右下角）。 */
+@media (min-width: 901px) {
+  html body .sidebar-foot { padding-bottom: 0; }
+  html body:has(.workspace-reset-control .workspace-reset-entry) .sidebar-foot { padding-bottom: var(--sp-7); }
+}
+@media (min-width: 901px) and (max-width: 1280px) {
+  /* 窄侧栏里「正在重新开始 · 查看进度」折成 3 行约 70px 高：多让 32px，
+     腾地方的办法是这时收起「资料存在你的账号下」说明卡（侧栏本来就满了，光加留白只会把整页撑高）。 */
+  html body:has(.workspace-reset-control .workspace-reset-entry) .sidebar-foot { padding-bottom: calc(var(--sp-7) + var(--sp-6)); }
+  html body:has(.workspace-reset-control .workspace-reset-entry) .sidebar .workspace-card { display: none; }
+}
+@media (min-width: 761px) and (max-width: 1280px) {
+  html body .sidebar .auth-account { justify-content: center; padding: var(--sp-1); }
+  html body .sidebar .auth-account-phone { display: none; }
+  html body .sidebar .auth-account-open { white-space: nowrap; padding: var(--sp-1) var(--sp-2); }
+}
+@media (min-width: 901px) and (max-width: 1280px) and (min-height: 501px) and (max-height: 760px) {
+  html body .sidebar .nav-item { padding-top: var(--sp-2); padding-bottom: var(--sp-2); }
+}
+
+/* 夜间模式「待点名」条上的「重点用户」：底色跟着变暗（--amber-l），字还是浅色模式的深绿，只有 2.46:1、几乎看不见。
+   夜间改用琥珀字（--attention-ink，夜间 #ffc56e，在 --amber-l 上约 9:1）。 */
+html body[data-route="live"][data-live-night] .key-user-tag { color: var(--attention-ink); }

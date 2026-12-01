@@ -1,0 +1,254 @@
+/* 手机适配（mobile-fit，，确认的方案）。
+   统一规则：手机 ≤760px（与全站现有最多的断点一致）；页面左右 16px；输入框 16px（iPhone 不自动放大）；
+   可点区域 ≥44px；底部固定元素让出 iPhone 底部横条（env(safe-area-inset-bottom)）。
+   本文件比各页面样式先加载（随 App 首包），所以选择器统一带 `html body` 前缀提高优先级；只许用 design-tokens 变量。
+   桌面（≥761px）只有 .nav-me 一条规则：隐藏。 */
+
+html body .nav .nav-me { display: none; }
+/* viewport-fit=cover 后，手机横屏（宽于 760px 走平板/桌面布局）左右要让出刘海和圆角；桌面上这些值都是 0。 */
+html body .shell { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+
+@media (max-width: 760px) {
+  /* ---------- 底部标签栏：首页 / 画像 / 陪跑 / 复盘 / 我的 ---------- */
+  html body .nav .nav-prep, html body .nav .nav-account { display: none; }
+  /* 还没有账号的新用户：账号接入仍占一个标签（此时没有首页）。 */
+  html body .nav.nav-no-accounts .nav-account { display: flex; }
+  html body .sidebar { padding-left: max(6px, env(safe-area-inset-left, 0px)); padding-right: max(6px, env(safe-area-inset-right, 0px)); }
+  html body .live-workspace .live-side-tabbar { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+  html body .nav .nav-me { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+  html body .nav .nav-item .nav-label { font-size: var(--fs-12); }
+  html body .nav .nav-item { min-height: 52px; }
+
+  /* ---------- G5 / MOB-08：播前准备、账号接入两页不在底部标签里，内容顶部一行「‹ 页名」 ---------- */
+  html body .m-page-title { display: flex; align-items: center; gap: 4px; margin: 0 0 8px; }
+  html body .m-page-title h2 { margin: 0; font-size: var(--fs-18); color: var(--ink); }
+  html body .m-page-back { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: -10px; padding: 0; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
+  html body .m-page-back .ic { width: 22px; height: 22px; transform: rotate(180deg); }
+
+  /* G9：手机没有侧栏，顶栏是 52px 起的自适应高度；加载条贴在顶栏下沿。 */
+  html body .page-loading-bar { left: 0; top: calc(52px + env(safe-area-inset-top, 0px)); }
+  /* ---------- 顶栏：只放当前主播（点一下切换）和助理；页面名由底部标签表示 ---------- */
+  html body .topbar { height: auto; min-height: 52px; padding: env(safe-area-inset-top, 0px) 12px 0; gap: 8px; }
+  html body .topbar .top-title, html body .topbar .auth-account-compact, html body .topbar .tg-help { display: none; }
+  html body .topbar .top-right { flex: 1 1 auto; min-width: 0; gap: 8px; }
+  html body .topbar .acct-switch { order: -1; flex: 1 1 auto; min-width: 0; }
+  html body .topbar .acct-chip { width: 100%; justify-content: flex-start; padding: 2px 10px 2px 2px; background: var(--on-deep-fill); border-color: var(--on-deep-line); }
+  html body .topbar .acct-name { display: block; flex: 1 1 auto; max-width: none; color: var(--on-deep); font-size: var(--fs-16); }
+  html body .topbar .acct-chip .chev { display: block; color: var(--on-deep-muted); }
+  html body .topbar .acct-switch-why { display: none; }
+  html body .topbar .top-cta { flex: none; display: flex; align-items: center; gap: 8px; }
+
+  /* 页面主操作（画像「去准备下一场」、播前「去开播 / 确认方案并开播」）改成底部固定按钮，在标签栏上方。 */
+  html body:not([data-route="live"]) .topbar .top-cta > .btn-primary {
+    position: fixed; z-index: 45; left: 16px; right: 16px; bottom: calc(66px + 10px + env(safe-area-inset-bottom, 0px));
+    min-height: 50px; margin: 0; justify-content: center; font-size: var(--fs-16); box-shadow: var(--e-3);
+  }
+  /* 播前准备：「去开播」留在顶栏（底部要放输入框），「边聊边存」只留小圆点。 */
+  html body .topbar .top-cta > .prep-head-actions { display: flex; align-items: center; gap: 6px; }
+  html body .topbar .top-cta > .prep-head-actions .prep-saved { font-size: 0; }
+  html body .topbar .top-cta > .prep-head-actions > .btn { min-height: 44px; padding: 0 12px; font-size: var(--fs-14); }
+  html body:has(.topbar .top-cta > .btn-primary):not([data-route="live"]) .main { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+  html body .topbar .top-right { flex-wrap: nowrap; }
+  html body .topbar .ast-head-btn.ast-head-mobile { background: var(--on-deep-fill); border-color: var(--on-deep-line); color: var(--on-deep); }
+  /* 复盘「重新整理复盘」是次要操作，留在顶栏，只露图标（读屏仍念全名）。 */
+  html body .topbar .top-cta > .btn-outline:not(.ast-head-btn) { width: 44px; min-width: 44px; min-height: 44px; padding: 0; justify-content: center; font-size: 0; background: var(--on-deep-fill); border-color: var(--on-deep-line); color: var(--on-deep); }
+  html body .topbar .top-cta > .btn-outline:not(.ast-head-btn) .ic { width: 20px; height: 20px; }
+
+  /* ---------- 「我的」底部弹层 ---------- */
+  .mm-backdrop { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; background: transparent; }
+  .mm-backdrop::before, .live-more-backdrop::before { content: ""; position: absolute; inset: 0; background: var(--brand-deep); opacity: .55; }
+  .mm-sheet, .live-more-sheet { position: relative; }
+  .mm-sheet { width: 100%; max-height: 88dvh; overflow-y: auto; overscroll-behavior: contain; background: var(--surface); border-radius: var(--r-l) var(--r-l) 0 0; padding: 8px 16px calc(16px + env(safe-area-inset-bottom, 0px)); box-shadow: var(--e-3); outline: none; }
+  .mm-grab { width: 40px; height: 5px; border-radius: 3px; background: var(--line); margin: 0 auto 6px; }
+  .mm-head { display: flex; align-items: center; justify-content: space-between; }
+  .mm-head h2 { margin: 0; font-size: var(--fs-18); color: var(--ink); }
+  .mm-close { width: 44px; height: 44px; border: 0; background: transparent; color: var(--ink-2); display: grid; place-items: center; }
+  .mm-close .ic { width: 20px; height: 20px; }
+  .mm-group { margin-top: 12px; border: 1px solid var(--line); border-radius: var(--r-m); padding: 0 12px; }
+  .mm-group h3 { margin: 10px 0 2px; font-size: var(--fs-12); color: var(--muted); font-weight: 600; }
+  .mm-row { width: 100%; min-height: 56px; display: flex; align-items: center; gap: 12px; padding: 8px 0; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink); text-align: left; font: inherit; cursor: pointer; }
+  .mm-group h3 + .mm-row { border-top: 0; }
+  .mm-row:disabled { color: var(--text-on-disabled); cursor: not-allowed; }
+  .mm-row > .ic { flex: none; width: 22px; height: 22px; color: var(--teal-d); }
+  .mm-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+  .mm-text b { font-size: var(--fs-16); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mm-text small { font-size: var(--fs-14); color: var(--muted); }
+  .mm-ava { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--ok-bg); color: var(--ok-ink); font-weight: 700; }
+  .mm-tag { flex: none; padding: 2px 8px; border-radius: 10px; background: var(--ok-bg); color: var(--ok-ink); font-size: var(--fs-12); font-weight: 600; }
+  .mm-chev { flex: none; width: 18px; height: 18px; color: var(--muted); }
+  .mm-add .mm-text b { color: var(--teal-d); }
+
+  /* ---------- 输入框 16px：iPhone Safari 遇到小于 16px 的输入框会自动放大整页 ---------- */
+  html body .ent-app-design input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  html body .ent-app-design select, html body .ent-app-design textarea,
+  html body input.input, html body textarea.input { font-size: 16px; }
+
+  /* ---------- 弹窗在手机上改成底部弹层 ---------- */
+  html body .backdrop { align-items: flex-end; padding: 0; }
+  html body .backdrop > .modal { width: 100%; max-width: none; max-height: 88dvh; border-radius: var(--r-l) var(--r-l) 0 0; padding: 20px 16px calc(16px + env(safe-area-inset-bottom, 0px)); }
+
+  /* ---------- 点击区 ≥44px ---------- */
+  html body .ent-app-design .pc-link, html body .ent-app-design .rv-link { min-height: 44px; display: inline-flex; align-items: center; padding-inline: 8px; }
+  html body .ent-app-design .tg-dot { width: 26px; height: 26px; min-height: 0; padding: 0; border-radius: 50%; flex: none; position: relative; }
+  html body .ent-app-design .tg-dot::after { content: ""; position: absolute; inset: -9px; }
+  html body .ent-app-design .live-info > summary, html body .ent-app-design details > summary { min-height: 44px; }
+  html body .ent-app-design input[type="checkbox"] { width: 22px; height: 22px; }
+  /* 旧控件（首页「添加账号」「看画像」、画像页文字按钮和下拉、播前快捷回答、
+     复盘场次下拉和勾选行、账号接入按钮），统一补到 44px 高；文字链接只加内边距，不改字号和排版。 */
+  html body .ent-app-design button.link, html body .ent-app-design .tonight-add, html body .ent-app-design .tonight-more { min-height: 44px; display: inline-flex; align-items: center; }
+  html body .ent-app-design .ops-quick button, html body .ent-app-design .pr-edit-toggle button { min-height: 44px; }
+  html body .ent-app-design .main select, html body .ent-app-design .main input.input { min-height: 44px; }
+  /* 单独一条：老内核不认 :not() 里的复杂选择器时只丢这一条。排除「带入下一场」（50px）和停止陪跑（48px）。 */
+  html body .ent-app-design .main .btn:not(.live-stop-btn):not(.rv-next-actions > .btn-primary) { min-height: 44px; }
+  html body .ent-app-design .rv-check { min-height: 44px; display: flex; align-items: center; }
+  html body .ent-app-design .main p a[href]:not(.btn), html body .ent-app-design .main li a[href]:not(.btn) { padding-block: 10px; }
+
+  /* ---------- 实时陪跑：顶部一行 + 底部只留陪跑标签（陪跑中隐藏 App 导航） ---------- */
+  html body[data-route="live"] .topbar { min-height: 48px; padding-inline: 4px 8px; }
+  html body[data-route="live"] .topbar .acct-switch, html body[data-route="live"] .topbar .ast-head-btn { display: none; }
+  html body[data-route="live"] .topbar .top-cta { flex: 1 1 auto; min-width: 0; }
+  html body[data-route="live"] .live-controls-phone { width: 100%; display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
+  html body[data-route="live"] .live-controls-phone .live-back-home { flex: none; width: 40px; min-width: 40px; padding: 0; border: 0; background: transparent; color: var(--on-deep); }
+  html body[data-route="live"] .live-controls-phone .live-back-home .ic { width: 22px; height: 22px; transform: scaleX(-1); }
+  html body[data-route="live"] .live-controls-phone .lpill { margin-left: auto; }
+  html body[data-route="live"] .live-controls-phone .live-more-trigger { flex: none; width: 44px; min-width: 44px; padding: 0; font-size: var(--fs-22); line-height: 1; color: var(--on-deep); background: var(--on-deep-fill); border-color: var(--on-deep-line); }
+  html body[data-route="live"][data-live-active] .sidebar { display: none; }
+  html body[data-route="live"][data-live-active] { --live-nav-h: 0px; }
+  html body[data-route="live"][data-live-active] .shell { padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px)); }
+  html body[data-route="live"][data-live-active] .live-workspace .live-side-tabbar { left: 0; right: 0; border-radius: 0; border-inline: 0; border-bottom: 0; padding-bottom: env(safe-area-inset-bottom, 0px); bottom: 0; }
+  html body[data-route="live"] .main { padding: 8px 12px 16px; }
+  /* 没有提示时不留提示条的空位，建议卡贴着顶部；有提示时照旧一行横条。 */
+  html body .live-workspace .live-slot:not([data-count]) { height: 0; }
+  html body .live-workspace { gap: 8px; }
+  /* 「为什么这样说」手机上也显示，照 规则默认展开、跟随上次选择（之前手机上整段隐藏）。 */
+  html body .live-workspace .advice-stage .advice-why { display: block; }
+  /* A−/A+、放大阅读在顶部「⋯」里。 */
+  html body .live-workspace .advice-stage .advice-tools .tool-btn.sq, html body .live-workspace .advice-stage .advice-tools .advice-read-btn { display: none; }
+  /* 「建议」标签：收起抽屉回到建议卡。 */
+  html body .live-workspace .live-side-tabs .live-tab-advice { font-weight: 700; }
+  /* 放大阅读：手机上不显示键盘提示。 */
+  html body [aria-label="建议放大阅读"] kbd { display: none; }
+  html body .live-workspace .reading-backdrop { padding: 0; }
+
+  /* 「⋯」菜单 */
+  .live-more-backdrop { position: fixed; inset: 0; z-index: 70; display: flex; align-items: flex-end; background: transparent; }
+  .live-more-sheet { width: 100%; max-height: 88dvh; overflow-y: auto; background: var(--surface); border-radius: var(--r-l) var(--r-l) 0 0; padding: 8px 16px calc(16px + env(safe-area-inset-bottom, 0px)); box-shadow: var(--e-3); }
+  .live-more-grab { width: 40px; height: 5px; border-radius: 3px; background: var(--line); margin: 0 auto 6px; }
+  .live-more-head { display: flex; align-items: center; justify-content: space-between; }
+  .live-more-head h2 { margin: 0; font-size: var(--fs-18); color: var(--ink); }
+  .live-more-row { width: 100%; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink); text-align: left; font: inherit; }
+  .live-more-head + .live-more-row { border-top: 0; }
+  .live-more-row > span:first-child { display: flex; flex-direction: column; min-width: 0; }
+  .live-more-row b { font-size: var(--fs-16); font-weight: 600; }
+  .live-more-row small { font-size: var(--fs-14); color: var(--muted); }
+  .live-more-row > .ic { flex: none; width: 20px; height: 20px; color: var(--teal-d); }
+  .live-more-row:disabled { color: var(--text-on-disabled); }
+  .live-more-scale { display: flex; gap: 8px; }
+  .live-more-scale .btn { min-width: 52px; min-height: 44px; font-weight: 700; }
+  .live-more-stop { display: grid; gap: 6px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .live-more-stop .live-stop-btn { width: 100%; min-height: 48px; margin: 0; justify-content: center; font-size: var(--fs-16); }
+  .live-more-stop small { font-size: var(--fs-14); color: var(--muted); text-align: center; }
+
+  /* 陪跑设置面板：底部弹层，盖在陪跑标签栏上面。 */
+  html body .live-workspace .live-settings-panel { position: fixed; z-index: 72; left: 0; right: 0; bottom: 0; top: auto; width: auto; max-width: none; max-height: 88dvh; overflow-y: auto; margin: 0; border-radius: var(--r-l) var(--r-l) 0 0; padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+
+  /* 建议卡：「为什么这样说」标题和正文挨着；「最近 N 条」更紧凑。 */
+  html body .live-workspace .advice-stage .advice-why p { margin-top: 0; }
+  html body .live-workspace .advice-stage .advice-recent { margin-top: 4px; }
+  /* 在线 / 均值：两格并排、字小一档。 */
+  html body .live-workspace .metric-row .metric { padding: 8px 12px; }
+  html body .live-workspace .metric-row .metric strong { font-size: var(--fs-22); }
+
+  /* ---------- 主播画像：去掉外框，只留一层卡片 ---------- */
+  html body .page-profile .persona-card { padding: 0; border: 0; background: transparent; box-shadow: none; }
+
+  /* ---------- 播前准备：先聊天，输入框固定在底部标签栏上方 ---------- */
+  html body .ops-prep { display: flex; flex-direction: column; gap: 12px; }
+  html body .ops-prep > .ops-chat { order: -1; }
+  /* 方案同步状态行排在对话卡之前（页面最上面）。 */
+  html body .ops-prep > .ops-syncbar { order: -2; }
+  /* 「今晚方案」五项清单默认收进入口（PrepPlanCells 的「看今晚方案」按钮），只留标题和进度一行。 */
+  html body .prep-plan .prep-cells[hidden] { display: none; }
+  html body .prep-plan .prep-jump { display: none; }
+  html body .prep-plan .prep-plan-toggle { min-height: 44px; margin-left: auto; }
+  /* 话筒 44px 见方，打字框占满剩下的宽度、最多长到 3 行。 */
+  html body .ent-app-design .ops-crow .btn.ops-mic { width: 44px; min-width: 44px; }
+  /* .ops-crow .input 的 14.5px 在手机上改回 16px（iPhone 聚焦不放大）。 */
+  html body .ent-app-design .ops-crow .input.ops-text { min-height: 44px; font-size: var(--fs-16); }
+  html body .ops-prep .ops-compose { position: sticky; bottom: calc(66px + env(safe-area-inset-bottom, 0px)); z-index: 5; background: var(--surface); }
+
+  /* ---------- 播后复盘：「带入下一场播前准备」浮在底部，滑到哪都点得到 ---------- */
+  html body .rv-next-actions > .btn-primary { position: fixed; z-index: 45; left: 16px; right: 16px; bottom: calc(66px + 10px + env(safe-area-inset-bottom, 0px)); min-height: 50px; justify-content: center; font-size: var(--fs-16); box-shadow: var(--e-3); }
+  html body:has(.rv-next-actions > .btn-primary)[data-route="review"] .main { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+  /* 各段按重要程度排（下一场怎么改 → 没接住的问题 → 高光与冷场 → 观众 → 送礼 → 建议用得怎么样），
+     收起时只留标题一行；「带入下一场」浮动按钮不随折叠隐藏。 */
+  html body .rv-grid { display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
+  html body .rv-grid > .rv-side { display: contents; }
+  html body .rv-grid .rv-questions { order: -1; }
+  html body .card[data-fold] .card-title { display: block; flex: 1 1 100%; width: 100%; margin: 0; font-size: var(--fs-18); }
+  html body .rv-fold { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 44px; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  html body .rv-fold-name { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+  html body .rv-fold-hint { flex: none; font-size: var(--fs-14); font-weight: 500; color: var(--teal-d); }
+  html body .rv-fold-hint::after { content: " ▾"; }
+  html body .card[data-fold="open"] .rv-fold-hint::after { content: " ▴"; }
+  html body .card[data-fold="closed"] { padding-block: 8px; }
+  html body .card[data-fold="closed"] > :not(h3):not(.card-head):not(.rv-next-actions):not(.rv-carry), html body .card[data-fold="closed"] > .card-head > :not(h3), html body .card[data-fold="closed"] > .rv-next-actions > :not(.btn-primary) { display: none; }
+
+  /* ---------- 陪跑画面小窗（默认打开，左下/右下，可收起） ---------- */
+  html body .live-workspace .live-stage-grid .live-aux .video-card.live-pip { position: fixed; z-index: 38; width: 88px; height: 156px; bottom: calc(60px + 12px + env(safe-area-inset-bottom, 0px)); margin: 0; padding: 0; overflow: hidden; border-radius: var(--r-m); border: 2px solid var(--surface); box-shadow: var(--e-3); background: var(--stage); touch-action: none; cursor: grab; }
+  html body .live-workspace .live-stage-grid .live-aux .video-card.live-pip-right { right: 10px; left: auto; }
+  html body .live-workspace .live-stage-grid .live-aux .video-card.live-pip-left { left: 10px; right: auto; }
+  html body .live-workspace .live-stage-grid .live-aux .video-card.live-pip-closed { display: none; }
+  html body .live-workspace .live-stage-grid .live-aux .video-card.live-pip .video-stage { display: block; width: 100%; height: 100%; max-height: none; aspect-ratio: auto; }
+  html body .live-workspace .live-stage-grid .live-aux .video-card.live-pip video { width: 100%; height: 100%; object-fit: cover; }
+  html body .live-workspace .live-stage-grid .live-aux .video-card.live-pip .v-overlay { font-size: var(--fs-12); }
+  html body .live-workspace .live-stage-grid .live-aux .video-card.live-pip .v-center strong { font-size: var(--fs-12); line-height: 1.4; }
+  html body .live-workspace .live-stage-grid .live-aux .video-card.live-pip .live-channel-error { display: none; }
+  html body .live-workspace .live-stage-grid .live-aux .video-card.live-pip .live-no-picture p { display: none; }
+  .live-pip-close { position: absolute; top: 2px; right: 2px; z-index: 2; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; display: grid; place-items: start end; color: var(--on-deep); cursor: pointer; }
+  .live-pip-close .ic { width: 22px; height: 22px; padding: 4px; border-radius: 50%; background: var(--brand-deep); }
+  .live-pip-tab { position: fixed; z-index: 38; bottom: calc(60px + 40px + env(safe-area-inset-bottom, 0px)); min-height: 44px; padding: 0 12px; border: 0; background: var(--brand-deep); color: var(--on-deep); font-size: var(--fs-14); font-weight: 600; box-shadow: var(--e-3); cursor: pointer; }
+  .live-pip-tab.live-pip-right { right: 0; border-radius: 22px 0 0 22px; }
+  .live-pip-tab.live-pip-left { left: 0; border-radius: 0 22px 22px 0; }
+  /* 小窗那一侧，建议卡下面的点名条和数据让出位置；页面底部留白，最后的内容能滚到小窗上方。 */
+  html body .live-workspace.has-pip-right .live-stage-col > .rollcall, html body .live-workspace.has-pip-right .live-aux > :not(.video-card) { margin-right: 96px; }
+  html body .live-workspace.has-pip-left .live-stage-col > .rollcall, html body .live-workspace.has-pip-left .live-aux > :not(.video-card) { margin-left: 96px; }
+  html body .live-workspace.has-pip { padding-bottom: 96px; }
+
+  /* 陪跑标签栏：五个标签加「助理」在 375 宽也排成一行。 */
+  html body .live-workspace .live-side-tabs button { flex: 1 1 0; min-width: 0; padding-inline: 2px; white-space: nowrap; font-size: var(--fs-14); }
+  html body .live-workspace .live-side-tabs button b { margin-left: 2px; }
+  html body .live-workspace .live-side-assistant { padding: 0 10px; }
+
+  /* 账号接入：输入框和「查询账号」上下排，提示文字不被截断。 */
+  html body .search-row { flex-direction: column; gap: 8px; }
+  html body .search-row .btn { width: 100%; height: 48px; }
+
+  /* 小窗避让：两边都会盖住「用上了 / 不合适」时暂时淡出，不能点。 */
+  html body .live-workspace .live-stage-grid .live-aux .video-card.live-pip.live-pip-dodge { opacity: 0; pointer-events: none; }
+}
+/* 很窄的手机（≤360px，如 320 宽）：小窗缩小。 */
+@media (max-width: 360px) {
+  html body .live-workspace .live-stage-grid .live-aux .video-card.live-pip { width: 64px; height: 114px; }
+  html body .live-workspace.has-pip-right .live-stage-col > .rollcall, html body .live-workspace.has-pip-right .live-aux > :not(.video-card) { margin-right: 72px; }
+  html body .live-workspace.has-pip-left .live-stage-col > .rollcall, html body .live-workspace.has-pip-left .live-aux > :not(.video-card) { margin-left: 72px; }
+}
+
+/* 手机横屏（宽 761–1099、高 ≤500，多数 iPhone 横过来是 812/844/932×375–430）。
+   原来走平板布局：顶栏两行约 104px、侧栏装不下又不能滚、陪跑页上面空着一截，内容只剩小半屏。
+   这里只压缩外框，不换成手机竖屏的底部标签布局（横屏底部再占 60px 更挤）。平板/桌面（高 >500）不受影响。 */
+@media (min-width: 761px) and (max-width: 1099px) and (max-height: 500px) and (orientation: landscape) {
+  html body .sidebar { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+  /* 只藏说明卡；侧栏底部的登录账号入口要留着（横屏顶栏没有精简版账号入口）。 */
+  html body .sidebar .brand, html body .sidebar .sidebar-foot .workspace-card { display: none; }
+  html body .nav { padding-top: max(6px, env(safe-area-inset-top, 0px)); gap: 2px; }
+  html body .nav .nav-item { min-height: 48px; padding-block: 4px; }
+  html body .nav .nav-item .nav-label { font-size: var(--fs-12); }
+  html body .topbar, html body[data-route="live"] .topbar { flex-wrap: nowrap; height: auto; min-height: 52px; padding-block: 4px; row-gap: 0; }
+  html body .topbar .top-title { display: none; }
+  html body .topbar .top-right, html body[data-route="live"] .top-right { flex: 1 1 auto; flex-wrap: nowrap; justify-content: flex-end; min-width: 0; gap: 8px; }
+  html body .topbar .tg-help .tg-help-label, html body .topbar .acct-switch-why { display: none; }
+  html body .live-workspace .live-slot:not([data-count]) { height: 0; }
+  html body .live-workspace .live-lights-row { margin: 0; }
+  html body .main { padding-top: 8px; }
+}

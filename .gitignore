@@ -1,0 +1,24 @@
+# secrets and local data
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.sqlite*
+*.db
+*.log
+.data/
+config/settings.json
+
+# tools and builds
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+node_modules/
+dist-entertainment/
+.DS_Store
+.claude/
+config/legal/
+config/my-*

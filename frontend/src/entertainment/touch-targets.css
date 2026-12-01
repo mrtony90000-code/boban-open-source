@@ -1,0 +1,44 @@
+/* G11 / MOB-19：手机上点击区补到 44×44（--touch-min）。
+   按实测尺寸调整；「先不开始」（G8）归实时陪跑线，不在这里。
+   回归检查：touch-targets.test.ts 逐条核对这里的选择器都还在、都给到 44px；
+   浏览器里整页扫一遍用 frontend/scripts/touch-target-audit.js（手机宽度下列出所有不到 44px 的可点元素）。
+   选择器前面加 html body，盖过各页自己的 min-height（它们大多是电脑尺寸）。 */
+@media (max-width: 767px) {
+  /* 助理面板头部：历史对话 / 新对话 / 收起（原来各 32×32 挨着），间距 8px */
+  html body .ast-head { gap: 8px; }
+  html body .ast-head .ast-icon { width: var(--touch-min); height: var(--touch-min); }
+  /* 助理快捷问题（原来高 35–37） */
+  html body .ast-chips button { min-height: var(--touch-min); }
+  /* 各页顶栏的助理圆按钮、陪跑页返回箭头（原来 40 宽） */
+  html body .topbar .btn.ast-head-btn.ast-head-mobile { width: var(--touch-min); min-width: var(--touch-min); height: var(--touch-min); }
+  html body[data-route="live"] .live-controls-phone .live-back-home { width: var(--touch-min); min-width: var(--touch-min); }
+  /* 陪跑：建议卡「要点 ▾」、小窗「开声音」、提示槽「还有 N 条」、停止后「查看本场复盘」 */
+  html body .advice-stage .flow-points-toggle { min-height: var(--touch-min); min-width: var(--touch-min); }
+  html body .live-workspace .video-stage .live-sound-toggle { min-height: var(--touch-min); }
+  html body .live-workspace .live-slot-more { min-height: var(--touch-min); }
+  html body .live-workspace .live-review-banner .btn { min-height: var(--touch-min); }
+  /* 陪跑设置：三个勾选行整行可点、「多 / 标准 / 少」；抽屉工具行「A+」 */
+  html body .live-workspace .live-settings-panel .live-check { min-height: var(--touch-min); display: flex; align-items: center; }
+  html body .live-workspace .live-density .chip-btn { min-width: var(--touch-min); }
+  html body .live-workspace .live-text-tools .chip-btn { min-width: var(--touch-min); }
+  /* 弹窗关闭 ×：欢迎 / 试看、教学视频、接入向导；欢迎「跳过」；教学视频「文字版步骤」 */
+  html body .tg-x, html body .dc-tutorial-close, html body .onboarding-dialog .ob-close { width: var(--touch-min); height: var(--touch-min); }
+  html body .tg-link { min-height: var(--touch-min); min-width: var(--touch-min); }
+  html body .dc-tutorial-steps summary { min-height: var(--touch-min); box-sizing: border-box; padding-block: 10px; }
+  /* 接入向导「先找个正在播的主播试试」（原来 144×19 的文字链） */
+  html body .onboarding-dialog .ob-try-others .ob-text-button { min-height: var(--touch-min); }
+  /* 首页「再看一次」（原来 107×32） */
+  html body .tonight-recheck { min-height: var(--touch-min); }
+  /* 助理回答下面的「下一步」按钮；画像「谁在看我」里的「打开作品」（浏览器整页扫描补的两处） */
+  html body .ast-next button { min-height: var(--touch-min); }
+  html body .pr-cite a { display: inline-flex; align-items: center; min-height: var(--touch-min); min-width: var(--touch-min); }
+  /* 播前：今晚方案展开后的小项（原来高 32）、话术包分类（原来高 36） */
+  html body .tc-chip, html body .pill-btn { min-height: var(--touch-min); }
+  /* 陪跑页「大字跟随」（原来 38 宽）、「人气统计说明」（24 宽）、
+     陪跑设置「打开真实直播间 ↗」（22 高的文字链）、提示条「收起这条提示」（36 高）、键盘才看得到的「跳到正文」（38 高） */
+  html body .advice-stage .advice-tools .advice-big-btn { min-width: var(--touch-min); min-height: var(--touch-min); }
+  html body .live-workspace .metric-info > summary { min-width: var(--touch-min); min-height: var(--touch-min); display: inline-flex; align-items: center; justify-content: center; }
+  html body .live-room-identity a[href] { display: inline-flex; align-items: center; min-height: var(--touch-min); }
+  html body .live-workspace .live-channel-notice-actions .bb-notice-btn { min-height: var(--touch-min); }
+  html body .skip-link { min-height: var(--touch-min); display: inline-flex; align-items: center; }
+}

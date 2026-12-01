@@ -1,0 +1,1156 @@
+{
+ "version": "1.0",
+ "name": "播伴AI平台规则事实表",
+ "built": "2026-12-01",
+ "review_days": 30,
+ "about": "平台玩法说明。source_type=official 来自官方页面并附链接；source_type=teacher 来自公开视频整理，不是官方规则，可能已经过时。过了 review_by 的条目需要重新核对。",
+ "topics": [
+  "PK计分",
+  "双倍与加成",
+  "PK道具",
+  "约定玩法",
+  "PK术语",
+  "PK惩罚",
+  "PK段位",
+  "PK次数",
+  "多人PK与连线",
+  "功能互斥",
+  "福袋红包",
+  "心愿单",
+  "展馆",
+  "粉丝团",
+  "人气票",
+  "赛事",
+  "礼物展示",
+  "打赏规范"
+ ],
+ "count": 47,
+ "facts": [
+  {
+   "id": "PF-001",
+   "topic": "PK计分",
+   "platform": "快手",
+   "fact": "快手连麦对战5分钟，有效点赞和礼物合计分高的一方赢",
+   "source_type": "official",
+   "source": {
+    "title": "快手《直播连麦对战如何分出胜负》",
+    "url": "https://www.kuaishou.com/help/feedback/2696"
+   },
+   "verified_at": "2026-11-07",
+   "review_by": "2026-12-07",
+   "supersedes": null,
+   "scenes": [
+    "pk_start",
+    "pk_battle",
+    "pk_zero",
+    "pk_ahead",
+    "pk_behind",
+    "pk_close",
+    "pk_final",
+    "pk_talk",
+    "pk_punish",
+    "pk_win",
+    "pk_lose",
+    "pk_draw",
+    "pk_end"
+   ],
+   "keywords": [
+    "快手PK",
+    "计分",
+    "点赞",
+    "几分钟"
+   ]
+  },
+  {
+   "id": "PF-002",
+   "topic": "PK计分",
+   "platform": "快手",
+   "fact": "快手PK计分：1个有效点赞记1分，礼物每1快币记3分，点赞也算分",
+   "source_type": "official",
+   "source": {
+    "title": "快手《直播连麦对战如何分出胜负》",
+    "url": "https://www.kuaishou.com/help/feedback/2696"
+   },
+   "verified_at": "2026-11-07",
+   "review_by": "2026-12-07",
+   "supersedes": null,
+   "scenes": [
+    "pk_start",
+    "pk_battle",
+    "pk_zero",
+    "pk_ahead",
+    "pk_behind",
+    "pk_close",
+    "pk_final",
+    "pk_talk"
+   ],
+   "keywords": [
+    "点赞",
+    "快币",
+    "计分",
+    "点赞算分"
+   ]
+  },
+  {
+   "id": "PF-003",
+   "topic": "PK计分",
+   "platform": "抖音",
+   "fact": "抖音PK按双方收到的礼物计分（俗称票/音浪），点赞、弹幕、分享只带热度，不算PK分；比分看PK血条",
+   "source_type": "teacher",
+   "source": {
+    "title": "运营类公开视频整理（非官方）"
+   },
+   "verified_at": "2026-11-07",
+   "review_by": "2026-12-07",
+   "supersedes": null,
+   "scenes": [
+    "pk_start",
+    "pk_battle",
+    "pk_zero",
+    "pk_ahead",
+    "pk_behind",
+    "pk_close",
+    "pk_final",
+    "pk_talk"
+   ],
+   "keywords": [
+    "计分",
+    "音浪",
+    "票",
+    "抖币",
+    "血条"
+   ]
+  },
+  {
+   "id": "PF-004",
+   "topic": "PK计分",
+   "platform": "抖音",
+   "fact": "抖音PK默认5分钟，发起时可以改成其他时长",
+   "source_type": "teacher",
+   "source": {
+    "title": "运营类公开视频整理（非官方）"
+   },
+   "verified_at": "2026-11-07",
+   "review_by": "2026-12-07",
+   "supersedes": null,
+   "scenes": [
+    "pk_start",
+    "pk_battle",
+    "pk_zero",
+    "pk_ahead",
+    "pk_behind",
+    "pk_close",
+    "pk_final",
+    "pk_talk"
+   ],
+   "keywords": [
+    "几分钟",
+    "时长",
+    "PK时间"
+   ]
+  },
+  {
+   "id": "PF-005",
+   "topic": "PK计分",
+   "platform": "抖音",
+   "fact": "直播有延迟，报倒计时要比界面早喊5到6秒；最后几秒比分仍可能被反超",
+   "source_type": "teacher",
+   "source": {
+    "title": "运营类公开视频整理（非官方）"
+   },
+   "verified_at": "2026-11-07",
+   "review_by": "2026-12-07",
+   "supersedes": null,
+   "scenes": [
+    "pk_final",
+    "pk_close",
+    "pk_ahead"
+   ],
+   "keywords": [
+    "最后几秒",
+    "倒计时",
+    "延迟",
+    "偷塔"
+   ]
+  },
+  {
+   "id": "PF-006",
+   "topic": "双倍与加成",
+   "platform": "抖音",
+   "fact": "首翻（双倍时刻）：PK开局一段时间内送礼有加成，具体时长和倍数以PK界面为准，开打就可以喊大家抓住首翻",
+   "source_type": "teacher",
+   "source": {
+    "title": "运营类公开视频整理（非官方）"
+   },
+   "verified_at": "2026-11-11",
+   "review_by": "2026-12-11",
+   "supersedes": null,
+   "scenes": [
+    "pk_start",
+    "pk_zero",
+    "pk_double"
+   ],
+   "keywords": [
+    "首翻",
+    "开局双倍",
+    "前30秒",
+    "翻倍"
+   ]
+  },
+  {
+   "id": "PF-007",
+   "topic": "双倍与加成",
+   "platform": "抖音",
+   "fact": "助力任务：PK中会出现助力任务，完成后进入1.5倍加成；「待加成」时喊人数和参与，「加成中」是提醒支持最好的时机",
+   "source_type": "teacher",
+   "source": {
+    "title": "运营类公开视频整理（非官方）"
+   },
+   "verified_at": "2026-11-11",
+   "review_by": "2026-12-11",
+   "supersedes": null,
+   "scenes": [
+    "pk_battle",
+    "pk_double",
+    "pk_behind"
+   ],
+   "keywords": [
+    "助力任务",
+    "加成",
+    "1.5倍",
+    "待加成",
+    "加成中"
+   ]
+  },
+  {
+   "id": "PF-008",
+   "topic": "双倍与加成",
+   "platform": "抖音",
+   "fact": "加成、倍卡只在限定时间窗口内生效，窗口外送的礼物不翻倍",
+   "source_type": "teacher",
+   "source": {
+    "title": "运营类公开视频整理（非官方）"
+   },
+   "verified_at": "2026-11-11",
+   "review_by": "2026-12-11",
+   "supersedes": null,
+   "scenes": [
+    "pk_double",
+    "pk_battle"
+   ],
+   "keywords": [
+    "加成",
+    "倍卡",
+    "加成卡",
+    "窗口"
+   ]
+  },
+  {
+   "id": "PF-009",
+   "topic": "双倍与加成",
+   "platform": "抖音",
+   "fact": "守胜翻倍：PK最后阶段上票按双倍计算，是守塔和偷塔的关键时刻",
+   "source_type": "teacher",
+   "source": {
+    "title": "运营类公开视频整理（非官方）"
+   },
+   "verified_at": "2026-11-07",
+   "review_by": "2026-11-21",
+   "supersedes": null,
+   "scenes": [
+    "pk_final",
+    "pk_ahead",
+    "pk_behind"
+   ],
+   "keywords": [
+    "守胜",
+    "守塔",
+    "偷塔",
+    "最后阶段"
+   ]
+  },
+  {
+   "id": "PF-010",
+   "topic": "PK道具",
+   "platform": "抖音",
+   "fact": "暴击卡：PK中使用后约20秒内礼物随机按1.5到5倍计分",
+   "source_type": "teacher",
+   "source": {
+    "title": "运营类公开视频整理（非官方）"
+   },
+   "verified_at": "2026-11-11",
+   "review_by": "2026-12-11",
+   "supersedes": null,
+   "scenes": [
+    "pk_battle",
+    "pk_behind",
+    "pk_final",
+    "pk_double"
+   ],
+   "keywords": [
+    "暴击卡",
+    "暴击",
+    "倍数"
+   ]
+  },
+  {
+   "id": "PF-011",
+   "topic": "PK道具",
+   "platform": "抖音",
+   "fact": "迷雾卡隐藏血条约20秒；借力卡借对方30%到100%的分；接力卡延长加成；冰冻卡限制指定用户送礼",
+   "source_type": "teacher",
+   "source": {
+    "title": "运营类公开视频整理（非官方）"
+   },
+   "verified_at": "2026-11-07",
+   "review_by": "2026-12-07",
+   "supersedes": null,
+   "scenes": [
+    "pk_battle",
+    "pk_close"
+   ],
+   "keywords": [
+    "迷雾卡",
+    "借力卡",
+    "接力卡",
+    "冰冻卡",
+    "道具卡"
+   ]
+  },
+  {
+   "id": "PF-012",
+   "topic": "PK道具",
+   "platform": "抖音",
+   "fact": "PK中有定身/锁定类道具，过早暴露榜一容易被对方定住",
+   "source_type": "teacher",
+   "source": {
+    "title": "运营类公开视频整理（非官方）"
+   },
+   "verified_at": "2026-11-07",
+   "review_by": "2026-12-07",
+   "supersedes": null,
+   "scenes": [
+    "pk_battle",
+    "pk_close",
+    "pk_final"
+   ],
+   "keywords": [
+    "定身",
+    "锁定",
+    "榜一"
+   ]
+  },
+  {
+   "id": "PF-013",
+   "topic": "PK道具",
+   "platform": "抖音",
+   "fact": "PK减分玩法：减分礼物扣对方分，按礼物档位算、不受倍率放大；双方都报名才生效",
+   "source_type": "teacher",
+   "source": {
+    "title": "运营类公开视频整理（非官方）"
+   },
+   "verified_at": "2026-11-07",
+   "review_by": "2026-12-07",
+   "supersedes": null,
+   "scenes": [
+    "pk_battle",
+    "pk_behind"
+   ],
+   "keywords": [
+    "减分",
+    "减分礼物",
+    "减分玩法"
+   ]
+  },
+  {
+   "id": "PF-014",
+   "topic": "约定玩法",
+   "platform": "通用",
+   "fact": "榜五/榜十：比双方贡献榜第五（或第十）位的票数，谁高谁赢，一个小礼物就能占一个榜位",
+   "source_type": "teacher",
+   "source": {
+    "title": "运营类公开视频整理（非官方）"
+   },
+   "verified_at": "2026-11-07",
+   "review_by": "2026-12-07",
+   "supersedes": null,
+   "scenes": [
+    "pk_start",
+    "pk_battle",
+    "pk_zero",
+    "pk_talk"
+   ],
+   "keywords": [
+    "榜五",
+    "榜十",
+    "占榜"
+   ]
+  },
+  {
+   "id": "PF-015",
+   "topic": "约定玩法",
+   "platform": "通用",
+   "fact": "尾数玩法：比双方票数的最后一位（双尾数比最后两位），大的赢",
+   "source_type": "teacher",
+   "source": {
+    "title": "运营类公开视频整理（非官方）"
+   },
+   "verified_at": "2026-11-07",
+   "review_by": "2026-12-07",
+   "supersedes": null,
+   "scenes": [
+    "pk_battle",
+    "pk_final",
+    "pk_close"
+   ],
+   "keywords": [
+    "尾数",
+    "双尾数",
+    "单尾数"
+   ]
+  },
+  {
+   "id": "PF-016",
+   "topic": "约定玩法",
+   "platform": "通用",
+   "fact": "助力人数：比双方送礼的人数，不比金额",
+   "source_type": "teacher",
+   "source": {
+    "title": "运营类公开视频整理（非官方）"
+   },
+   "verified_at": "2026-11-07",
+   "review_by": "2026-12-07",
+   "supersedes": null,
+   "scenes": [
+    "pk_battle",
+    "pk_start"
+   ],
+   "keywords": [
+    "助力人数",
+    "人数"
+   ]
+  },
+  {
+   "id": "PF-017",
+   "topic": "约定玩法",
+   "platform": "通用",
+   "fact": "定数玩法：约定一个票数，最接近的一方赢，超过约定数叫“爆”，爆的一方输",
+   "source_type": "teacher",
+   "source": {
+    "title": "运营类公开视频整理（非官方）"
+   },
+   "verified_at": "2026-11-07",
+   "review_by": "2026-12-07",
+   "supersedes": null,
+   "scenes": [
+    "pk_battle",
+    "pk_final"
+   ],
+   "keywords": [
+    "定数",
+    "爆了",
+    "约定票数"
+   ]
+  },
+  {
+   "id": "PF-018",
+   "topic": "约定玩法",
+   "platform": "通用",
+   "fact": "破百开麦：一方先闭麦，本方票数破100才开麦说话，是主播之间的约定；破了先谢帮忙破百的人",
+   "source_type": "teacher",
+   "source": {
+    "title": "运营类公开视频整理（非官方）"
+   },
+   "verified_at": "2026-11-07",
+   "review_by": "2026-12-07",
+   "supersedes": null,
+   "scenes": [
+    "pk_start",
+    "pk_battle",
+    "pk_zero"
+   ],
+   "keywords": [
+    "破百",
+    "开麦",
+    "闭麦",
+    "破百开麦"
+   ]
+  },
+  {
+   "id": "PF-045",
+   "topic": "PK惩罚",
+   "platform": "通用",
+   "fact": "PK结束后的惩罚时间是正常环节：输了大方认罚、把惩罚做成节目，赢了谢大家、夸对面；平局不用认罚",
+   "source_type": "teacher",
+   "source": {
+    "title": "运营类公开视频整理（非官方）"
+   },
+   "verified_at": "2026-11-11",
+   "review_by": "2026-12-11",
+   "supersedes": null,
+   "scenes": [
+    "pk_punish",
+    "pk_win",
+    "pk_lose",
+    "pk_draw",
+    "pk_end"
+   ],
+   "keywords": [
+    "惩罚",
+    "认罚",
+    "平局",
+    "输了",
+    "赢了"
+   ]
+  },
+  {
+   "id": "PF-019",
+   "topic": "PK惩罚",
+   "platform": "抖音",
+   "fact": "抖音自2022年6月7日起取消平台内置的「PK惩罚」功能",
+   "source_type": "official",
+   "source": {
+    "title": "网信办《网信部门重拳整治网络直播、短视频领域乱象》（2022-07-30）；抖音黑板报公告（2022-05-31，品玩转述）",
+    "url": "https://www.cac.gov.cn/2022-07/30/c_1660803704161344.htm"
+   },
+   "verified_at": "2026-11-07",
+   "review_by": "2026-12-07",
+   "supersedes": null,
+   "scenes": [
+    "pk_punish",
+    "pk_win",
+    "pk_lose",
+    "pk_draw",
+    "pk_end",
+    "pk_talk"
+   ],
+   "keywords": [
+    "惩罚环节",
+    "惩罚功能"
+   ]
+  },
+  {
+   "id": "PF-020",
+   "topic": "PK惩罚",
+   "platform": "通用",
+   "fact": "PK惩罚只能由双方主播事先约定、内容轻松健康；低俗、侮辱人格或危险的惩罚是监管整治重点，平台会禁PK、收回开播权限",
+   "source_type": "official",
+   "source": {
+    "title": "中央网信办「清朗·网络娱乐团播乱象整治」通知（2026-07-03，深圳新闻网转载）",
+    "url": "https://www.sznews.com/news/content/2026-07/03/content_32110473.htm"
+   },
+   "verified_at": "2026-11-07",
+   "review_by": "2026-12-07",
+   "supersedes": null,
+   "scenes": [
+    "pk_punish",
+    "pk_win",
+    "pk_lose",
+    "pk_draw",
+    "pk_end",
+    "pk_talk"
+   ],
+   "keywords": [
+    "惩罚",
+    "认罚",
+    "定惩罚"
+   ]
+  },
+  {
+   "id": "PF-021",
+   "topic": "PK段位",
+   "platform": "抖音",
+   "fact": "PK段位从青铜、白银、黄金、铂金、钻石到王者共六段，每段5星",
+   "source_type": "teacher",
+   "source": {
+    "title": "运营类公开视频整理（非官方）"
+   },
+   "verified_at": "2026-11-07",
+   "review_by": "2026-12-07",
+   "supersedes": null,
+   "scenes": [
+    "pk_talk"
+   ],
+   "keywords": [
+    "段位",
+    "王者",
+    "钻石",
+    "星"
+   ]
+  },
+  {
+   "id": "PF-022",
+   "topic": "PK段位",
+   "platform": "抖音",
+   "fact": "段位每月1日清零回青铜，需打满3场有效PK（每场约10票以上）才点亮",
+   "source_type": "teacher",
+   "source": {
+    "title": "运营类公开视频整理（非官方）"
+   },
+   "verified_at": "2026-11-07",
+   "review_by": "2026-12-07",
+   "supersedes": null,
+   "scenes": [
+    "pk_talk"
+   ],
+   "keywords": [
+    "段位",
+    "清零",
+    "有效PK",
+    "赛季"
+   ]
+  },
+  {
+   "id": "PF-023",
+   "topic": "PK段位",
+   "platform": "抖音",
+   "fact": "每日首胜和双倍时段段位积分翻倍，所以首胜值得冲一下；每天必打场次没打够结算会扣分",
+   "source_type": "teacher",
+   "source": {
+    "title": "运营类公开视频整理（非官方）"
+   },
+   "verified_at": "2026-11-07",
+   "review_by": "2026-12-07",
+   "supersedes": null,
+   "scenes": [
+    "pk_talk",
+    "pk_win"
+   ],
+   "keywords": [
+    "首胜",
+    "段位积分",
+    "扣分",
+    "必打场次"
+   ]
+  },
+  {
+   "id": "PF-024",
+   "topic": "PK次数",
+   "platform": "通用",
+   "fact": "每天20点到22点，单个账号直播间连麦PK不超过2次",
+   "source_type": "official",
+   "source": {
+    "title": "四部门《关于规范网络直播打赏 加强未成年人保护的意见》（2022-05）",
+    "url": "http://www.cac.gov.cn/2022-05/07/c_1653537626423773.htm"
+   },
+   "verified_at": "2026-11-07",
+   "review_by": "2026-12-07",
+   "supersedes": null,
+   "scenes": [
+    "pk_talk",
+    "linkmic"
+   ],
+   "keywords": [
+    "PK次数",
+    "20点",
+    "22点",
+    "两次",
+    "高峰"
+   ]
+  },
+  {
+   "id": "PF-025",
+   "topic": "多人PK与连线",
+   "platform": "抖音",
+   "fact": "连线达到3人及以上才能发起多人PK，入口在互动玩法的PK按钮",
+   "source_type": "official",
+   "source": {
+    "title": "抖音直播伴侣《主播连线及多人PK》",
+    "url": "https://streamingtool.douyin.com/docs/guide_72891"
+   },
+   "verified_at": "2026-11-07",
+   "review_by": "2026-12-07",
+   "supersedes": null,
+   "scenes": [
+    "linkmic",
+    "pk_talk"
+   ],
+   "keywords": [
+    "多人PK",
+    "连线",
+    "三人"
+   ]
+  },
+  {
+   "id": "PF-026",
+   "topic": "多人PK与连线",
+   "platform": "抖音",
+   "fact": "多人PK支持4到9人，常见分队有2V2、1V3、个人战等",
+   "source_type": "teacher",
+   "source": {
+    "title": "运营类公开视频整理（非官方）"
+   },
+   "verified_at": "2026-11-07",
+   "review_by": "2026-12-07",
+   "supersedes": null,
+   "scenes": [
+    "linkmic",
+    "pk_talk"
+   ],
+   "keywords": [
+    "多人PK",
+    "分队",
+    "2V2"
+   ]
+  },
+  {
+   "id": "PF-027",
+   "topic": "多人PK与连线",
+   "platform": "快手",
+   "fact": "快手主播在直播间右下角“…”里选“连麦对战”，再选PK方式发起",
+   "source_type": "official",
+   "source": {
+    "title": "快手《如何发起直播连麦对战》",
+    "url": "https://www.kuaishou.com/help/feedback/2695"
+   },
+   "verified_at": "2026-11-07",
+   "review_by": "2026-12-07",
+   "supersedes": null,
+   "scenes": [
+    "linkmic",
+    "pk_talk"
+   ],
+   "keywords": [
+    "连麦对战",
+    "发起PK",
+    "快手"
+   ]
+  },
+  {
+   "id": "PF-028",
+   "topic": "功能互斥",
+   "platform": "抖音",
+   "fact": "KTV不能和观众连线、PK、聊天室同时开；开KTV需要1000粉丝（可申请白名单）",
+   "source_type": "official",
+   "source": {
+    "title": "抖音直播伴侣《KTV》",
+    "url": "https://streamingtool.douyin.com/docs/guide_KTV"
+   },
+   "verified_at": "2026-11-07",
+   "review_by": "2026-12-07",
+   "supersedes": null,
+   "scenes": [
+    "linkmic",
+    "pk_talk"
+   ],
+   "keywords": [
+    "KTV",
+    "同时开"
+   ]
+  },
+  {
+   "id": "PF-029",
+   "topic": "功能互斥",
+   "platform": "抖音",
+   "fact": "聊天室不能和观众连线、PK同时开；需要1000粉丝，最多6位嘉宾",
+   "source_type": "official",
+   "source": {
+    "title": "抖音直播伴侣《聊天室》",
+    "url": "https://streamingtool.douyin.com/docs/guide_chatroom"
+   },
+   "verified_at": "2026-11-07",
+   "review_by": "2026-12-07",
+   "supersedes": null,
+   "scenes": [
+    "linkmic"
+   ],
+   "keywords": [
+    "聊天室",
+    "嘉宾",
+    "上麦"
+   ]
+  },
+  {
+   "id": "PF-030",
+   "topic": "福袋红包",
+   "platform": "抖音",
+   "fact": "福袋分抖币福袋和实物福袋，又各分粉丝团福袋和全民福袋",
+   "source_type": "official",
+   "source": {
+    "title": "抖音直播伴侣《福袋》",
+    "url": "https://streamingtool.douyin.com/docs/guide_lottery"
+   },
+   "verified_at": "2026-11-07",
+   "review_by": "2026-12-07",
+   "supersedes": null,
+   "scenes": [
+    "opening",
+    "cold",
+    "online_drop"
+   ],
+   "keywords": [
+    "福袋",
+    "全民福袋",
+    "粉丝团福袋"
+   ]
+  },
+  {
+   "id": "PF-031",
+   "topic": "福袋红包",
+   "platform": "抖音",
+   "fact": "抖币福袋默认开通；10万粉以上自动开通实物福袋，中奖者填地址后7天内发货并上传单号，否则可能被收回福袋权限",
+   "source_type": "official",
+   "source": {
+    "title": "抖音直播伴侣《福袋》",
+    "url": "https://streamingtool.douyin.com/docs/guide_lottery"
+   },
+   "verified_at": "2026-11-07",
+   "review_by": "2026-12-07",
+   "supersedes": null,
+   "scenes": [
+    "opening"
+   ],
+   "keywords": [
+    "实物福袋",
+    "发货",
+    "抖币福袋"
+   ]
+  },
+  {
+   "id": "PF-032",
+   "topic": "福袋红包",
+   "platform": "抖音",
+   "fact": "福袋参与方式可设发口令、分享直播间、完成心愿单等；粉丝团福袋可限团员等级",
+   "source_type": "official",
+   "source": {
+    "title": "抖音直播伴侣《福袋》",
+    "url": "https://streamingtool.douyin.com/docs/guide_lottery"
+   },
+   "verified_at": "2026-11-07",
+   "review_by": "2026-12-07",
+   "supersedes": null,
+   "scenes": [
+    "opening",
+    "cold",
+    "follow"
+   ],
+   "keywords": [
+    "福袋",
+    "口令",
+    "团员等级"
+   ]
+  },
+  {
+   "id": "PF-033",
+   "topic": "福袋红包",
+   "platform": "抖音",
+   "fact": "礼物红包抢到的礼物要在24小时内送出，否则失效",
+   "source_type": "teacher",
+   "source": {
+    "title": "运营类公开视频整理（非官方）"
+   },
+   "verified_at": "2026-11-07",
+   "review_by": "2026-12-07",
+   "supersedes": null,
+   "scenes": [
+    "gift"
+   ],
+   "keywords": [
+    "礼物红包",
+    "红包",
+    "24小时"
+   ]
+  },
+  {
+   "id": "PF-034",
+   "topic": "福袋红包",
+   "platform": "快手",
+   "fact": "收到穿云箭会在直播间生成288快币红包，倒计时后观众抢，费用主播和官方各担一半",
+   "source_type": "official",
+   "source": {
+    "title": "快手《穿云箭红包是什么》",
+    "url": "https://www.kuaishou.com/help/feedback/2681"
+   },
+   "verified_at": "2026-11-07",
+   "review_by": "2026-12-07",
+   "supersedes": null,
+   "scenes": [
+    "gift"
+   ],
+   "keywords": [
+    "穿云箭",
+    "红包",
+    "288"
+   ]
+  },
+  {
+   "id": "PF-035",
+   "topic": "心愿单",
+   "platform": "快手",
+   "fact": "心愿单入口：伴侣手机端首页底部，电脑端“更多-心愿单”，App开播前或开播中点“直播心愿”",
+   "source_type": "official",
+   "source": {
+    "title": "快手《怎么设置使用心愿单》",
+    "url": "https://www.kuaishou.com/help/feedback/2694"
+   },
+   "verified_at": "2026-11-07",
+   "review_by": "2026-12-07",
+   "supersedes": null,
+   "scenes": [
+    "no_gift",
+    "gift"
+   ],
+   "keywords": [
+    "心愿单"
+   ]
+  },
+  {
+   "id": "PF-046",
+   "topic": "展馆",
+   "platform": "抖音",
+   "fact": "礼物展馆：收到某种礼物就点亮对应图标，可以当成和观众一起收集的小目标",
+   "source_type": "teacher",
+   "source": {
+    "title": "运营类公开视频整理（非官方）"
+   },
+   "verified_at": "2026-11-11",
+   "review_by": "2026-12-11",
+   "supersedes": null,
+   "scenes": [
+    "gift",
+    "big_fan",
+    "no_gift"
+   ],
+   "keywords": [
+    "展馆",
+    "点亮",
+    "图标",
+    "收集"
+   ]
+  },
+  {
+   "id": "PF-036",
+   "topic": "展馆",
+   "platform": "抖音",
+   "fact": "礼物展馆分基础、进阶、经典、甄选四级，点满礼物数约12/20/24/28个",
+   "source_type": "teacher",
+   "source": {
+    "title": "运营类公开视频整理（非官方）"
+   },
+   "verified_at": "2026-11-07",
+   "review_by": "2026-12-07",
+   "supersedes": null,
+   "scenes": [
+    "gift",
+    "big_fan"
+   ],
+   "keywords": [
+    "展馆",
+    "点展馆",
+    "甄选",
+    "经典"
+   ]
+  },
+  {
+   "id": "PF-037",
+   "topic": "展馆",
+   "platform": "抖音",
+   "fact": "展馆按周升保降：进阶保级要8个以上，经典12个以上，甄选18个以上，不够就降级",
+   "source_type": "teacher",
+   "source": {
+    "title": "运营类公开视频整理（非官方）"
+   },
+   "verified_at": "2026-11-07",
+   "review_by": "2026-12-07",
+   "supersedes": null,
+   "scenes": [
+    "gift",
+    "big_fan"
+   ],
+   "keywords": [
+    "展馆",
+    "保级",
+    "降级"
+   ]
+  },
+  {
+   "id": "PF-038",
+   "topic": "粉丝团",
+   "platform": "抖音",
+   "fact": "粉丝团灯牌付费加入，亲密度靠礼物和陪伴累积，一天最高升到4级",
+   "source_type": "teacher",
+   "source": {
+    "title": "运营类公开视频整理（非官方）"
+   },
+   "verified_at": "2026-11-07",
+   "review_by": "2026-12-07",
+   "supersedes": null,
+   "scenes": [
+    "follow",
+    "new_viewer"
+   ],
+   "keywords": [
+    "灯牌",
+    "粉丝团",
+    "亲密度",
+    "加团"
+   ]
+  },
+  {
+   "id": "PF-039",
+   "topic": "粉丝团",
+   "platform": "抖音",
+   "fact": "灯牌16级纯陪伴约需1500天，每天打满亲密度最快约41天",
+   "source_type": "teacher",
+   "source": {
+    "title": "运营类公开视频整理（非官方）"
+   },
+   "verified_at": "2026-11-07",
+   "review_by": "2026-12-07",
+   "supersedes": null,
+   "scenes": [
+    "follow",
+    "big_fan"
+   ],
+   "keywords": [
+    "灯牌",
+    "16级",
+    "亲密度"
+   ]
+  },
+  {
+   "id": "PF-040",
+   "topic": "人气票",
+   "platform": "抖音",
+   "fact": "人气票不入团也能送，第一张涨200人气值；榜单11到100名有流量奖励",
+   "source_type": "teacher",
+   "source": {
+    "title": "运营类公开视频整理（非官方）"
+   },
+   "verified_at": "2026-11-07",
+   "review_by": "2026-12-07",
+   "supersedes": null,
+   "scenes": [
+    "no_gift",
+    "gift"
+   ],
+   "keywords": [
+    "人气票",
+    "人气值"
+   ]
+  },
+  {
+   "id": "PF-041",
+   "topic": "赛事",
+   "platform": "抖音",
+   "fact": "家乡荣耀赛：100钻礼物或3000点赞记1荣誉值；主播每10分钟最多计480赞",
+   "source_type": "teacher",
+   "source": {
+    "title": "运营类公开视频整理（非官方）"
+   },
+   "verified_at": "2026-11-07",
+   "review_by": "2026-12-07",
+   "supersedes": null,
+   "scenes": [
+    "pk_talk"
+   ],
+   "keywords": [
+    "家乡荣耀赛",
+    "荣誉值"
+   ]
+  },
+  {
+   "id": "PF-042",
+   "topic": "礼物展示",
+   "platform": "抖音",
+   "fact": "直播伴侣把礼物特效放在画板区域显示时，特效不会推流给观众",
+   "source_type": "official",
+   "source": {
+    "title": "抖音直播伴侣《礼物展示设置》",
+    "url": "https://streamingtool.douyin.com/docs/guide_gift_show_setting"
+   },
+   "verified_at": "2026-11-07",
+   "review_by": "2026-12-07",
+   "supersedes": null,
+   "scenes": [
+    "gift"
+   ],
+   "keywords": [
+    "礼物特效",
+    "画板",
+    "推流"
+   ]
+  },
+  {
+   "id": "PF-043",
+   "topic": "打赏规范",
+   "platform": "通用",
+   "fact": "不得用打赏返现、自我打赏、虚假亲密关系或煽动炫耀攀比诱导打赏，不给打赏者设特殊特权；未经本人同意不公开其消费数据",
+   "source_type": "official",
+   "source": {
+    "title": "中央网信办秘书局《关于加强网络直播打赏规范管理的通知》（2026-04-04，新华网2026-04-13转载）",
+    "url": "https://www.news.cn/politics/20260413/5ebd8ae1df6345958b3f1893b2d97591/c.html"
+   },
+   "verified_at": "2026-11-07",
+   "review_by": "2026-12-07",
+   "supersedes": null,
+   "scenes": [
+    "taboo",
+    "gift",
+    "no_gift"
+   ],
+   "keywords": [
+    "诱导打赏",
+    "攀比",
+    "消费金额"
+   ]
+  },
+  {
+   "id": "PF-044",
+   "topic": "PK术语",
+   "platform": "通用",
+   "fact": "守塔＝最后几秒守住领先，偷塔＝最后时刻反超；助攻＝给我方出力多的观众；首杀/破零＝我方收到的第一份票",
+   "source_type": "teacher",
+   "source": {
+    "title": "运营类公开视频整理（非官方）"
+   },
+   "verified_at": "2026-11-11",
+   "review_by": "2026-12-11",
+   "supersedes": null,
+   "scenes": [
+    "pk_battle",
+    "pk_final",
+    "pk_close",
+    "pk_ahead",
+    "pk_behind",
+    "pk_zero",
+    "pk_talk"
+   ],
+   "keywords": [
+    "守塔",
+    "偷塔",
+    "助攻",
+    "首杀",
+    "破零"
+   ]
+  },
+  {
+   "id": "PF-047",
+   "topic": "约定玩法",
+   "platform": "通用",
+   "fact": "打榜五/打榜十（榜五/榜十）、尾数、助力人数、定数这类附加玩法由双方主播开打前约定，要说清楚并复述给观众",
+   "source_type": "teacher",
+   "source": {
+    "title": "运营类公开视频整理（非官方）"
+   },
+   "verified_at": "2026-11-11",
+   "review_by": "2026-12-11",
+   "supersedes": null,
+   "scenes": [
+    "pk_start",
+    "pk_battle",
+    "pk_talk"
+   ],
+   "keywords": [
+    "附加玩法",
+    "约定",
+    "打榜五",
+    "打榜十",
+    "榜五",
+    "榜十",
+    "尾数",
+    "定数"
+   ]
+  }
+ ]
+}

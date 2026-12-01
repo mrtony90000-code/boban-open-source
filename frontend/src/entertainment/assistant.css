@@ -1,0 +1,148 @@
+/* 播伴AI助理: bottom-right launcher; floating panel over the page (the prep page makes room
+   for it, since its chat lives in the panel); full-height sheet on phones. */
+.ast-root button, .ast-root textarea { font: inherit; }
+.ast-root[hidden], .ast-root [hidden] { display: none !important; }
+.ast-suppressed { display: none; }
+.ast-launcher { position: fixed; z-index: 45; right: 24px; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 9px 18px 9px 10px; border: 1px solid #29b9a8; border-radius: 26px; background: linear-gradient(135deg, var(--navy-2), #0a726c); color: #fff; box-shadow: 0 8px 26px rgba(20, 42, 59, .22); text-align: left; cursor: pointer; }
+.ast-launcher b { display: block; font-size: 15px; line-height: 1.2; }
+.ast-launcher small { display: block; color: #c3ede6; font-size: 11.5px; line-height: 1.3; }
+.ast-launcher:hover { filter: brightness(1.08); }
+/* Live page: a slim tab on the right edge at mid-height, so the bottom of the live grid
+   (当前节奏 with the PK/连麦 status, online numbers) is never covered. */
+.ast-launcher.compact { top: 50%; bottom: auto; right: 0; transform: translateY(-50%); flex-direction: column; gap: 6px; min-height: 0; padding: 10px 6px; border-radius: 14px 0 0 14px; border-right: 0; }
+.ast-launcher.compact small { display: none; }
+.ast-launcher.compact b { writing-mode: vertical-rl; letter-spacing: 2px; font-size: 13px; }
+.ast-launcher.compact .ast-mark { width: 26px; height: 26px; }
+.ast-launcher.compact .ast-mark .ic { width: 16px; height: 16px; }
+/* Live page, wide screens: the entry sits in the page header ("问助理"), never over the cards. */
+.btn.ast-head-btn { order: -1; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.ast-head-btn .ic { width: 16px; height: 16px; }
+@media (min-width: 761px) { .ast-launcher.compact.headed { display: none; } }
+@media (max-width: 760px) { .btn.ast-head-btn:not(.ast-calibrate) { display: none; } .btn.ast-calibrate { padding: 6px 10px; font-size: 12px; } }
+.ast-mark { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(255, 255, 255, .14); color: #8bf0da; }
+.ast-mark .ic { width: 20px; height: 20px; }
+
+.ast-panel { position: fixed; z-index: 46; right: 24px; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); width: min(420px, calc(100vw - 48px)); height: min(680px, calc(100dvh - 48px)); display: flex; flex-direction: column; background: #fff; border: 1px solid #d7e5e8; border-radius: 20px; box-shadow: 0 20px 70px rgba(12, 34, 53, .2), 0 3px 12px rgba(12, 34, 53, .08); overflow: hidden; }
+body.assistant-open .workspace-reset-control { z-index: 44; }
+
+.ast-head { display: flex; align-items: center; gap: 10px; padding: 14px 14px 12px 16px; background: linear-gradient(115deg, var(--navy-2), #0a726c); color: #fff; }
+.ast-title { flex: 1; min-width: 0; }
+.ast-title h2 { font-size: 17px; font-weight: 800; line-height: 1.3; }
+.ast-title p { color: #c3ede6; font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
+.ast-icon { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 10px; background: rgba(255, 255, 255, .08); color: #fff; cursor: pointer; }
+.ast-icon[aria-pressed="true"] { background: rgba(255, 255, 255, .24); }
+.ast-icon:disabled { opacity: .45; cursor: not-allowed; }
+
+.ast-tabs { display: flex; gap: 6px; padding: 8px 12px; border-bottom: 1px solid var(--line-2); background: #f6fafb; }
+.ast-tabs button { flex: 1; padding: 7px 10px; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--muted); font-weight: 600; cursor: pointer; }
+.ast-tabs button.on { background: #fff; color: var(--teal-dd); border-color: #cfe9e4; box-shadow: 0 1px 4px rgba(20, 42, 59, .06); }
+
+/* Prep tab: the prelive ops chat column, portalled in, fills the panel. */
+.ast-prep { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.ast-prep > .ops-chat { position: static; flex: 1; height: auto; min-height: 0; border: 0; border-radius: 0; box-shadow: none; }
+
+.ast-thread { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 16px 14px; display: flex; flex-direction: column; gap: 12px; background: #fbfdfd; }
+.ast-row { display: flex; }
+.ast-row.me { justify-content: flex-end; }
+.ast-bubble { max-width: 88%; padding: 10px 13px; border-radius: 14px; font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; white-space: pre-wrap; }
+.ast-row.ai .ast-bubble { background: #fff; border: 1px solid var(--line); border-top-left-radius: 4px; color: var(--ink); white-space: normal; }
+.ast-row.me .ast-bubble { background: var(--teal); color: #fff; border-top-right-radius: 4px; }
+.ast-bubble p + p, .ast-bubble p + ul, .ast-bubble p + ol, .ast-bubble ul + p, .ast-bubble ol + p { margin-top: 6px; }
+.ast-bubble ul, .ast-bubble ol { margin: 4px 0 0; padding-left: 20px; }
+.ast-bubble li + li { margin-top: 3px; }
+.ast-bubble .ast-h { font-weight: 700; color: var(--teal-dd); }
+.ast-bubble.cut { border-style: dashed; }
+.ast-note { display: block; margin-top: 6px; color: var(--muted); font-size: 11.5px; }
+.ast-typing { display: inline-flex; gap: 4px; padding: 4px 0; }
+.ast-typing i { width: 6px; height: 6px; border-radius: 50%; background: #9fb6bf; animation:astDot var(--dur-spin) infinite ease-in-out; }
+.ast-typing i:nth-child(2) { animation-delay: .15s; } .ast-typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes astDot { 0%, 80%, 100% { opacity: .3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+
+.ast-welcome { display: grid; gap: 12px; padding: 4px 2px; color: var(--ink-2); }
+.ast-welcome b { color: var(--ink); }
+.ast-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ast-chips button { padding: 7px 12px; border: 1px solid #cfe9e4; border-radius: 999px; background: #fff; color: var(--teal-dd); font-size: 13px; cursor: pointer; text-align: left; }
+.ast-chips button:hover { background: var(--teal-ll); }
+
+.ast-carry { margin: 8px 0; padding: 9px 11px; border-radius: 12px; background: #fff7e6; border: 1px solid #f3d9a4; font-size: 13px; }
+.ast-carry ul { margin: 4px 0 6px; padding-left: 18px; }
+.ast-next { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 2px 0 4px; }
+.ast-next small { width: 100%; color: var(--muted); font-size: 12px; }
+.ast-next button { display: inline-flex; align-items: center; gap: 4px; padding: 6px 11px; border-radius: 999px; border: 1px solid #cfe9e4; background: var(--teal-ll); color: var(--teal-dd); font-size: 13px; cursor: pointer; }
+.ast-next button.say { background: #fff; }
+.ast-next button .ic { width: 13px; height: 13px; }
+.ast-changes { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: #f1faf8; border: 1px solid #cfe9e4; font-size: 13px; }
+.ast-changes b { display: flex; align-items: center; gap: 4px; color: var(--teal-dd); }
+.ast-changes b .ic { width: 14px; height: 14px; }
+.ast-changes ul { margin: 4px 0; padding-left: 18px; }
+.ast-src { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; }
+.ast-typing em { margin-left: 8px; font-style: normal; font-size: 12px; color: var(--muted); }
+.ast-history-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.ast-filter { display: flex; gap: 6px; padding: 10px 10px 0; }
+.ast-filter button { flex: 0 1 auto; min-width: 0; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--muted); font-size: 12px; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ast-filter button.on { border-color: var(--teal); background: var(--teal-ll); color: var(--teal-dd); }
+.ast-who { color: var(--teal-dd); font-weight: 600; }
+.ast-foreign { margin: 0 0 8px; padding: 8px 10px; border-radius: 10px; background: #fff7e6; border: 1px solid #f3d9a4; font-size: 12.5px; line-height: 1.5; }
+.ast-foreign p { margin: 0 0 4px; }
+.ast-foreign div { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.ast-history { flex: 1; min-height: 0; overflow: auto; padding: 10px; display: grid; align-content: start; gap: 6px; }
+.ast-history button { display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; text-align: left; cursor: pointer; }
+.ast-history button.on { border-color: var(--teal); background: var(--teal-ll); }
+.ast-history b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ast-history small, .ast-empty { color: var(--muted); font-size: 12px; }
+.ast-empty { padding: 12px; }
+
+.ast-compose { display: grid; gap: 6px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line-2); background: #fff; }
+.ast-crow { display: flex; align-items: flex-end; gap: 8px; }
+.ast-crow textarea { flex: 1; min-width: 0; min-height: 42px; max-height: 140px; resize: none; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: #f8fbfc; line-height: 1.45; field-sizing: content; }
+.ast-crow textarea:focus { outline: none; border-color: var(--teal); background: #fff; }
+.ast-send { flex: none; min-height: 42px; }
+.ast-error { color: #a43845; font-size: 12.5px; }
+.ast-hint { color: var(--muted); font-size: 12.5px; }
+.ast-link { border: 0; background: none; padding: 0; color: var(--teal-d); text-decoration: underline; cursor: pointer; }
+.ast-foot { color: var(--muted-2); font-size: 11px; }
+
+/* Prep page with the chat living in the assistant: the plan takes the full width. */
+.ops-prep.ops-docked { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1100px) {
+  /* Prep page: the chat is in the panel, so the plan column stops short of it. */
+  body.assistant-open .ops-prep.ops-docked { margin-right: 424px; }
+  body.assistant-open:has(.ops-prep.ops-docked) .ast-panel { top: calc(var(--top) + 16px); height: auto; }
+}
+.ops-open-chat { margin-top: 12px; }
+
+@media (max-width: 900px) {
+  .ast-launcher { bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 760px) {
+  .ast-launcher { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); min-height: 46px; padding: 7px 14px 7px 8px; }
+  /* Phone live page: back to a small corner button; the page gets room to scroll past it. */
+  .ast-launcher.compact { top: auto; bottom: calc(80px + env(safe-area-inset-bottom, 0px)); transform: none; right: 12px; flex-direction: row; padding: 5px 12px 5px 5px; border-radius: 22px; border-right: 1px solid #29b9a8; }
+  .ast-launcher.compact b { writing-mode: horizontal-tb; letter-spacing: 0; }
+  body:has(.ast-launcher.compact) .main { padding-bottom: 76px; }
+  .ast-launcher small { display: none; }
+  .ast-panel { z-index: 55; inset: 0; width: 100%; height: 100dvh; border-radius: 0; border: 0; }
+  .ast-bubble { max-width: 92%; }
+}
+@media (prefers-reduced-motion: reduce) { .ast-typing i { animation: none; } }
+
+/* 悬浮入口避开主按钮——正文底部留出它的高度；滚到底部时收成小圆钮（文字隐藏，读屏仍可读）。 */
+body:has(.ast-root:not(.ast-suppressed) .ast-launcher:not(.compact)) .main { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+.ast-launcher.at-end { padding: 8px; gap: 0; border-radius: 50%; }
+@media (prefers-reduced-motion: no-preference) { .ast-launcher { transition:padding var(--dur-2) var(--ease-out); } }
+.ast-launcher.at-end > :not(.ast-mark) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* H-2：悬浮入口不压内容。
+   - 宽屏（761px 以上）除陪跑页外：平时是小圆钮，鼠标移上去或键盘聚焦时才展开文字；正文右侧留出它的宽度，任何滚动位置都不被盖住。
+   - 手机宽度：除陪跑页外入口在顶栏（机器人图标），页面上不再有悬浮钮。 */
+@media (min-width: 761px) {
+  .ast-launcher.round:not(:hover):not(:focus-visible) { padding: 8px; gap: 0; border-radius: 50%; }
+  .ast-launcher.round:not(:hover):not(:focus-visible) > :not(.ast-mark) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  body:has(.ast-root:not(.ast-suppressed) .ast-launcher.round) .main { padding-right: 88px; }
+  .btn.ast-head-btn.ast-head-mobile { display: none; }
+}
+@media (max-width: 760px) {
+  .btn.ast-head-btn.ast-head-mobile { display: inline-flex; justify-content: center; width: 40px; min-width: 40px; height: 40px; padding: 0; border-radius: 50%; }
+  .btn.ast-head-btn.ast-head-mobile .ic { width: 20px; height: 20px; }
+  .ast-head-mobile .ast-head-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}

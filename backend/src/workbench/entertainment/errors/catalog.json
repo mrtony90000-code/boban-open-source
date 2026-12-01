@@ -1,0 +1,4966 @@
+[
+ {
+  "public_code": "BB-ACC-1001",
+  "module": "ACC",
+  "legacy": "account_query_ambiguous",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-1002",
+  "module": "ACC",
+  "legacy": "account_query_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-1003",
+  "module": "ACC",
+  "legacy": "account_query_unreadable",
+  "status": 400,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-1004",
+  "module": "ACC",
+  "legacy": "account_share_not_profile",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-1005",
+  "module": "ACC",
+  "legacy": "account_url_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-1006",
+  "module": "ACC",
+  "legacy": "candidate_changed",
+  "status": 400,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-1007",
+  "module": "ACC",
+  "legacy": "candidate_platform_mismatch",
+  "status": 400,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-1008",
+  "module": "ACC",
+  "legacy": "candidate_unverified",
+  "status": 400,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-1009",
+  "module": "ACC",
+  "legacy": "connection_body_limit",
+  "status": 413,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-1010",
+  "module": "ACC",
+  "legacy": "connection_encoding_rejected",
+  "status": 415,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-1011",
+  "module": "ACC",
+  "legacy": "connection_json_required",
+  "status": 415,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-1012",
+  "module": "ACC",
+  "legacy": "connection_platform_unsupported",
+  "status": 400,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-1013",
+  "module": "ACC",
+  "legacy": "invalid_operation",
+  "status": 400,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-1014",
+  "module": "ACC",
+  "legacy": "invalid_request",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-1015",
+  "module": "ACC",
+  "legacy": "profile_identity_mismatch",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-1016",
+  "module": "ACC",
+  "legacy": "profile_identity_unverified",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-1017",
+  "module": "ACC",
+  "legacy": "trial_lookup_query",
+  "status": 400,
+  "since": "2026-11-10"
+ },
+ {
+  "public_code": "BB-ACC-2001",
+  "module": "ACC",
+  "legacy": "account_not_found",
+  "status": 404,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-2002",
+  "module": "ACC",
+  "legacy": "candidate_not_found",
+  "status": 404,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-2003",
+  "module": "ACC",
+  "legacy": "connection_account_missing",
+  "status": 404,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-2004",
+  "module": "ACC",
+  "legacy": "connection_attempt_finished",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-2005",
+  "module": "ACC",
+  "legacy": "connection_attempt_gone",
+  "status": 410,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-2006",
+  "module": "ACC",
+  "legacy": "connection_capability_consumed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-2007",
+  "module": "ACC",
+  "legacy": "connection_conflict",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-2008",
+  "module": "ACC",
+  "legacy": "connection_credential_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-2009",
+  "module": "ACC",
+  "legacy": "connection_handle_conflict",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-2010",
+  "module": "ACC",
+  "legacy": "connection_identity_mismatch",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-2011",
+  "module": "ACC",
+  "legacy": "connection_identity_unconfigured",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-2012",
+  "module": "ACC",
+  "legacy": "connection_revision_conflict",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-2013",
+  "module": "ACC",
+  "legacy": "connection_session_expired",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-2014",
+  "module": "ACC",
+  "legacy": "connection_verification_disabled",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-2015",
+  "module": "ACC",
+  "legacy": "helper_unconfigured",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-2016",
+  "module": "ACC",
+  "legacy": "not_found",
+  "status": 404,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-2017",
+  "module": "ACC",
+  "legacy": "public_disabled",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-2018",
+  "module": "ACC",
+  "legacy": "revision_conflict",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-2019",
+  "module": "ACC",
+  "legacy": "workspace_changed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-2020",
+  "module": "ACC",
+  "legacy": "workspace_epoch_expired",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-2021",
+  "module": "ACC",
+  "legacy": "workspace_epoch_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-2022",
+  "module": "ACC",
+  "legacy": "workspace_epoch_required",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-2023",
+  "module": "ACC",
+  "legacy": "workspace_owner_mismatch",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-2024",
+  "module": "ACC",
+  "legacy": "live_identity_mismatch",
+  "status": 409,
+  "since": "2026-11-10"
+ },
+ {
+  "public_code": "BB-ACC-2025",
+  "module": "ACC",
+  "legacy": "live_room_ambiguous",
+  "status": 409,
+  "since": "2026-11-10"
+ },
+ {
+  "public_code": "BB-ACC-2026",
+  "module": "ACC",
+  "legacy": "trial_disabled",
+  "status": 404,
+  "since": "2026-11-10"
+ },
+ {
+  "public_code": "BB-ACC-2027",
+  "module": "ACC",
+  "legacy": "trial_live_running",
+  "status": 409,
+  "since": "2026-11-10",
+  "retired": "2026-11-12"
+ },
+ {
+  "public_code": "BB-ACC-2028",
+  "module": "ACC",
+  "legacy": "trial_room_offline",
+  "status": 409,
+  "since": "2026-11-10"
+ },
+ {
+  "public_code": "BB-ACC-2029",
+  "module": "ACC",
+  "legacy": "trial_room_unknown",
+  "status": 404,
+  "since": "2026-11-10"
+ },
+ {
+  "public_code": "BB-ACC-2030",
+  "module": "ACC",
+  "legacy": "trial_lookup_not_found",
+  "status": 404,
+  "since": "2026-11-10"
+ },
+ {
+  "public_code": "BB-ACC-2031",
+  "module": "ACC",
+  "legacy": "trial_room_voice",
+  "status": 409,
+  "since": "2026-11-10"
+ },
+ {
+  "public_code": "BB-ACC-2032",
+  "module": "ACC",
+  "legacy": "account_analysis_stopping",
+  "status": 409,
+  "since": "2026-11-11"
+ },
+ {
+  "public_code": "BB-ACC-2033",
+  "module": "ACC",
+  "legacy": "account_remove_files_failed",
+  "status": 409,
+  "since": "2026-11-11"
+ },
+ {
+  "public_code": "BB-ACC-2034",
+  "module": "ACC",
+  "legacy": "account_remove_files_unsafe",
+  "status": 409,
+  "since": "2026-11-11"
+ },
+ {
+  "public_code": "BB-ACC-2035",
+  "module": "ACC",
+  "legacy": "trial_account_use_delete",
+  "status": 409,
+  "since": "2026-11-11",
+  "retired": "2026-11-12"
+ },
+ {
+  "public_code": "BB-ACC-2036",
+  "module": "ACC",
+  "legacy": "account_closing",
+  "status": 409,
+  "since": "2026-11-11"
+ },
+ {
+  "public_code": "BB-ACC-2037",
+  "module": "ACC",
+  "legacy": "account_live_running",
+  "status": 409,
+  "since": "2026-11-11"
+ },
+ {
+  "public_code": "BB-ACC-2038",
+  "module": "ACC",
+  "legacy": "account_id_unread",
+  "status": 409,
+  "since": "2026-11-12"
+ },
+ {
+  "public_code": "BB-ACC-3001",
+  "module": "ACC",
+  "legacy": "connection_origin_rejected",
+  "status": 403,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-3002",
+  "module": "ACC",
+  "legacy": "connection_owner_mismatch",
+  "status": 403,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-3003",
+  "module": "ACC",
+  "legacy": "connection_preflight_rejected",
+  "status": 403,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-3004",
+  "module": "ACC",
+  "legacy": "connection_workspace_unavailable",
+  "status": 403,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-ACC-4001",
+  "module": "ACC",
+  "legacy": "connection_verification_busy",
+  "status": 429,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-5001",
+  "module": "ACC",
+  "legacy": "connection_body_timeout",
+  "status": 408,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-5002",
+  "module": "ACC",
+  "legacy": "connection_identity_rejected",
+  "status": 502,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-5003",
+  "module": "ACC",
+  "legacy": "connection_identity_response_invalid",
+  "status": 502,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-5004",
+  "module": "ACC",
+  "legacy": "connection_identity_unavailable",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-5005",
+  "module": "ACC",
+  "legacy": "connection_key_invalid",
+  "status": 503,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-5006",
+  "module": "ACC",
+  "legacy": "connection_key_unavailable",
+  "status": 503,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-5007",
+  "module": "ACC",
+  "legacy": "connection_preview_unavailable",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-5008",
+  "module": "ACC",
+  "legacy": "connection_provider_unavailable",
+  "status": 503,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-5009",
+  "module": "ACC",
+  "legacy": "connection_response_encoding",
+  "status": 502,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-5010",
+  "module": "ACC",
+  "legacy": "connection_response_limit",
+  "status": 502,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-5011",
+  "module": "ACC",
+  "legacy": "connection_upstream_timeout",
+  "status": 504,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-5012",
+  "module": "ACC",
+  "legacy": "connection_upstream_unavailable",
+  "status": 502,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-5013",
+  "module": "ACC",
+  "legacy": "model_job_changed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-5014",
+  "module": "ACC",
+  "legacy": "public_credential_unavailable",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-5015",
+  "module": "ACC",
+  "legacy": "public_response_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-5016",
+  "module": "ACC",
+  "legacy": "public_response_too_large",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-5017",
+  "module": "ACC",
+  "legacy": "public_source_rejected",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-5018",
+  "module": "ACC",
+  "legacy": "public_timeout",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-5019",
+  "module": "ACC",
+  "legacy": "trial_lookup_failed",
+  "status": 502,
+  "since": "2026-11-10"
+ },
+ {
+  "public_code": "BB-ACC-5020",
+  "module": "ACC",
+  "legacy": "trial_rooms_unavailable",
+  "status": 503,
+  "since": "2026-11-10"
+ },
+ {
+  "public_code": "BB-ACC-5021",
+  "module": "ACC",
+  "legacy": "public_unavailable",
+  "status": 409,
+  "since": "2026-11-12"
+ },
+ {
+  "public_code": "BB-ACC-7001",
+  "module": "ACC",
+  "legacy": "account_lookup_incomplete",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-7002",
+  "module": "ACC",
+  "legacy": "account_remove_incomplete",
+  "status": 409,
+  "since": "2026-11-11"
+ },
+ {
+  "public_code": "BB-ACC-7003",
+  "module": "ACC",
+  "legacy": "account_share_unexpanded",
+  "status": 409,
+  "since": "2026-11-12"
+ },
+ {
+  "public_code": "BB-ACC-9001",
+  "module": "ACC",
+  "legacy": "connection_method_rejected",
+  "status": 405,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ACC-9002",
+  "module": "ACC",
+  "legacy": "method_not_allowed",
+  "status": 405,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-ADM-1001",
+  "module": "ADM",
+  "legacy": "invalid_operation",
+  "status": 400,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-ADM-1002",
+  "module": "ADM",
+  "legacy": "invalid_request",
+  "status": 422,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-ADM-1003",
+  "module": "ADM",
+  "legacy": "admin_confirm_required",
+  "status": 428,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-ADM-1004",
+  "module": "ADM",
+  "legacy": "admin_login_failed",
+  "status": 422,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-ADM-1005",
+  "module": "ADM",
+  "legacy": "admin_totp_invalid",
+  "status": 422,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-ADM-1006",
+  "module": "ADM",
+  "legacy": "captcha_invalid",
+  "status": 422,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-ADM-1007",
+  "module": "ADM",
+  "legacy": "captcha_required",
+  "status": 428,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-ADM-1008",
+  "module": "ADM",
+  "legacy": "phone_invalid",
+  "status": 422,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-ADM-1009",
+  "module": "ADM",
+  "legacy": "reason_required",
+  "status": 422,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-ADM-1010",
+  "module": "ADM",
+  "legacy": "deletion_confirm_mismatch",
+  "status": 422,
+  "since": "2026-11-10"
+ },
+ {
+  "public_code": "BB-ADM-2001",
+  "module": "ADM",
+  "legacy": "account_not_found",
+  "status": 404,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-ADM-2002",
+  "module": "ADM",
+  "legacy": "not_found",
+  "status": 404,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-ADM-2003",
+  "module": "ADM",
+  "legacy": "revision_conflict",
+  "status": 409,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-ADM-2004",
+  "module": "ADM",
+  "legacy": "workspace_changed",
+  "status": 409,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-ADM-2005",
+  "module": "ADM",
+  "legacy": "workspace_epoch_expired",
+  "status": 409,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-ADM-2006",
+  "module": "ADM",
+  "legacy": "workspace_epoch_invalid",
+  "status": 409,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-ADM-2007",
+  "module": "ADM",
+  "legacy": "workspace_epoch_required",
+  "status": 409,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-ADM-2008",
+  "module": "ADM",
+  "legacy": "bind_not_allowed",
+  "status": 409,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-ADM-2009",
+  "module": "ADM",
+  "legacy": "system_workspace_protected",
+  "status": 409,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-ADM-2010",
+  "module": "ADM",
+  "legacy": "unbind_window_passed",
+  "status": 409,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-ADM-2011",
+  "module": "ADM",
+  "legacy": "user_not_found",
+  "status": 404,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-ADM-2012",
+  "module": "ADM",
+  "legacy": "workspace_not_found",
+  "status": 404,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-ADM-2013",
+  "module": "ADM",
+  "legacy": "deletion_blocked",
+  "status": 409,
+  "since": "2026-11-10"
+ },
+ {
+  "public_code": "BB-ADM-2014",
+  "module": "ADM",
+  "legacy": "deletion_not_due",
+  "status": 409,
+  "since": "2026-11-10"
+ },
+ {
+  "public_code": "BB-ADM-2015",
+  "module": "ADM",
+  "legacy": "deletion_not_found",
+  "status": 404,
+  "since": "2026-11-10"
+ },
+ {
+  "public_code": "BB-ADM-2016",
+  "module": "ADM",
+  "legacy": "deletion_running",
+  "status": 409,
+  "since": "2026-11-10"
+ },
+ {
+  "public_code": "BB-ADM-2017",
+  "module": "ADM",
+  "legacy": "deletion_state_invalid",
+  "status": 409,
+  "since": "2026-11-10"
+ },
+ {
+  "public_code": "BB-ADM-2018",
+  "module": "ADM",
+  "legacy": "workspace_deleting",
+  "status": 409,
+  "since": "2026-11-10"
+ },
+ {
+  "public_code": "BB-ADM-3001",
+  "module": "ADM",
+  "legacy": "admin_forbidden",
+  "status": 403,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-ADM-3002",
+  "module": "ADM",
+  "legacy": "admin_login_unavailable",
+  "status": 403,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-ADM-4001",
+  "module": "ADM",
+  "legacy": "sms_rate_limited",
+  "status": 429,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-ADM-5001",
+  "module": "ADM",
+  "legacy": "sms_unavailable",
+  "status": 503,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-ADM-5002",
+  "module": "ADM",
+  "legacy": "deletion_unavailable",
+  "status": 503,
+  "since": "2026-11-10"
+ },
+ {
+  "public_code": "BB-ADM-9001",
+  "module": "ADM",
+  "legacy": "method_not_allowed",
+  "status": 405,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-AST-1001",
+  "module": "AST",
+  "legacy": "assistant_text_required",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-AST-1002",
+  "module": "AST",
+  "legacy": "assistant_text_too_long",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-AST-1003",
+  "module": "AST",
+  "legacy": "invalid_operation",
+  "status": 400,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-AST-1004",
+  "module": "AST",
+  "legacy": "invalid_request",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-AST-2001",
+  "module": "AST",
+  "legacy": "account_not_found",
+  "status": 404,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-AST-2002",
+  "module": "AST",
+  "legacy": "assistant_account_mismatch",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-AST-2003",
+  "module": "AST",
+  "legacy": "assistant_account_not_found",
+  "status": 404,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-AST-2004",
+  "module": "AST",
+  "legacy": "assistant_busy",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-AST-2005",
+  "module": "AST",
+  "legacy": "assistant_not_found",
+  "status": 404,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-AST-2006",
+  "module": "AST",
+  "legacy": "assistant_turn_limit",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-AST-2007",
+  "module": "AST",
+  "legacy": "not_found",
+  "status": 404,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-AST-2008",
+  "module": "AST",
+  "legacy": "revision_conflict",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-AST-2009",
+  "module": "AST",
+  "legacy": "workspace_changed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-AST-2010",
+  "module": "AST",
+  "legacy": "workspace_epoch_expired",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-AST-2011",
+  "module": "AST",
+  "legacy": "workspace_epoch_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-AST-2012",
+  "module": "AST",
+  "legacy": "workspace_epoch_required",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-AST-2013",
+  "module": "AST",
+  "legacy": "workspace_lease_required",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-AST-3001",
+  "module": "AST",
+  "legacy": "assistant_disabled",
+  "status": 403,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-AST-3002",
+  "module": "AST",
+  "legacy": "login_required",
+  "status": 401,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-AST-5001",
+  "module": "AST",
+  "legacy": "assistant_model_failed",
+  "status": 502,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-AST-5002",
+  "module": "AST",
+  "legacy": "assistant_model_timeout",
+  "status": 504,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-AST-9001",
+  "module": "AST",
+  "legacy": "method_not_allowed",
+  "status": 405,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-1001",
+  "module": "LIVE",
+  "legacy": "invalid_operation",
+  "status": 400,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-1002",
+  "module": "LIVE",
+  "legacy": "invalid_request",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-1003",
+  "module": "LIVE",
+  "legacy": "live_diagnostic_batch_limit",
+  "status": 413,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-1004",
+  "module": "LIVE",
+  "legacy": "live_duration_invalid",
+  "status": 400,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-1005",
+  "module": "LIVE",
+  "legacy": "live_viewer_role_invalid",
+  "status": 400,
+  "since": "2026-11-08",
+  "retired": "2026-11-09"
+ },
+ {
+  "public_code": "BB-LIVE-1006",
+  "module": "LIVE",
+  "legacy": "profile_identity_mismatch",
+  "status": 409,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-LIVE-2001",
+  "module": "LIVE",
+  "legacy": "account_not_found",
+  "status": 404,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2002",
+  "module": "LIVE",
+  "legacy": "advice_disabled",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2003",
+  "module": "LIVE",
+  "legacy": "advice_inactive",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2004",
+  "module": "LIVE",
+  "legacy": "ai_disabled",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2005",
+  "module": "LIVE",
+  "legacy": "asr_duration_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2006",
+  "module": "LIVE",
+  "legacy": "credential_echo_rejected",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2007",
+  "module": "LIVE",
+  "legacy": "helper_unconfigured",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2008",
+  "module": "LIVE",
+  "legacy": "host_not_allowed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2009",
+  "module": "LIVE",
+  "legacy": "invalid_locator",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2010",
+  "module": "LIVE",
+  "legacy": "live_account_identity_missing",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2011",
+  "module": "LIVE",
+  "legacy": "live_asr_final_failed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2012",
+  "module": "LIVE",
+  "legacy": "live_audio_piece_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2013",
+  "module": "LIVE",
+  "legacy": "live_bootstrap_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2014",
+  "module": "LIVE",
+  "legacy": "live_disabled",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2015",
+  "module": "LIVE",
+  "legacy": "live_identity_mismatch",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2016",
+  "module": "LIVE",
+  "legacy": "live_inactive",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2017",
+  "module": "LIVE",
+  "legacy": "live_media_authorization_missing",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2018",
+  "module": "LIVE",
+  "legacy": "live_media_cleanup_pending",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2019",
+  "module": "LIVE",
+  "legacy": "live_media_directory_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2020",
+  "module": "LIVE",
+  "legacy": "live_media_directory_not_empty",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2021",
+  "module": "LIVE",
+  "legacy": "live_media_expired",
+  "status": 410,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2022",
+  "module": "LIVE",
+  "legacy": "live_media_not_found",
+  "status": 404,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2023",
+  "module": "LIVE",
+  "legacy": "live_media_not_ready",
+  "status": 404,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2024",
+  "module": "LIVE",
+  "legacy": "live_no_frames",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2025",
+  "module": "LIVE",
+  "legacy": "live_not_found",
+  "status": 404,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2026",
+  "module": "LIVE",
+  "legacy": "live_not_on_air",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2027",
+  "module": "LIVE",
+  "legacy": "live_operation_not_allowed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2028",
+  "module": "LIVE",
+  "legacy": "live_pcm_alignment_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2029",
+  "module": "LIVE",
+  "legacy": "live_preparation_stale",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2030",
+  "module": "LIVE",
+  "legacy": "live_profile_not_confirmed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2031",
+  "module": "LIVE",
+  "legacy": "live_response_size_limit",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2032",
+  "module": "LIVE",
+  "legacy": "live_response_unrecognized",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2033",
+  "module": "LIVE",
+  "legacy": "live_room_ambiguous",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2034",
+  "module": "LIVE",
+  "legacy": "live_room_changed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2035",
+  "module": "LIVE",
+  "legacy": "live_room_id_missing",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2036",
+  "module": "LIVE",
+  "legacy": "live_room_identity_mismatch",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2037",
+  "module": "LIVE",
+  "legacy": "live_room_identity_unverified",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2038",
+  "module": "LIVE",
+  "legacy": "live_room_not_verified",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2039",
+  "module": "LIVE",
+  "legacy": "live_status_ambiguous",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2040",
+  "module": "LIVE",
+  "legacy": "live_status_room_missing",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2041",
+  "module": "LIVE",
+  "legacy": "not_found",
+  "status": 404,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2042",
+  "module": "LIVE",
+  "legacy": "operator_advice_missing",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2043",
+  "module": "LIVE",
+  "legacy": "operator_event_missing",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2044",
+  "module": "LIVE",
+  "legacy": "operator_id_conflict",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2045",
+  "module": "LIVE",
+  "legacy": "operator_inactive",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2046",
+  "module": "LIVE",
+  "legacy": "operator_limit",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2047",
+  "module": "LIVE",
+  "legacy": "operator_phase_missing",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2048",
+  "module": "LIVE",
+  "legacy": "prelive_provenance_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2049",
+  "module": "LIVE",
+  "legacy": "public_disabled",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2050",
+  "module": "LIVE",
+  "legacy": "revision_conflict",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2051",
+  "module": "LIVE",
+  "legacy": "session_not_found",
+  "status": 404,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2052",
+  "module": "LIVE",
+  "legacy": "workspace_changed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2053",
+  "module": "LIVE",
+  "legacy": "workspace_epoch_expired",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2054",
+  "module": "LIVE",
+  "legacy": "workspace_epoch_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2055",
+  "module": "LIVE",
+  "legacy": "workspace_epoch_required",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-2056",
+  "module": "LIVE",
+  "legacy": "live_worker_not_holder",
+  "status": 409,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-LIVE-2057",
+  "module": "LIVE",
+  "legacy": "live_events_prepare_unsupported",
+  "status": 409,
+  "since": "2026-11-10"
+ },
+ {
+  "public_code": "BB-LIVE-2058",
+  "module": "LIVE",
+  "legacy": "live_status_identity_mismatch",
+  "status": 409,
+  "since": "2026-11-11"
+ },
+ {
+  "public_code": "BB-LIVE-2059",
+  "module": "LIVE",
+  "legacy": "live_status_unrecognized",
+  "status": 409,
+  "since": "2026-11-11"
+ },
+ {
+  "public_code": "BB-LIVE-2060",
+  "module": "LIVE",
+  "legacy": "flavor_limit",
+  "status": 409,
+  "since": "2026-11-12"
+ },
+ {
+  "public_code": "BB-LIVE-2061",
+  "module": "LIVE",
+  "legacy": "flavor_read",
+  "status": 409,
+  "since": "2026-11-12"
+ },
+ {
+  "public_code": "BB-LIVE-2062",
+  "module": "LIVE",
+  "legacy": "live_doorbell_elsewhere",
+  "status": 404,
+  "since": "2026-11-12"
+ },
+ {
+  "public_code": "BB-LIVE-2063",
+  "module": "LIVE",
+  "legacy": "live_doorbell_inactive",
+  "status": 404,
+  "since": "2026-11-12"
+ },
+ {
+  "public_code": "BB-LIVE-2064",
+  "module": "LIVE",
+  "legacy": "live_doorbell_off",
+  "status": 404,
+  "since": "2026-11-12"
+ },
+ {
+  "public_code": "BB-LIVE-4001",
+  "module": "LIVE",
+  "legacy": "live_parallel_limit",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-4002",
+  "module": "LIVE",
+  "legacy": "live_doorbell_busy",
+  "status": 429,
+  "since": "2026-11-12"
+ },
+ {
+  "public_code": "BB-LIVE-5001",
+  "module": "LIVE",
+  "legacy": "asr_unavailable",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-5002",
+  "module": "LIVE",
+  "legacy": "live_asr_unavailable",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-5003",
+  "module": "LIVE",
+  "legacy": "live_playlist_invalid",
+  "status": 502,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-5004",
+  "module": "LIVE",
+  "legacy": "live_provider_receipt_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-5005",
+  "module": "LIVE",
+  "legacy": "live_provider_unavailable",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-5006",
+  "module": "LIVE",
+  "legacy": "live_resolve_timeout",
+  "status": 504,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-5007",
+  "module": "LIVE",
+  "legacy": "live_start_failed",
+  "status": 502,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-5008",
+  "module": "LIVE",
+  "legacy": "public_business_failed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-5009",
+  "module": "LIVE",
+  "legacy": "public_credential_unavailable",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-5010",
+  "module": "LIVE",
+  "legacy": "system_maintenance",
+  "status": 503,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-5011",
+  "module": "LIVE",
+  "legacy": "live_worker_unavailable",
+  "status": 503,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-LIVE-5012",
+  "module": "LIVE",
+  "legacy": "reset_drain_timeout",
+  "status": 409,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-LIVE-5013",
+  "module": "LIVE",
+  "legacy": "public_timeout",
+  "status": 409,
+  "since": "2026-11-12"
+ },
+ {
+  "public_code": "BB-LIVE-6001",
+  "module": "LIVE",
+  "legacy": "live_media_unavailable",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-6002",
+  "module": "LIVE",
+  "legacy": "media_download_failed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-6003",
+  "module": "LIVE",
+  "legacy": "media_duration_outside_bounds",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-6004",
+  "module": "LIVE",
+  "legacy": "media_duration_unknown",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-6005",
+  "module": "LIVE",
+  "legacy": "media_not_owned",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-6006",
+  "module": "LIVE",
+  "legacy": "media_processing_failed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-6007",
+  "module": "LIVE",
+  "legacy": "media_source_incomplete_decode",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-6008",
+  "module": "LIVE",
+  "legacy": "media_source_incomplete_jpeg",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-6009",
+  "module": "LIVE",
+  "legacy": "media_source_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-6010",
+  "module": "LIVE",
+  "legacy": "media_source_no_decoded_frames",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-6011",
+  "module": "LIVE",
+  "legacy": "media_stopped",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-6012",
+  "module": "LIVE",
+  "legacy": "media_unavailable",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-7001",
+  "module": "LIVE",
+  "legacy": "decoded_audio_incomplete",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-7002",
+  "module": "LIVE",
+  "legacy": "decoded_frame_incomplete",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-7003",
+  "module": "LIVE",
+  "legacy": "live_media_cleanup_incomplete",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-LIVE-9001",
+  "module": "LIVE",
+  "legacy": "method_not_allowed",
+  "status": 405,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-1001",
+  "module": "PRE",
+  "legacy": "agent_confirmation_duplicate",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-1002",
+  "module": "PRE",
+  "legacy": "agent_confirmation_invalid",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-1003",
+  "module": "PRE",
+  "legacy": "agent_confirmation_required",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-1004",
+  "module": "PRE",
+  "legacy": "agent_field_invalid",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-1005",
+  "module": "PRE",
+  "legacy": "agent_full_plan_confirmation_required",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-1006",
+  "module": "PRE",
+  "legacy": "agent_full_profile_confirmation_required",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-1007",
+  "module": "PRE",
+  "legacy": "agent_input_limit",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-1008",
+  "module": "PRE",
+  "legacy": "agent_message_limit",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-1009",
+  "module": "PRE",
+  "legacy": "agent_opening_dependencies_changed",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-1010",
+  "module": "PRE",
+  "legacy": "agent_profile_scope_only",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-1011",
+  "module": "PRE",
+  "legacy": "agent_question_limit",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-1012",
+  "module": "PRE",
+  "legacy": "agent_review_focus_invalid",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-1013",
+  "module": "PRE",
+  "legacy": "agent_segments_invalid",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-1014",
+  "module": "PRE",
+  "legacy": "agent_segments_normalization_required",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-1015",
+  "module": "PRE",
+  "legacy": "agent_talent_dependencies",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-1016",
+  "module": "PRE",
+  "legacy": "agent_talent_required",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-1017",
+  "module": "PRE",
+  "legacy": "agent_talent_source_required",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-1018",
+  "module": "PRE",
+  "legacy": "agent_topic_not_in_account",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-1019",
+  "module": "PRE",
+  "legacy": "agent_value_invalid",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-1020",
+  "module": "PRE",
+  "legacy": "invalid_operation",
+  "status": 400,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-1021",
+  "module": "PRE",
+  "legacy": "invalid_request",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-1022",
+  "module": "PRE",
+  "legacy": "ops_input_limit",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-1023",
+  "module": "PRE",
+  "legacy": "ops_text_required",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-1024",
+  "module": "PRE",
+  "legacy": "ops_voice_empty",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-1025",
+  "module": "PRE",
+  "legacy": "ops_voice_too_large",
+  "status": 413,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-1026",
+  "module": "PRE",
+  "legacy": "ops_voice_unsupported",
+  "status": 415,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-1027",
+  "module": "PRE",
+  "legacy": "prelive_confirmation_invalid",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-1028",
+  "module": "PRE",
+  "legacy": "prelive_confirmation_required",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-1029",
+  "module": "PRE",
+  "legacy": "prelive_input_limit",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-1030",
+  "module": "PRE",
+  "legacy": "prelive_provenance_limit",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-1031",
+  "module": "PRE",
+  "legacy": "prelive_talent_dependencies",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-1032",
+  "module": "PRE",
+  "legacy": "prelive_talent_required",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-1033",
+  "module": "PRE",
+  "legacy": "prelive_timezone_invalid",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-1034",
+  "module": "PRE",
+  "legacy": "prelive_value_invalid",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-1035",
+  "module": "PRE",
+  "legacy": "profile_not_confirmed",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-1036",
+  "module": "PRE",
+  "legacy": "profile_revision_required",
+  "status": 400,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-1037",
+  "module": "PRE",
+  "legacy": "talent_required",
+  "status": 400,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-1038",
+  "module": "PRE",
+  "legacy": "topic_not_in_account",
+  "status": 400,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2001",
+  "module": "PRE",
+  "legacy": "account_not_found",
+  "status": 404,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2002",
+  "module": "PRE",
+  "legacy": "agent_adapter_must_be_synchronous",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2003",
+  "module": "PRE",
+  "legacy": "agent_commit_adapter_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2004",
+  "module": "PRE",
+  "legacy": "agent_commit_result_mismatch",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2005",
+  "module": "PRE",
+  "legacy": "agent_confirmation_changed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2006",
+  "module": "PRE",
+  "legacy": "agent_disabled",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2007",
+  "module": "PRE",
+  "legacy": "agent_input_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2008",
+  "module": "PRE",
+  "legacy": "agent_inputs_changed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2009",
+  "module": "PRE",
+  "legacy": "agent_manual_reconfirmation_required",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2010",
+  "module": "PRE",
+  "legacy": "agent_opening_projection_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2011",
+  "module": "PRE",
+  "legacy": "agent_owner_mismatch",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2012",
+  "module": "PRE",
+  "legacy": "agent_plan_defaults_required",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2013",
+  "module": "PRE",
+  "legacy": "agent_preview_required",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2014",
+  "module": "PRE",
+  "legacy": "agent_profile_confirmation_required",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2015",
+  "module": "PRE",
+  "legacy": "agent_profile_draft_required",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2016",
+  "module": "PRE",
+  "legacy": "agent_proposal_changed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2017",
+  "module": "PRE",
+  "legacy": "agent_readonly_scope",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2018",
+  "module": "PRE",
+  "legacy": "agent_recovery_active",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2019",
+  "module": "PRE",
+  "legacy": "agent_request_conflict",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2020",
+  "module": "PRE",
+  "legacy": "agent_reservation_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2021",
+  "module": "PRE",
+  "legacy": "agent_round_cancelled",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2022",
+  "module": "PRE",
+  "legacy": "agent_scope_adapter_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2023",
+  "module": "PRE",
+  "legacy": "agent_scope_changed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2024",
+  "module": "PRE",
+  "legacy": "agent_scope_historical",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2025",
+  "module": "PRE",
+  "legacy": "agent_selection_changed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2026",
+  "module": "PRE",
+  "legacy": "agent_send_already_reserved",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2027",
+  "module": "PRE",
+  "legacy": "agent_session_changed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2028",
+  "module": "PRE",
+  "legacy": "agent_session_not_editable",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2029",
+  "module": "PRE",
+  "legacy": "agent_session_not_found",
+  "status": 404,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2030",
+  "module": "PRE",
+  "legacy": "agent_snapshot_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2031",
+  "module": "PRE",
+  "legacy": "agent_source_changed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2032",
+  "module": "PRE",
+  "legacy": "agent_source_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2033",
+  "module": "PRE",
+  "legacy": "agent_state_projection_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2034",
+  "module": "PRE",
+  "legacy": "agent_topic_ambiguous",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2035",
+  "module": "PRE",
+  "legacy": "agent_topic_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2036",
+  "module": "PRE",
+  "legacy": "agent_topic_source_changed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2037",
+  "module": "PRE",
+  "legacy": "agent_transaction_required",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2038",
+  "module": "PRE",
+  "legacy": "not_found",
+  "status": 404,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2039",
+  "module": "PRE",
+  "legacy": "opening_inputs_changed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2040",
+  "module": "PRE",
+  "legacy": "ops_disabled",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2041",
+  "module": "PRE",
+  "legacy": "ops_plan_missing",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2042",
+  "module": "PRE",
+  "legacy": "ops_profile_not_confirmed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2043",
+  "module": "PRE",
+  "legacy": "ops_revise_exhausted",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2044",
+  "module": "PRE",
+  "legacy": "ops_session_not_found",
+  "status": 404,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2045",
+  "module": "PRE",
+  "legacy": "ops_slot_not_missing",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2046",
+  "module": "PRE",
+  "legacy": "ops_state_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2047",
+  "module": "PRE",
+  "legacy": "ops_version_conflict",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2048",
+  "module": "PRE",
+  "legacy": "ops_voice_limit",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2049",
+  "module": "PRE",
+  "legacy": "plan_required",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2050",
+  "module": "PRE",
+  "legacy": "prelive_confirmation_changed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2051",
+  "module": "PRE",
+  "legacy": "prelive_disabled",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2052",
+  "module": "PRE",
+  "legacy": "prelive_input_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2053",
+  "module": "PRE",
+  "legacy": "prelive_inputs_changed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2054",
+  "module": "PRE",
+  "legacy": "prelive_output_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2055",
+  "module": "PRE",
+  "legacy": "prelive_owner_mismatch",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2056",
+  "module": "PRE",
+  "legacy": "prelive_plan_commit_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2057",
+  "module": "PRE",
+  "legacy": "prelive_proposal_changed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2058",
+  "module": "PRE",
+  "legacy": "prelive_provenance_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2059",
+  "module": "PRE",
+  "legacy": "prelive_question_limit",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2060",
+  "module": "PRE",
+  "legacy": "prelive_recovery_active",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2061",
+  "module": "PRE",
+  "legacy": "prelive_references_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2062",
+  "module": "PRE",
+  "legacy": "prelive_request_conflict",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2063",
+  "module": "PRE",
+  "legacy": "prelive_reservation_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2064",
+  "module": "PRE",
+  "legacy": "prelive_round_cancelled",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2065",
+  "module": "PRE",
+  "legacy": "prelive_round_in_flight",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2066",
+  "module": "PRE",
+  "legacy": "prelive_scope_consumed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2067",
+  "module": "PRE",
+  "legacy": "prelive_scope_not_found",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2068",
+  "module": "PRE",
+  "legacy": "prelive_send_already_reserved",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2069",
+  "module": "PRE",
+  "legacy": "prelive_session_changed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2070",
+  "module": "PRE",
+  "legacy": "prelive_session_closed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2071",
+  "module": "PRE",
+  "legacy": "prelive_session_not_active",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2072",
+  "module": "PRE",
+  "legacy": "prelive_session_not_found",
+  "status": 404,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2073",
+  "module": "PRE",
+  "legacy": "prelive_session_not_paused",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2074",
+  "module": "PRE",
+  "legacy": "prelive_stop_in_progress",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2075",
+  "module": "PRE",
+  "legacy": "prelive_user_basis_required",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2076",
+  "module": "PRE",
+  "legacy": "preparation_assistance_busy",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2077",
+  "module": "PRE",
+  "legacy": "profile_required",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2078",
+  "module": "PRE",
+  "legacy": "review_focus_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2079",
+  "module": "PRE",
+  "legacy": "revision_conflict",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2080",
+  "module": "PRE",
+  "legacy": "suggestion_account_mismatch",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2081",
+  "module": "PRE",
+  "legacy": "suggestion_disabled",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2082",
+  "module": "PRE",
+  "legacy": "suggestion_evidence_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2083",
+  "module": "PRE",
+  "legacy": "suggestion_existing_tonight",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2084",
+  "module": "PRE",
+  "legacy": "suggestion_input_limit",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2085",
+  "module": "PRE",
+  "legacy": "suggestion_inputs_changed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2086",
+  "module": "PRE",
+  "legacy": "suggestion_limitations_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2087",
+  "module": "PRE",
+  "legacy": "suggestion_not_found",
+  "status": 404,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2088",
+  "module": "PRE",
+  "legacy": "suggestion_owner_mismatch",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2089",
+  "module": "PRE",
+  "legacy": "suggestion_question_required",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2090",
+  "module": "PRE",
+  "legacy": "suggestion_request_conflict",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2091",
+  "module": "PRE",
+  "legacy": "tonight_intent_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2092",
+  "module": "PRE",
+  "legacy": "tonight_intent_required",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2093",
+  "module": "PRE",
+  "legacy": "workspace_changed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2094",
+  "module": "PRE",
+  "legacy": "workspace_epoch_expired",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2095",
+  "module": "PRE",
+  "legacy": "workspace_epoch_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2096",
+  "module": "PRE",
+  "legacy": "workspace_epoch_required",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2097",
+  "module": "PRE",
+  "legacy": "workspace_lease_required",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-2098",
+  "module": "PRE",
+  "legacy": "ops_plan_changed_elsewhere",
+  "status": 409,
+  "since": "2026-11-11"
+ },
+ {
+  "public_code": "BB-PRE-2099",
+  "module": "PRE",
+  "legacy": "ops_restore_expired",
+  "status": 409,
+  "since": "2026-11-11"
+ },
+ {
+  "public_code": "BB-PRE-4001",
+  "module": "PRE",
+  "legacy": "agent_budget_exhausted",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-4002",
+  "module": "PRE",
+  "legacy": "ops_budget_exhausted",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-4003",
+  "module": "PRE",
+  "legacy": "ops_plan_budget_exhausted",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-4004",
+  "module": "PRE",
+  "legacy": "prelive_budget_exhausted",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-5001",
+  "module": "PRE",
+  "legacy": "agent_model_envelope_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-5002",
+  "module": "PRE",
+  "legacy": "agent_model_failed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-5003",
+  "module": "PRE",
+  "legacy": "agent_model_incomplete",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-5004",
+  "module": "PRE",
+  "legacy": "agent_model_rejected",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-5005",
+  "module": "PRE",
+  "legacy": "agent_model_timeout",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-5006",
+  "module": "PRE",
+  "legacy": "ops_model_envelope_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-5007",
+  "module": "PRE",
+  "legacy": "ops_model_failed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-5008",
+  "module": "PRE",
+  "legacy": "ops_model_incomplete",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-5009",
+  "module": "PRE",
+  "legacy": "ops_model_output_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-5010",
+  "module": "PRE",
+  "legacy": "ops_model_rejected",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-5011",
+  "module": "PRE",
+  "legacy": "ops_model_timeout",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-5012",
+  "module": "PRE",
+  "legacy": "ops_plan_failed",
+  "status": 502,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-5013",
+  "module": "PRE",
+  "legacy": "ops_voice_failed",
+  "status": 502,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-5014",
+  "module": "PRE",
+  "legacy": "prelive_model_envelope_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-5015",
+  "module": "PRE",
+  "legacy": "prelive_model_failed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-5016",
+  "module": "PRE",
+  "legacy": "prelive_model_incomplete",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-5017",
+  "module": "PRE",
+  "legacy": "prelive_model_output_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-5018",
+  "module": "PRE",
+  "legacy": "prelive_model_rejected",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-5019",
+  "module": "PRE",
+  "legacy": "prelive_model_timeout",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-5020",
+  "module": "PRE",
+  "legacy": "suggestion_model_failed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-5021",
+  "module": "PRE",
+  "legacy": "suggestion_model_incomplete",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-5022",
+  "module": "PRE",
+  "legacy": "suggestion_model_output_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-5023",
+  "module": "PRE",
+  "legacy": "suggestion_model_rejected",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-7001",
+  "module": "PRE",
+  "legacy": "agent_model_output_invalid",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-7002",
+  "module": "PRE",
+  "legacy": "agent_model_source_invalid",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-7003",
+  "module": "PRE",
+  "legacy": "suggestion_output_incomplete",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRE-9001",
+  "module": "PRE",
+  "legacy": "method_not_allowed",
+  "status": 405,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-1001",
+  "module": "PRO",
+  "legacy": "evidence_cursor_invalid",
+  "status": 400,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-1002",
+  "module": "PRO",
+  "legacy": "evidence_dataset_changed",
+  "status": 400,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-1003",
+  "module": "PRO",
+  "legacy": "invalid_operation",
+  "status": 400,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-1004",
+  "module": "PRO",
+  "legacy": "invalid_request",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-2001",
+  "module": "PRO",
+  "legacy": "account_not_found",
+  "status": 404,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-2002",
+  "module": "PRO",
+  "legacy": "agent_disabled",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-2003",
+  "module": "PRO",
+  "legacy": "agent_message_limit",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-2004",
+  "module": "PRO",
+  "legacy": "ai_disabled",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-2005",
+  "module": "PRO",
+  "legacy": "asr_duration_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-2006",
+  "module": "PRO",
+  "legacy": "calibration_busy",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-2007",
+  "module": "PRO",
+  "legacy": "calibration_changed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-2008",
+  "module": "PRO",
+  "legacy": "calibration_confirmed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-2009",
+  "module": "PRO",
+  "legacy": "calibration_epoch_changed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-2010",
+  "module": "PRO",
+  "legacy": "calibration_request_conflict",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-2011",
+  "module": "PRO",
+  "legacy": "calibration_revision_conflict",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-2012",
+  "module": "PRO",
+  "legacy": "credential_echo_rejected",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-2013",
+  "module": "PRO",
+  "legacy": "empty_or_repeated_cursor",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-2014",
+  "module": "PRO",
+  "legacy": "evidence_snapshot_not_found",
+  "status": 404,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-2015",
+  "module": "PRO",
+  "legacy": "media_duration_outside_bounds",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-2016",
+  "module": "PRO",
+  "legacy": "media_duration_unknown",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-2017",
+  "module": "PRO",
+  "legacy": "media_not_owned",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-2018",
+  "module": "PRO",
+  "legacy": "media_processing_failed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-2019",
+  "module": "PRO",
+  "legacy": "media_source_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-2020",
+  "module": "PRO",
+  "legacy": "media_source_no_decoded_frames",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-2021",
+  "module": "PRO",
+  "legacy": "media_stopped",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-2022",
+  "module": "PRO",
+  "legacy": "no_evidence",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-2023",
+  "module": "PRO",
+  "legacy": "no_material",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-2024",
+  "module": "PRO",
+  "legacy": "not_found",
+  "status": 404,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-2025",
+  "module": "PRO",
+  "legacy": "profile_draft_changed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-2026",
+  "module": "PRO",
+  "legacy": "public_disabled",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-2027",
+  "module": "PRO",
+  "legacy": "revision_conflict",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-2028",
+  "module": "PRO",
+  "legacy": "workspace_changed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-2029",
+  "module": "PRO",
+  "legacy": "workspace_epoch_expired",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-2030",
+  "module": "PRO",
+  "legacy": "workspace_epoch_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-2031",
+  "module": "PRO",
+  "legacy": "workspace_epoch_required",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-2032",
+  "module": "PRO",
+  "legacy": "persona_restore_busy",
+  "status": 409,
+  "since": "2026-11-11"
+ },
+ {
+  "public_code": "BB-PRO-2033",
+  "module": "PRO",
+  "legacy": "persona_version_not_found",
+  "status": 404,
+  "since": "2026-11-11"
+ },
+ {
+  "public_code": "BB-PRO-3001",
+  "module": "PRO",
+  "legacy": "calibration_owner_mismatch",
+  "status": 403,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-4001",
+  "module": "PRO",
+  "legacy": "model_input_budget_exceeded",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-5001",
+  "module": "PRO",
+  "legacy": "asr_unavailable",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-5002",
+  "module": "PRO",
+  "legacy": "model_credential_unavailable",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-5003",
+  "module": "PRO",
+  "legacy": "model_duplicate_topic_id",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-5004",
+  "module": "PRO",
+  "legacy": "model_envelope_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-5005",
+  "module": "PRO",
+  "legacy": "model_evidence_missing",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-5006",
+  "module": "PRO",
+  "legacy": "model_output_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-5007",
+  "module": "PRO",
+  "legacy": "model_output_json_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-5008",
+  "module": "PRO",
+  "legacy": "model_output_schema_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-5009",
+  "module": "PRO",
+  "legacy": "model_output_truncated",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-5010",
+  "module": "PRO",
+  "legacy": "model_references_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-5011",
+  "module": "PRO",
+  "legacy": "model_rejected",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-5012",
+  "module": "PRO",
+  "legacy": "model_unavailable",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-5013",
+  "module": "PRO",
+  "legacy": "model_unsupported_count_claim",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-5014",
+  "module": "PRO",
+  "legacy": "public_evidence_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-5015",
+  "module": "PRO",
+  "legacy": "public_page_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-5016",
+  "module": "PRO",
+  "legacy": "model_request_too_large",
+  "status": 409,
+  "since": "2026-11-12"
+ },
+ {
+  "public_code": "BB-PRO-7001",
+  "module": "PRO",
+  "legacy": "decoded_audio_incomplete",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-7002",
+  "module": "PRO",
+  "legacy": "decoded_frame_incomplete",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-7003",
+  "module": "PRO",
+  "legacy": "media_source_incomplete_decode",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-7004",
+  "module": "PRO",
+  "legacy": "media_source_incomplete_jpeg",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-PRO-9001",
+  "module": "PRO",
+  "legacy": "method_not_allowed",
+  "status": 405,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-REV-1001",
+  "module": "REV",
+  "legacy": "invalid_operation",
+  "status": 400,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-REV-1002",
+  "module": "REV",
+  "legacy": "invalid_request",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-REV-1003",
+  "module": "REV",
+  "legacy": "review_evidence_limit",
+  "status": 400,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-REV-2001",
+  "module": "REV",
+  "legacy": "account_not_found",
+  "status": 404,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-REV-2002",
+  "module": "REV",
+  "legacy": "not_found",
+  "status": 404,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-REV-2003",
+  "module": "REV",
+  "legacy": "review_cleanup_pending",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-REV-2004",
+  "module": "REV",
+  "legacy": "review_disabled",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-REV-2005",
+  "module": "REV",
+  "legacy": "review_evidence_not_found",
+  "status": 404,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-REV-2006",
+  "module": "REV",
+  "legacy": "review_live_active",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-REV-2007",
+  "module": "REV",
+  "legacy": "review_not_found",
+  "status": 404,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-REV-2008",
+  "module": "REV",
+  "legacy": "revision_conflict",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-REV-2009",
+  "module": "REV",
+  "legacy": "workspace_changed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-REV-2010",
+  "module": "REV",
+  "legacy": "workspace_epoch_expired",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-REV-2011",
+  "module": "REV",
+  "legacy": "workspace_epoch_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-REV-2012",
+  "module": "REV",
+  "legacy": "workspace_epoch_required",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-REV-2013",
+  "module": "REV",
+  "legacy": "trial_review_view_only",
+  "status": 409,
+  "since": "2026-11-09",
+  "retired": "2026-11-12"
+ },
+ {
+  "public_code": "BB-REV-2014",
+  "module": "REV",
+  "legacy": "review_account_replaced",
+  "status": 409,
+  "since": "2026-11-12"
+ },
+ {
+  "public_code": "BB-REV-4001",
+  "module": "REV",
+  "legacy": "review_budget_exhausted",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-REV-4002",
+  "module": "REV",
+  "legacy": "review_regenerate_limit",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-REV-9001",
+  "module": "REV",
+  "legacy": "method_not_allowed",
+  "status": 405,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-1001",
+  "module": "SYS",
+  "legacy": "account_query_unreadable",
+  "status": 400,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-1002",
+  "module": "SYS",
+  "legacy": "candidate_platform_mismatch",
+  "status": 400,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-1003",
+  "module": "SYS",
+  "legacy": "connection_body_limit",
+  "status": 413,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-1004",
+  "module": "SYS",
+  "legacy": "connection_encoding_rejected",
+  "status": 415,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-1005",
+  "module": "SYS",
+  "legacy": "connection_json_required",
+  "status": 415,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-1006",
+  "module": "SYS",
+  "legacy": "connection_platform_unsupported",
+  "status": 400,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-1007",
+  "module": "SYS",
+  "legacy": "evidence_cursor_invalid",
+  "status": 400,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-1008",
+  "module": "SYS",
+  "legacy": "evidence_dataset_changed",
+  "status": 400,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-1009",
+  "module": "SYS",
+  "legacy": "evidence_filter_invalid",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-1010",
+  "module": "SYS",
+  "legacy": "evidence_snapshot_order_fixed",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-1011",
+  "module": "SYS",
+  "legacy": "invalid_operation",
+  "status": 400,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-1012",
+  "module": "SYS",
+  "legacy": "invalid_request",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-1013",
+  "module": "SYS",
+  "legacy": "json_required",
+  "status": 415,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-1014",
+  "module": "SYS",
+  "legacy": "live_diagnostic_batch_limit",
+  "status": 413,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-1015",
+  "module": "SYS",
+  "legacy": "ops_voice_too_large",
+  "status": 413,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-1016",
+  "module": "SYS",
+  "legacy": "plan_required",
+  "status": 400,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-1017",
+  "module": "SYS",
+  "legacy": "profile_identity_mismatch",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-1018",
+  "module": "SYS",
+  "legacy": "profile_identity_unverified",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-1019",
+  "module": "SYS",
+  "legacy": "profile_required",
+  "status": 400,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-1020",
+  "module": "SYS",
+  "legacy": "profile_revision_required",
+  "status": 400,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-1021",
+  "module": "SYS",
+  "legacy": "talent_required",
+  "status": 400,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-1022",
+  "module": "SYS",
+  "legacy": "topic_not_in_account",
+  "status": 400,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-1023",
+  "module": "SYS",
+  "legacy": "workspace_confirmation_required",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-1024",
+  "module": "SYS",
+  "legacy": "workspace_request_id_invalid",
+  "status": 422,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-1025",
+  "module": "SYS",
+  "legacy": "trial_douyin_only",
+  "status": 400,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-SYS-1026",
+  "module": "SYS",
+  "legacy": "trial_lookup_query",
+  "status": 400,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-SYS-1027",
+  "module": "SYS",
+  "legacy": "feedback_empty",
+  "status": 400,
+  "since": "2026-11-11"
+ },
+ {
+  "public_code": "BB-SYS-1028",
+  "module": "SYS",
+  "legacy": "feedback_image_invalid",
+  "status": 400,
+  "since": "2026-11-11"
+ },
+ {
+  "public_code": "BB-SYS-1029",
+  "module": "SYS",
+  "legacy": "feedback_image_too_large",
+  "status": 413,
+  "since": "2026-11-11"
+ },
+ {
+  "public_code": "BB-SYS-1030",
+  "module": "SYS",
+  "legacy": "feedback_invalid",
+  "status": 400,
+  "since": "2026-11-11"
+ },
+ {
+  "public_code": "BB-SYS-1031",
+  "module": "SYS",
+  "legacy": "candidate_changed",
+  "status": 400,
+  "since": "2026-11-12"
+ },
+ {
+  "public_code": "BB-SYS-2001",
+  "module": "SYS",
+  "legacy": "workspace_resetting",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2002",
+  "module": "SYS",
+  "legacy": "account_not_found",
+  "status": 404,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2003",
+  "module": "SYS",
+  "legacy": "advice_disabled",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2004",
+  "module": "SYS",
+  "legacy": "advice_inactive",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2005",
+  "module": "SYS",
+  "legacy": "ai_disabled",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2006",
+  "module": "SYS",
+  "legacy": "connection_account_missing",
+  "status": 404,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2007",
+  "module": "SYS",
+  "legacy": "connection_attempt_finished",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2008",
+  "module": "SYS",
+  "legacy": "connection_attempt_gone",
+  "status": 410,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2009",
+  "module": "SYS",
+  "legacy": "connection_capability_consumed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2010",
+  "module": "SYS",
+  "legacy": "connection_conflict",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2011",
+  "module": "SYS",
+  "legacy": "connection_credential_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2012",
+  "module": "SYS",
+  "legacy": "connection_handle_conflict",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2013",
+  "module": "SYS",
+  "legacy": "connection_identity_mismatch",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2014",
+  "module": "SYS",
+  "legacy": "connection_identity_unconfigured",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2015",
+  "module": "SYS",
+  "legacy": "connection_revision_conflict",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2016",
+  "module": "SYS",
+  "legacy": "connection_session_expired",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2017",
+  "module": "SYS",
+  "legacy": "connection_verification_disabled",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2018",
+  "module": "SYS",
+  "legacy": "empty_or_repeated_cursor",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2019",
+  "module": "SYS",
+  "legacy": "evidence_not_found",
+  "status": 404,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2020",
+  "module": "SYS",
+  "legacy": "evidence_snapshot_not_found",
+  "status": 404,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2021",
+  "module": "SYS",
+  "legacy": "frame_not_found",
+  "status": 404,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2022",
+  "module": "SYS",
+  "legacy": "helper_unconfigured",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2023",
+  "module": "SYS",
+  "legacy": "live_media_not_ready",
+  "status": 404,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2024",
+  "module": "SYS",
+  "legacy": "media_not_available",
+  "status": 404,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2025",
+  "module": "SYS",
+  "legacy": "no_evidence",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2026",
+  "module": "SYS",
+  "legacy": "no_material",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2027",
+  "module": "SYS",
+  "legacy": "not_found",
+  "status": 404,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2028",
+  "module": "SYS",
+  "legacy": "opening_inputs_changed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2029",
+  "module": "SYS",
+  "legacy": "prelive_confirmation_changed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2030",
+  "module": "SYS",
+  "legacy": "prelive_confirmation_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2031",
+  "module": "SYS",
+  "legacy": "prelive_inputs_changed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2032",
+  "module": "SYS",
+  "legacy": "prelive_provenance_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2033",
+  "module": "SYS",
+  "legacy": "public_disabled",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2034",
+  "module": "SYS",
+  "legacy": "reset_cancel_busy",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2035",
+  "module": "SYS",
+  "legacy": "reset_deleted_object_reappeared",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2036",
+  "module": "SYS",
+  "legacy": "reset_file_alias_forbidden",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2037",
+  "module": "SYS",
+  "legacy": "reset_file_changed_during_capture",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2038",
+  "module": "SYS",
+  "legacy": "reset_file_content_changed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2039",
+  "module": "SYS",
+  "legacy": "reset_file_identity_changed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2040",
+  "module": "SYS",
+  "legacy": "reset_file_identity_missing",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2041",
+  "module": "SYS",
+  "legacy": "reset_file_manifest_limit",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2042",
+  "module": "SYS",
+  "legacy": "reset_file_missing",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2043",
+  "module": "SYS",
+  "legacy": "reset_file_path_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2044",
+  "module": "SYS",
+  "legacy": "reset_file_stage_collision",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2045",
+  "module": "SYS",
+  "legacy": "reset_file_symlink",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2046",
+  "module": "SYS",
+  "legacy": "reset_file_type_forbidden",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2047",
+  "module": "SYS",
+  "legacy": "reset_file_unexpected",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2048",
+  "module": "SYS",
+  "legacy": "reset_maintenance_backup_path_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2049",
+  "module": "SYS",
+  "legacy": "reset_maintenance_backup_required",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2050",
+  "module": "SYS",
+  "legacy": "reset_maintenance_backup_unverified",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2051",
+  "module": "SYS",
+  "legacy": "reset_maintenance_binding_changed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2052",
+  "module": "SYS",
+  "legacy": "reset_maintenance_business_rows_changed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2053",
+  "module": "SYS",
+  "legacy": "reset_maintenance_not_required",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2054",
+  "module": "SYS",
+  "legacy": "reset_maintenance_path_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2055",
+  "module": "SYS",
+  "legacy": "reset_maintenance_receipt_failed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2056",
+  "module": "SYS",
+  "legacy": "reset_maintenance_root_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2057",
+  "module": "SYS",
+  "legacy": "reset_owned_identifier_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2058",
+  "module": "SYS",
+  "legacy": "reset_owned_process_still_running",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2059",
+  "module": "SYS",
+  "legacy": "reset_parent_identity_changed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2060",
+  "module": "SYS",
+  "legacy": "reset_source_reappeared",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2061",
+  "module": "SYS",
+  "legacy": "review_focus_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2062",
+  "module": "SYS",
+  "legacy": "revision_conflict",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2063",
+  "module": "SYS",
+  "legacy": "session_not_found",
+  "status": 404,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2064",
+  "module": "SYS",
+  "legacy": "workspace_changed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2065",
+  "module": "SYS",
+  "legacy": "workspace_epoch_expired",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2066",
+  "module": "SYS",
+  "legacy": "workspace_epoch_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2067",
+  "module": "SYS",
+  "legacy": "workspace_epoch_required",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2068",
+  "module": "SYS",
+  "legacy": "workspace_lease_rebind_forbidden",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2069",
+  "module": "SYS",
+  "legacy": "workspace_lease_required",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2070",
+  "module": "SYS",
+  "legacy": "workspace_owner_mismatch",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2071",
+  "module": "SYS",
+  "legacy": "workspace_preview_changed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2072",
+  "module": "SYS",
+  "legacy": "workspace_preview_expired",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2073",
+  "module": "SYS",
+  "legacy": "workspace_reset_disabled",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2074",
+  "module": "SYS",
+  "legacy": "workspace_reset_not_found",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2075",
+  "module": "SYS",
+  "legacy": "workspace_reset_scope_required",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2076",
+  "module": "SYS",
+  "legacy": "workspace_resource_still_running",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2077",
+  "module": "SYS",
+  "legacy": "workspace_runtime_already_running",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2078",
+  "module": "SYS",
+  "legacy": "workspace_runtime_lock_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2079",
+  "module": "SYS",
+  "legacy": "workspace_runtime_marker_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2080",
+  "module": "SYS",
+  "legacy": "workspace_runtime_root_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2081",
+  "module": "SYS",
+  "legacy": "workspace_stop_callback_must_be_synchronous",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-2082",
+  "module": "SYS",
+  "legacy": "workspace_required",
+  "status": 409,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-SYS-2083",
+  "module": "SYS",
+  "legacy": "trial_account_no_portrait",
+  "status": 409,
+  "since": "2026-11-09",
+  "retired": "2026-11-12"
+ },
+ {
+  "public_code": "BB-SYS-2084",
+  "module": "SYS",
+  "legacy": "trial_disabled",
+  "status": 404,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-SYS-2085",
+  "module": "SYS",
+  "legacy": "trial_account_only",
+  "status": 409,
+  "since": "2026-11-09",
+  "retired": "2026-11-12"
+ },
+ {
+  "public_code": "BB-SYS-2086",
+  "module": "SYS",
+  "legacy": "trial_live_running",
+  "status": 409,
+  "since": "2026-11-09",
+  "retired": "2026-11-12"
+ },
+ {
+  "public_code": "BB-SYS-2087",
+  "module": "SYS",
+  "legacy": "trial_room_unknown",
+  "status": 404,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-SYS-2088",
+  "module": "SYS",
+  "legacy": "trial_account_busy",
+  "status": 409,
+  "since": "2026-11-09",
+  "retired": "2026-11-12"
+ },
+ {
+  "public_code": "BB-SYS-2089",
+  "module": "SYS",
+  "legacy": "trial_lookup_not_found",
+  "status": 404,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-SYS-2090",
+  "module": "SYS",
+  "legacy": "trial_room_offline",
+  "status": 409,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-SYS-2091",
+  "module": "SYS",
+  "legacy": "live_identity_mismatch",
+  "status": 409,
+  "since": "2026-11-10"
+ },
+ {
+  "public_code": "BB-SYS-2092",
+  "module": "SYS",
+  "legacy": "live_room_ambiguous",
+  "status": 409,
+  "since": "2026-11-10"
+ },
+ {
+  "public_code": "BB-SYS-2093",
+  "module": "SYS",
+  "legacy": "trial_room_voice",
+  "status": 409,
+  "since": "2026-11-10"
+ },
+ {
+  "public_code": "BB-SYS-2094",
+  "module": "SYS",
+  "legacy": "feedback_disabled",
+  "status": 409,
+  "since": "2026-11-11"
+ },
+ {
+  "public_code": "BB-SYS-2095",
+  "module": "SYS",
+  "legacy": "persona_restore_busy",
+  "status": 409,
+  "since": "2026-11-11"
+ },
+ {
+  "public_code": "BB-SYS-2096",
+  "module": "SYS",
+  "legacy": "persona_version_not_found",
+  "status": 404,
+  "since": "2026-11-11"
+ },
+ {
+  "public_code": "BB-SYS-2097",
+  "module": "SYS",
+  "legacy": "live_status_unrecognized",
+  "status": 409,
+  "since": "2026-11-11"
+ },
+ {
+  "public_code": "BB-SYS-2098",
+  "module": "SYS",
+  "legacy": "account_replaced",
+  "status": 409,
+  "since": "2026-11-12"
+ },
+ {
+  "public_code": "BB-SYS-2099",
+  "module": "SYS",
+  "legacy": "candidate_unread",
+  "status": 409,
+  "since": "2026-11-12"
+ },
+ {
+  "public_code": "BB-SYS-3001",
+  "module": "SYS",
+  "legacy": "connection_origin_rejected",
+  "status": 403,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-3002",
+  "module": "SYS",
+  "legacy": "connection_owner_mismatch",
+  "status": 403,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-3003",
+  "module": "SYS",
+  "legacy": "connection_preflight_rejected",
+  "status": 403,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-3004",
+  "module": "SYS",
+  "legacy": "host_rejected",
+  "status": 403,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-3005",
+  "module": "SYS",
+  "legacy": "https_required",
+  "status": 403,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-3006",
+  "module": "SYS",
+  "legacy": "origin_rejected",
+  "status": 403,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-3007",
+  "module": "SYS",
+  "legacy": "session_required",
+  "status": 401,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-3008",
+  "module": "SYS",
+  "legacy": "login_required",
+  "status": 401,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-SYS-3009",
+  "module": "SYS",
+  "legacy": "account_disabled",
+  "status": 403,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-SYS-3010",
+  "module": "SYS",
+  "legacy": "workspace_unavailable",
+  "status": 403,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-SYS-4001",
+  "module": "SYS",
+  "legacy": "connection_verification_busy",
+  "status": 429,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-4002",
+  "module": "SYS",
+  "legacy": "model_input_budget_exceeded",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-4003",
+  "module": "SYS",
+  "legacy": "feedback_too_frequent",
+  "status": 429,
+  "since": "2026-11-11"
+ },
+ {
+  "public_code": "BB-SYS-4004",
+  "module": "SYS",
+  "legacy": "feedback_busy",
+  "status": 429,
+  "since": "2026-11-11"
+ },
+ {
+  "public_code": "BB-SYS-5002",
+  "module": "SYS",
+  "legacy": "connection_body_timeout",
+  "status": 408,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-5003",
+  "module": "SYS",
+  "legacy": "connection_identity_rejected",
+  "status": 502,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-5004",
+  "module": "SYS",
+  "legacy": "connection_identity_response_invalid",
+  "status": 502,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-5005",
+  "module": "SYS",
+  "legacy": "connection_identity_unavailable",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-5006",
+  "module": "SYS",
+  "legacy": "connection_key_invalid",
+  "status": 503,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-5007",
+  "module": "SYS",
+  "legacy": "connection_key_unavailable",
+  "status": 503,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-5008",
+  "module": "SYS",
+  "legacy": "connection_preview_unavailable",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-5009",
+  "module": "SYS",
+  "legacy": "connection_provider_unavailable",
+  "status": 503,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-5010",
+  "module": "SYS",
+  "legacy": "connection_response_encoding",
+  "status": 502,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-5011",
+  "module": "SYS",
+  "legacy": "connection_response_limit",
+  "status": 502,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-5012",
+  "module": "SYS",
+  "legacy": "connection_upstream_timeout",
+  "status": 504,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-5013",
+  "module": "SYS",
+  "legacy": "connection_upstream_unavailable",
+  "status": 502,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-5014",
+  "module": "SYS",
+  "legacy": "frontend_pending",
+  "status": 503,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-5015",
+  "module": "SYS",
+  "legacy": "live_playlist_invalid",
+  "status": 502,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-5016",
+  "module": "SYS",
+  "legacy": "live_start_failed",
+  "status": 502,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-5017",
+  "module": "SYS",
+  "legacy": "media_unavailable",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-5018",
+  "module": "SYS",
+  "legacy": "model_credential_unavailable",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-5019",
+  "module": "SYS",
+  "legacy": "model_envelope_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-5020",
+  "module": "SYS",
+  "legacy": "model_evidence_missing",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-5021",
+  "module": "SYS",
+  "legacy": "model_job_changed",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-5022",
+  "module": "SYS",
+  "legacy": "model_output_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-5023",
+  "module": "SYS",
+  "legacy": "model_rejected",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-5024",
+  "module": "SYS",
+  "legacy": "model_unavailable",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-5025",
+  "module": "SYS",
+  "legacy": "public_credential_unavailable",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-5026",
+  "module": "SYS",
+  "legacy": "public_evidence_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-5027",
+  "module": "SYS",
+  "legacy": "public_page_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-5028",
+  "module": "SYS",
+  "legacy": "public_response_invalid",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-5029",
+  "module": "SYS",
+  "legacy": "public_response_too_large",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-5030",
+  "module": "SYS",
+  "legacy": "public_source_rejected",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-5031",
+  "module": "SYS",
+  "legacy": "public_timeout",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-5032",
+  "module": "SYS",
+  "legacy": "reset_drain_timeout",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-5033",
+  "module": "SYS",
+  "legacy": "system_maintenance",
+  "status": 503,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-5034",
+  "module": "SYS",
+  "legacy": "trial_lookup_failed",
+  "status": 502,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-SYS-5035",
+  "module": "SYS",
+  "legacy": "trial_rooms_unavailable",
+  "status": 503,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-SYS-5036",
+  "module": "SYS",
+  "legacy": "feedback_save_failed",
+  "status": 503,
+  "since": "2026-11-11"
+ },
+ {
+  "public_code": "BB-SYS-7001",
+  "module": "SYS",
+  "legacy": "reset_process_audit_incomplete",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-7002",
+  "module": "SYS",
+  "legacy": "workspace_shutdown_incomplete",
+  "status": 409,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-7003",
+  "module": "SYS",
+  "legacy": "reset_archive_incomplete",
+  "status": 409,
+  "since": "2026-11-08"
+ },
+ {
+  "public_code": "BB-SYS-9001",
+  "module": "SYS",
+  "legacy": "connection_method_rejected",
+  "status": 405,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-SYS-9002",
+  "module": "SYS",
+  "legacy": "method_not_allowed",
+  "status": 405,
+  "since": "2026-11-07"
+ },
+ {
+  "public_code": "BB-USR-1001",
+  "module": "USR",
+  "legacy": "phone_invalid",
+  "status": 422,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-USR-1002",
+  "module": "USR",
+  "legacy": "captcha_required",
+  "status": 428,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-USR-1003",
+  "module": "USR",
+  "legacy": "captcha_invalid",
+  "status": 422,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-USR-1004",
+  "module": "USR",
+  "legacy": "code_invalid",
+  "status": 422,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-USR-1005",
+  "module": "USR",
+  "legacy": "consent_required",
+  "status": 422,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-USR-1006",
+  "module": "USR",
+  "legacy": "invalid_request",
+  "status": 422,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-USR-1007",
+  "module": "USR",
+  "legacy": "invalid_operation",
+  "status": 400,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-USR-2001",
+  "module": "USR",
+  "legacy": "challenge_expired",
+  "status": 410,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-USR-2002",
+  "module": "USR",
+  "legacy": "claim_unavailable",
+  "status": 409,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-USR-2003",
+  "module": "USR",
+  "legacy": "claim_has_workspace",
+  "status": 409,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-USR-2004",
+  "module": "USR",
+  "legacy": "workspace_not_ready",
+  "status": 409,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-USR-2005",
+  "module": "USR",
+  "legacy": "account_not_found",
+  "status": 404,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-USR-2006",
+  "module": "USR",
+  "legacy": "not_found",
+  "status": 404,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-USR-2007",
+  "module": "USR",
+  "legacy": "revision_conflict",
+  "status": 409,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-USR-2008",
+  "module": "USR",
+  "legacy": "workspace_changed",
+  "status": 409,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-USR-2009",
+  "module": "USR",
+  "legacy": "workspace_epoch_expired",
+  "status": 409,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-USR-2010",
+  "module": "USR",
+  "legacy": "workspace_epoch_invalid",
+  "status": 409,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-USR-2011",
+  "module": "USR",
+  "legacy": "workspace_epoch_required",
+  "status": 409,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-USR-2012",
+  "module": "USR",
+  "legacy": "deletion_blocked",
+  "status": 409,
+  "since": "2026-11-10"
+ },
+ {
+  "public_code": "BB-USR-2013",
+  "module": "USR",
+  "legacy": "deletion_exists",
+  "status": 409,
+  "since": "2026-11-10"
+ },
+ {
+  "public_code": "BB-USR-2014",
+  "module": "USR",
+  "legacy": "deletion_not_cancellable",
+  "status": 409,
+  "since": "2026-11-10"
+ },
+ {
+  "public_code": "BB-USR-2015",
+  "module": "USR",
+  "legacy": "legal_doc_unavailable",
+  "status": 404,
+  "since": "2026-11-11"
+ },
+ {
+  "public_code": "BB-USR-3001",
+  "module": "USR",
+  "legacy": "login_required",
+  "status": 401,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-USR-3002",
+  "module": "USR",
+  "legacy": "login_disabled",
+  "status": 403,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-USR-3003",
+  "module": "USR",
+  "legacy": "account_disabled",
+  "status": 403,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-USR-3004",
+  "module": "USR",
+  "legacy": "workspace_unavailable",
+  "status": 403,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-USR-3005",
+  "module": "USR",
+  "legacy": "account_deleting",
+  "status": 403,
+  "since": "2026-11-10"
+ },
+ {
+  "public_code": "BB-USR-4001",
+  "module": "USR",
+  "legacy": "sms_rate_limited",
+  "status": 429,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-USR-4002",
+  "module": "USR",
+  "legacy": "sms_busy",
+  "status": 429,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-USR-4003",
+  "module": "USR",
+  "legacy": "claim_rate_limited",
+  "status": 429,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-USR-4004",
+  "module": "USR",
+  "legacy": "verify_locked",
+  "status": 429,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-USR-5001",
+  "module": "USR",
+  "legacy": "sms_unavailable",
+  "status": 503,
+  "since": "2026-11-09"
+ },
+ {
+  "public_code": "BB-USR-9001",
+  "module": "USR",
+  "legacy": "method_not_allowed",
+  "status": 405,
+  "since": "2026-11-09"
+ }
+]

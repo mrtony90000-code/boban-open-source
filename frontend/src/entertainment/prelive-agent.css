@@ -1,0 +1,73 @@
+.pa-root { --pa-bottom: 24px; font-family: var(--font, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif); color: var(--ink, #142a3b); font-size: 14px; line-height: 1.6; }
+.pa-root * { box-sizing: border-box; }
+/* The panel is mounted only while expanded. Keep the separate reset dialog's
+   layer intact, but remove its floating entry from the panel's input surface. */
+body:has(.pa-panel) .workspace-reset-control .workspace-reset-entry { visibility: hidden; pointer-events: none; }
+body:has(.pa-panel) .workspace-reset-control { pointer-events: none; }
+body:has(.pa-panel) .workspace-reset-control .workspace-reset-backdrop { pointer-events: auto; }
+.pa-root button, .pa-root input, .pa-root textarea, .pa-root select { font: inherit; }
+.pa-root button { cursor: pointer; }
+.pa-root button:disabled { cursor: not-allowed; opacity: .5; }
+.pa-root :focus-visible { outline: 3px solid #68c9bd; outline-offset: 3px; }
+.pa-root h2, .pa-root h3, .pa-root h4, .pa-root p { margin: 0; }
+.pa-launcher { position: fixed; z-index: 36; right: 24px; bottom: calc(var(--pa-bottom) + env(safe-area-inset-bottom, 0px)); min-height: 50px; display: flex; align-items: center; gap: 9px; border: 1px solid #29b9a8; border-radius: 18px; padding: 10px 17px; background: linear-gradient(135deg, #12354c, #0a726c); color: #fff; box-shadow: 0 6px 22px #142a3b26; font-weight: 600; }
+.pa-launcher small { display: block; color: #c3ede6; font-size: 11px; font-weight: 400; }
+.pa-mark { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; color: #8bf0da; background: #ffffff12; font-size: 23px; }
+.pa-panel { position: fixed; z-index: 37; top: max(88px, calc(var(--top, 72px) + 12px)); right: 24px; bottom: calc(86px + var(--pa-bottom) - 24px + env(safe-area-inset-bottom, 0px)); width: min(440px, calc(100vw - 48px)); min-height: 280px; display: flex; flex-direction: column; border: 1px solid #d7e5e8; border-radius: 22px; background: #fff; box-shadow: 0 20px 80px #0c22352e, 0 3px 12px #0c223514; overflow: hidden; }
+.pa-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 19px 22px 17px; background: linear-gradient(115deg, #eefaf7, #f5f9fc); border-bottom: 1px solid #e4eeef; }
+.pa-eyebrow { color: #52837c; font-size: 11px; letter-spacing: .06em; }
+.pa-header h2 { font-size: 21px; font-weight: 800; color: #16384a; outline: none; }
+.pa-header p { margin-top: 2px; color: #627985; font-size: 12px; overflow-wrap: anywhere; }
+.pa-icon-button { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid #d9e8e8; border-radius: 11px; background: #fff; color: #547680; font-size: 25px !important; }
+.pa-scroll { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 18px; scrollbar-width: thin; scroll-padding-block: 12px; }
+.pa-scroll > * + * { margin-top: 15px; }
+.pa-progress { display: grid; gap: 8px; padding: 11px 13px; border: 1px solid #e7eff1; border-radius: 13px; background: #f8fbfc; }
+.pa-progress > div { display: flex; gap: 8px; align-items: baseline; }
+.pa-progress strong { font-size: 12px; font-weight: 500; }
+.pa-progress small { display: block; color: #6a7f8d; font-size: 11px; white-space: pre-wrap; }
+.pa-progress-dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: #a0b2ba; }
+.pa-progress-dot.ready { background: #0b9e8f; }.pa-progress-dot.waiting { background: #4b7cf0; }.pa-progress-dot.failed, .pa-progress-dot.missing { background: #d48a28; }
+.pa-note { color: #6a7f8d; font-size: 12px; line-height: 1.65; }
+.pa-warn { color: #956018; font-size: 12px; }
+.pa-empty { padding: 18px 12px; text-align: center; }
+.pa-empty h3 { font-size: 17px; }.pa-empty p { color: #6a7f8d; margin: 8px 0 16px; }
+.pa-button { display: inline-flex; justify-content: center; align-items: center; gap: 6px; min-height: 38px; border: 1px solid #c8ddd9; border-radius: 11px; padding: 8px 13px; background: #fff; color: #08776c; font-weight: 600 !important; font-size: 13px !important; }
+.pa-button:hover:not(:disabled) { background: #effaf7; }.pa-button + .pa-button { margin-left: 7px; }
+.pa-primary { background: linear-gradient(#12a996, #09897b); border-color: transparent; color: #fff; }.pa-primary:hover:not(:disabled) { background: #08867a; }
+.pa-wide { width: 100%; margin-top: 12px; }
+.pa-text-button { border: 0; padding: 3px 0; background: transparent; color: #0a897c; font-size: 12px !important; text-decoration: underline; text-underline-offset: 3px; }
+.pa-scope-notice, .pa-error, .pa-dirty, .pa-end-confirm { padding: 12px 14px; border-radius: 12px; border: 1px solid #e9d9b9; background: #fffbf2; color: #795c29; font-size: 12px; }
+.pa-scope-notice p, .pa-error p, .pa-end-confirm p { margin: 4px 0 9px; }.pa-dirty button + button { margin-left: 14px; }
+.pa-error { background: #fff6f4; border-color: #eed7d0; color: #994d3e; }
+.pa-success { background: #eaf8f3; color: #0c7565; border: 1px solid #cceadd; border-radius: 12px; padding: 11px 13px; font-size: 12px; }
+.pa-thread { display: flex; flex-direction: column; gap: 14px; }
+.pa-message { max-width: 96%; padding: 12px 14px; border-radius: 14px; font-size: 13px; overflow-wrap: anywhere; }
+.pa-message small { display: block; margin-bottom: 5px; color: #6a7f8d; font-size: 11px; }.pa-message p { white-space: pre-wrap; }
+.pa-user { align-self: flex-end; border-bottom-right-radius: 4px; background: #edf7f5; border: 1px solid #d4ece5; }.pa-assistant { align-self: flex-start; border-bottom-left-radius: 4px; background: #f5f8fa; border: 1px solid #e8eff3; }
+.pa-question { font-weight: 600; margin-top: 8px !important; }.pa-message .pa-note { margin-top: 7px; }
+.pa-running { display: flex; align-items: center; gap: 12px; justify-content: space-between; font-size: 12px; color: #5f7784; }.pa-running .pa-button { flex: none; }
+.pa-quick-actions { display: flex; flex-wrap: wrap; gap: 7px; }.pa-quick-actions button { border: 1px solid #dce7e9; border-radius: 999px; background: #fff; color: #548176; font-size: 12px; padding: 5px 10px; }
+.pa-change-group { margin-top: 16px; }.pa-change-group > header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 7px; }.pa-change-group h3 { font-size: 14px; }.pa-change-group > header span { font-size: 11px; color: #6a7f8d; }
+.pa-change { border: 1px solid #e0e8ed; border-radius: 12px; padding: 12px; margin-top: 10px; background: #fff; }.pa-change.is-selected { border-color: #8bd0bc; background: #fbfefc; }
+.pa-change-title { display: flex; justify-content: space-between; align-items: center; }.pa-change-title h4 { font-size: 13px; }.pa-change-title span { font-size: 10px; background: #edf4f5; border-radius: 5px; padding: 1px 5px; color: #6a7f8d; }
+.pa-old { padding: 8px 10px; border-radius: 8px; background: #f5f7f9; margin: 9px 0; font-size: 12px; }.pa-old span { color: #7c8d97; font-size: 11px; }.pa-old p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.pa-editor-label { display: block; font-size: 11px; color: #588076; margin-bottom: 5px; }
+.pa-edit-intent { display: block; margin-top: 7px !important; color: #588076; font-size: 12px; }
+.pa-root textarea, .pa-root input:not([type=checkbox]), .pa-root select { min-width: 0; border: 1px solid #dbe5e9; border-radius: 8px; padding: 8px 9px; width: 100%; background: #fff; color: #243e50; font-size: 12px; }
+.pa-root textarea { resize: vertical; min-height: 56px; line-height: 1.65; }.pa-root input[type=checkbox] { accent-color: #0b9e8f; width: 15px; height: 15px; flex: none; }
+.pa-check { display: flex; align-items: flex-start; gap: 7px; font-size: 12px; margin-top: 11px; }.pa-check input { margin-top: 3px; }
+.pa-options { display: grid; gap: 7px; }.pa-options label { display: flex; align-items: flex-start; gap: 7px; font-size: 12px; }
+.pa-list-editor { display: grid; gap: 8px; }.pa-list-editor > div { display: flex; align-items: center; gap: 7px; }.pa-list-editor > div > span { flex: 1; font-size: 12px; }.pa-list-editor button { border: 1px solid #dce7e9; background: #f8fbfb; color: #517e75; border-radius: 7px; padding: 4px 7px; font-size: 11px; flex: none; }.pa-list-editor .pa-segment { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border: 1px solid #e6edef; border-radius: 8px; padding: 7px; }.pa-segment label { display: flex; align-items: center; gap: 5px; font-size: 11px; }.pa-segment input[type=number] { width: 65px; }
+.pa-sources { color: #6a7f8d; font-size: 11px; margin-top: 7px; }.pa-sources summary { cursor: pointer; }.pa-sources article { margin-top: 6px; background: #f8fafb; border-radius: 7px; padding: 7px; }.pa-sources p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.pa-confirm { margin-top: 16px; border: 1px solid #aadbc9; border-radius: 14px; padding: 14px; background: #f2fbf6; }.pa-confirm h3 { font-size: 15px; }.pa-confirm article { margin-top: 10px; padding-bottom: 9px; border-bottom: 1px solid #dceee4; font-size: 12px; }.pa-confirm p { white-space: pre-wrap; overflow-wrap: anywhere; }.pa-confirm article span { color: #68887b; }.pa-confirm .pa-note, .pa-confirm .pa-warn { margin-top: 9px; }
+.pa-ready { border: 1px solid #e1e9ec; border-radius: 12px; padding: 12px; margin-top: 17px; font-size: 13px; }.pa-ready > summary { font-weight: 600; cursor: pointer; }.pa-ready > p { margin-top: 8px; }
+.pa-session-actions { display: flex; justify-content: space-between; padding-top: 7px; border-top: 1px solid #edf1f3; }
+.pa-composer { flex: none; padding: 12px 17px max(14px, env(safe-area-inset-bottom, 0px)); border-top: 1px solid #e4ecef; background: #fff; }.pa-composer > label { display: block; font-size: 11px; color: #6a7f8d; margin-bottom: 5px; }.pa-composer > textarea { max-height: 130px; min-height: 62px; font-size: 13px; }.pa-composer > div { display: flex; align-items: center; justify-content: flex-end; gap: 11px; margin-top: 7px; }.pa-composer small { font-size: 10px; color: #81939e; margin-right: auto; }
+@media (max-width: 640px) {
+  .pa-root { --pa-bottom: 88px; }
+  .pa-launcher { right: 14px; padding: 9px 13px; min-height: 46px; border-radius: 15px; }
+  .pa-panel { top: env(safe-area-inset-top, 0px); bottom: calc(76px + env(safe-area-inset-bottom, 0px)); right: 0; width: 100%; min-height: 0; max-height: calc(100dvh - 76px - env(safe-area-inset-bottom, 0px)); border-radius: 0; border: 0; }
+  .pa-header { padding: 13px 17px; }.pa-header h2 { font-size: 19px; }.pa-scroll { padding: 15px; }
+}
+@media (max-width: 900px) { .pa-launcher { left: 16px; right: auto; } }
+@media (prefers-reduced-motion: reduce) { .pa-root * { scroll-behavior: auto; transition: none !important; } }

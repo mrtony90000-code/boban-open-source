@@ -1,0 +1,53 @@
+/* 观众徽章、本场贡献榜、资料卡（按演示页 src/demo-h 确认的样式）。 */
+.vi-badges { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px; margin-left: 4px; vertical-align: 1px; white-space: normal; }
+.vi-grade, .vi-club, .vi-rank, .vi-maybe { display: inline-flex; align-items: center; gap: 2px; height: 18px; padding: 0 6px; border-radius: 9px; font-size: 11px; font-weight: 700; line-height: 18px; white-space: nowrap; }
+.vi-grade i { font-style: normal; font-size: 9px; }
+.vi-grade.t1 { background: #eef1f4; color: #5b6b78; }
+.vi-grade.t2 { background: #e3eefc; color: #2f5aa8; }
+.vi-grade.t3 { background: #f3e6ff; color: #7a3cc2; }
+.vi-grade.t4 { background: linear-gradient(90deg, #ffd88a, #ffb36b); color: #7a3b00; }
+.vi-club { background: #ffe9f1; color: #c2366f; max-width: 9em; overflow: hidden; text-overflow: ellipsis; }
+.vi-club b { margin-left: 3px; padding: 0 4px; border-radius: 6px; background: #c2366f; color: #fff; font-size: 10px; line-height: 14px; }
+.vi-rank { padding: 0 5px; color: #fff; }
+.vi-rank.r1 { background: #e2a84b; } .vi-rank.r2 { background: #9aa8b5; } .vi-rank.r3 { background: #c08457; }
+.vi-maybe { background: transparent; color: var(--muted, #6b7a89); font-weight: 500; border: 1px dashed #c6cfd7; }
+.advice-stage .vi-maybe { color: var(--stage-ink-2, #9fb0bf); border-color: var(--stage-line, #3a4a58); }
+
+/* 名字按钮（点开资料卡）：看起来和原来的名字一样 */
+.vi-name { border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; }
+.vi-name:hover { text-decoration: underline; }
+.vi-name:focus-visible { outline: 2px solid var(--teal, #1f7a5a); outline-offset: 2px; }
+
+/* 本场贡献榜 */
+.vi-board { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 6px 10px; border-radius: 10px; background: #fbf7ef; margin: 0 0 8px; }
+.vi-board-title { font-size: 12px; color: #a3762a; font-weight: 700; }
+.vi-board-item { display: inline-flex; align-items: center; gap: 4px; border: 0; background: #fff; border-radius: 14px; padding: 2px 8px 2px 2px; font: inherit; font-size: 13px; color: inherit; }
+button.vi-board-item { cursor: pointer; }
+.vi-board-item .vi-rank { height: 16px; min-width: 16px; justify-content: center; padding: 0; border-radius: 8px; font-size: 10px; }
+.vi-board-name { max-width: 6em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 资料卡 */
+.vi-card-wrap { position: relative; }
+.vi-card { position: absolute; top: 8px; right: 8px; width: min(300px, calc(100% - 16px)); box-sizing: border-box; background: #fff; color: var(--ink, #1f2a33); border-radius: 14px; box-shadow: 0 10px 30px rgba(20, 30, 40, .18); padding: 14px; z-index: 10; outline: none; font-size: 14px; }
+.vi-card-head { display: flex; gap: 10px; align-items: center; }
+.vi-card-name { min-width: 0; }
+.vi-card-name strong { display: block; font-size: 16px; overflow-wrap: anywhere; }
+.vi-card-name small { color: var(--muted, #6b7a89); }
+.vi-x { margin-left: auto; border: 0; background: none; font-size: 20px; line-height: 1; cursor: pointer; color: #8a97a3; align-self: flex-start; padding: 2px 6px; }
+.vi-card dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 12px 0; }
+.vi-card dt { color: var(--muted, #6b7a89); }
+.vi-card dd { margin: 0; }
+.vi-card dd small { color: var(--muted, #6b7a89); font-size: 12px; }
+.vi-home { display: inline-block; font-weight: 600; }
+.vi-note { margin: 0; font-size: 12px; line-height: 1.5; color: var(--muted, #6b7a89); }
+.vi-source { margin: 8px 0 0; font-size: 11px; color: var(--muted, #8a97a3); }
+
+/* 复盘列表的头像行 */
+.vi-row { display: flex; gap: 10px; align-items: flex-start; }
+.vi-row > :last-child { min-width: 0; flex: 1; }
+.live-events-card { position: relative; }
+
+/* 资料卡上的「当普通观众」，要一眼能看到、手指好点。 */
+.vi-staff { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0 4px; padding: 8px 10px; border-radius: 8px; background: var(--amber-l, #fff4e5); }
+.vi-staff span { font-size: 13px; }
+.vi-ordinary { min-height: 36px; white-space: nowrap; }

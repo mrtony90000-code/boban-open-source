@@ -1,0 +1,191 @@
+/* 播后复盘 v3：结论先行。沿用 design.css 的颜色与卡片 token。 */
+.rv { display: flex; flex-direction: column; gap: 18px; }
+.rv .card { padding: 22px 24px; }
+.rv-muted { color: var(--muted); font-size: 13px; }
+.rv-small { font-size: 12px; margin-top: 10px; }
+.rv-link { border: 0; background: none; padding: 0; color: var(--teal-d); font-size: 12.5px; font-weight: 600; }
+.rv-link:hover { text-decoration: underline; }
+
+/* 顶部结论 */
+.rv-hero { background: linear-gradient(135deg, #f1fbf9 0%, #fff 55%); }
+.rv-hero-top { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-bottom: 14px; }
+.rv-session { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+.rv-session select { border: 1px solid var(--line); border-radius: 9px; padding: 5px 8px; background: #fff; font: inherit; font-size: 12.5px; color: var(--ink); max-width: 100%; }
+/* A8：标签不许被下拉框挤成竖排；手机上标签放到下拉框上面，下拉框占满一行。 */
+.rv-session > span { white-space: nowrap; flex: none; }
+.rv-session select { min-width: 0; }
+@media (max-width: 760px) {
+ .rv-session { flex-direction: column; align-items: stretch; gap: 4px; width: 100%; }
+ .rv-session select { width: 100%; min-height: 44px; font-size: 16px; }
+}
+.rv-kicker { font-size: 12.5px; color: var(--teal-d); font-weight: 700; letter-spacing: .5px; }
+.rv-headline { font-size: 26px; line-height: 1.35; font-weight: 800; margin-top: 4px; color: var(--ink); }
+.rv-headline-pending { color: var(--muted); font-size: 15px; padding: 6px 0; }
+.rv-generating, .rv-failed { display: flex; align-items: center; gap: 14px; padding: 6px 0; flex-wrap: wrap; }
+.rv-generating b, .rv-failed b { display: block; font-size: 18px; }
+.rv-generating small, .rv-failed small { color: var(--muted); font-size: 13px; display: block; }
+.rv-failed { flex-direction: column; align-items: flex-start; gap: 6px; }
+.rv-spinner { width: 26px; height: 26px; border-radius: 50%; border: 3px solid var(--teal-l); border-top-color: var(--teal); animation:rv-spin var(--dur-spin) linear infinite; flex: none; }
+@keyframes rv-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .rv-spinner { animation: none; } }
+.rv-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 10px; margin: 18px 0 0; }
+.rv-kpi { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 14px; margin: 0; }
+.rv-kpi dt { font-size: 12px; color: var(--muted); }
+.rv-kpi dd { margin: 2px 0 0; font-size: 22px; font-weight: 800; color: var(--ink); line-height: 1.2; }
+.rv-kpi small { font-size: 11.5px; color: var(--muted-2); }
+
+/* 下一场怎么改 */
+.rv-next { border: 1px solid #bfe3dc; }
+.rv-next-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.rv-next-list > li { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 12px 14px; background: #fff; display: flex; flex-direction: column; gap: 6px; }
+.rv-next-list > li.on { border-color: #9fd9cf; background: var(--teal-ll); }
+.rv-check { display: flex; align-items: center; gap: 8px; font-size: 15px; cursor: pointer; }
+.rv-check input { width: 16px; height: 16px; accent-color: var(--teal); }
+.rv-next textarea { width: 100%; border: 1px solid #cfe5e0; border-radius: 10px; padding: 8px 10px; resize: vertical; font-size: 13.5px; background: #fff; line-height: 1.55; }
+.rv-basis { font-size: 12.5px; color: var(--muted); }
+.rv-next-actions { display: flex; justify-content: flex-end; margin-top: 14px; }
+
+/* 时刻 + 侧栏 */
+.rv-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: 18px; align-items: start; }
+.rv-side { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.rv-chart { margin: 12px 0 6px; }
+.rv-chart svg { width: 100%; display: block; }
+.rv-chart text { font-size: 10.5px; fill: var(--muted-2); }
+.rv-chart figcaption { font-size: 11.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.rv-chart figcaption i { display: inline-block; width: 14px; height: 8px; border-radius: 2px; margin-left: 6px; }
+.rv-online-line { fill: none; stroke: var(--teal); stroke-width: 2; }
+.rv-chat-bar { fill: #9aa8b6; }
+.rv-band { opacity: .2; }
+.rv-band.focus { opacity: .32; }
+.rv-band-high { fill: var(--teal); }
+.rv-band-cold { fill: var(--blue); }
+.rv-band-drop { fill: var(--rose); }
+.rv-lg-line { background: var(--teal); height: 3px !important; }
+.rv-lg-bar { background: #9aa8b6; }
+.rv-lg-high { background: rgba(11, 158, 143, .2); }
+.rv-lg-cold { background: rgba(75, 124, 240, .2); }
+.rv-moment-list { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-direction: column; gap: 10px; }
+.rv-moment { border-left: 4px solid var(--line); background: #fbfdfd; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 10px 14px; transition:background var(--dur-1); }
+.rv-moment.focus { background: var(--teal-ll); }
+.rv-moment.rv-high { border-left-color: var(--teal); }
+.rv-moment.rv-cold { border-left-color: var(--blue); }
+.rv-moment.rv-drop { border-left-color: var(--rose); }
+.rv-moment-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.rv-moment-head b { font-size: 15px; }
+.rv-moment p { margin-top: 4px; font-size: 13.5px; color: var(--ink-2); }
+.rv-takeaway { color: var(--teal-dd) !important; font-weight: 600; }
+.rv-badge { font-size: 11.5px; font-weight: 700; padding: 1px 8px; border-radius: 99px; }
+.rv-badge-high { background: var(--teal-l); color: var(--teal-dd); }
+.rv-badge-cold { background: var(--blue-l); color: #3359b8; }
+.rv-badge-drop { background: var(--rose-l); color: #b23447; }
+.rv-moment-time { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rv-evidence { margin-top: 6px; }
+.rv-quotes { list-style: none; padding: 8px 10px; margin: 6px 0 0; background: #fff; border: 1px dashed var(--line); border-radius: 10px; display: flex; flex-direction: column; gap: 5px; }
+.rv-quote { font-size: 12.5px; line-height: 1.5; display: flex; gap: 6px; align-items: baseline; }
+.rv-quote b { flex: none; color: var(--ink-2); }
+.rv-quote-host b { color: var(--teal-dd); }
+.rv-quote-advice b { color: var(--violet); }
+.rv-quote-time { flex: none; color: var(--muted-2); font-variant-numeric: tabular-nums; }
+.rv-quote-empty { font-size: 12px; color: var(--muted); }
+
+.rv-question-list, .rv-viewer-list { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-direction: column; gap: 10px; }
+.rv-question-list > li { border-bottom: 1px solid var(--line-2); padding-bottom: 10px; }
+.rv-question-list > li:last-child { border-bottom: 0; padding-bottom: 0; }
+.rv-question-head { display: flex; align-items: center; gap: 8px; }
+.rv-question-text { font-size: 14px; margin-top: 3px; }
+.rv-reply { font-size: 13px; color: var(--teal-dd); background: var(--teal-ll); border-radius: 8px; padding: 5px 9px; margin-top: 5px; }
+.rv-answer { font-size: 11px; padding: 0 7px; border-radius: 99px; margin-left: auto; }
+/* R-2：没接住用中性灰，不用红色 */
+.rv-answer-no { background: var(--line-2); color: var(--ink-2); }
+.rv-answer-partly { background: var(--line-2); color: var(--muted); }
+.rv-masked { font-weight: 400; font-size: 11px; color: var(--muted-2); margin-left: 4px; }
+.rv-viewer-head { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
+.rv-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+.rv-chips span { font-size: 11.5px; background: var(--line-2); color: var(--ink-2); border-radius: 99px; padding: 1px 8px; }
+.rv-sample { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+
+/* 建议使用 */
+.rv-advice-lead { font-size: 14px; margin-top: 8px; }
+.rv-advice-rate { font-size: 16px; font-weight: 800; }
+.rv-advice-how { font-size: 12.5px; margin-top: 4px; }
+.rv-advice .rv-takeaway { margin-top: 4px; font-size: 13.5px; }
+.rv-advice-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 12px; }
+.rv-advice-group { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; display: flex; flex-direction: column; font-size: 13px; }
+.rv-advice-group span { font-size: 18px; font-weight: 800; }
+.rv-advice-group small { font-size: 11.5px; color: var(--teal-dd); }
+.rv-adoption { list-style: none; padding: 0; margin: 12px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }
+.rv-adoption li { display: flex; gap: 10px; background: #fbfdfd; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 13px; }
+.rv-adoption p { margin-bottom: 3px; }
+
+.rv-about { font-size: 12.5px; color: var(--muted); padding: 0 4px; }
+.rv-about summary { cursor: pointer; color: var(--teal-d); }
+.rv-about p { margin-top: 6px; }
+
+@media (max-width: 960px) {
+  .rv-grid { grid-template-columns: minmax(0, 1fr); }
+  .rv-headline { font-size: 21px; }
+}
+
+/* PK（F1）与新时刻类型（F2） */
+.rv-pk { margin-top: 14px; border: 1px solid #f3d7b4; background: #fff8ef; border-radius: var(--radius-sm); padding: 10px 14px; }
+.rv-pk > b { font-size: 14px; color: #8a4b08; }
+.rv-pk-rounds { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; color: var(--ink-2); }
+.rv-pk-rounds .rv-pk-win { color: var(--teal-dd); }
+.rv-pk-rounds .rv-pk-lose { color: #b23447; }
+.rv-moment.rv-pk { border-left-color: var(--amber, #e0912f); }
+.rv-moment.rv-likes { border-left-color: var(--violet); }
+.rv-moment.rv-busy_drop { border-left-color: var(--rose); }
+.rv-badge-pk { background: var(--amber-l); color: #9a6212; }
+.rv-badge-likes { background: #efe9fb; color: #5b3fa8; }
+.rv-badge-busy_drop { background: var(--rose-l); color: #b23447; }
+.rv-band-pk { fill: #e0912f; }
+.rv-band-likes { fill: var(--violet); }
+.rv-band-busy_drop { fill: var(--rose); }
+.rv-lg-pk { background: rgba(224, 145, 47, .2); }
+.rv-quote-other b { color: #9a6212; }
+.rv-quote-pk b { color: #9a6212; }
+.rv-next-list > li.done { background: #f7fbfa; border-style: dashed; }
+.rv-done { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--teal-dd); }
+.rv-next-actions { gap: 10px; flex-wrap: wrap; }
+
+/* 骨架、图例、刻度、带入提示 */
+.rv-skeleton { display: flex; flex-direction: column; gap: 18px; }
+.rv-sk-line { height: 12px; }
+.rv-sk-title { height: 26px; width: 72%; }
+.rv-sk-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 10px; margin-top: 14px; }
+.rv-sk-kpi { height: 58px; margin: 0; border-radius: var(--radius-sm); }
+.rv-sk-chart { height: 120px; border-radius: 10px; }
+.rv-chart figcaption { gap: 4px 12px; }
+.rv-chart figcaption .rv-lg { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.rv-chart figcaption .rv-lg i { margin-left: 0; }
+.rv-lg-likes { background: rgba(138, 99, 232, .2); }
+.rv-lg-drop { background: rgba(239, 101, 118, .2); }
+.rv-chat-tick line { stroke: var(--muted-2); stroke-width: 1; }
+.rv-chat-tick .rv-chat-grid { stroke: var(--line); stroke-dasharray: 2 3; }
+.rv-chart .rv-axis-unit { font-size: 9.5px; }
+.rv-carry { margin-top: 12px; font-size: 13.5px; color: var(--teal-dd); background: var(--teal-ll); border-radius: 10px; padding: 8px 12px; }
+/* 试看复盘的改进项只读。 */
+.rv-next .rv-next-text { margin: 6px 0 0; font-size: 14px; line-height: 1.6; color: var(--ink-2); }
+
+/* C1：骨架上的说明字和先显示的时长。 */
+.rv-sk-note { margin: 0 0 12px; font-size: var(--fs-14); color: var(--muted); }
+.rv-sk-duration { display: inline-block; margin-left: 10px; color: var(--ink-2); }
+/* C2：结论拆成「做得好」「要改」两行；短场次只给数字加一句说明。 */
+.rv-headline-split { display: grid; gap: 6px; font-size: 22px; }
+.rv-line { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.rv-line > b { flex: none; padding: 2px 8px; border-radius: 999px; font-size: var(--fs-14); font-weight: 700; line-height: 1.5; }
+.rv-line-good > b { background: var(--teal-l); color: var(--teal-d); }
+.rv-line-fix > b { background: var(--amber-l); color: var(--attention-ink); }
+.rv-short { margin: 6px 0 0; font-size: var(--fs-16); line-height: 1.6; color: var(--ink-2); }
+@media (max-width: 760px) { .rv-headline-split { font-size: 18px; } }
+/* G12 / MOB-27：手机上图被缩到一半，坐标字只剩 5px 左右。手机只留起止时间（放大到约 12px），
+   纵轴数字和单位不画，最高值写到图下的说明里（.rv-chart-peak）。 */
+.rv-chart-peak { display: none; }
+@media (max-width: 760px) {
+  .rv-chart .rv-chat-tick text, .rv-chart .rv-axis-unit, .rv-chart svg > text:not(.rv-tick-edge), .rv-chart .rv-tick-mid { display: none; }
+  .rv-chart .rv-tick-edge { font-size: 26px; transform: translateY(14px); }
+  .rv-chart svg { overflow: visible; margin-bottom: 10px; }
+  .rv-chart-peak { display: block; flex-basis: 100%; font-size: 13px; color: var(--ink-2); }
+  /* 手机上坐标轴已隐藏，图例不再说「左轴 / 右轴」。 */
+  .rv-chart .rv-lg-axis { display: none; }
+}

@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "播伴AI 账号连接助手",
+  "version": "1.0.0",
+  "minimum_chrome_version": "120",
+  "description": "由你本人确认后，把抖音创作者平台的登录信息发送给你自己部署的播伴AI。",
+  "key": "your-extension-public-key",
+  "permissions": [
+    "cookies"
+  ],
+  "host_permissions": [
+    "https://creator.douyin.com/*",
+    "https://douyin.com/*",
+    "https://your-domain.example/*"
+  ],
+  "externally_connectable": {
+    "matches": [
+      "https://your-domain.example/*"
+    ]
+  },
+  "background": {
+    "service_worker": "worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://creator.douyin.com/*"
+      ],
+      "js": [
+        "content-preview.js"
+      ],
+      "all_frames": false,
+      "match_about_blank": false,
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'"
+  }
+}

@@ -1,0 +1,5 @@
+/* 「以前的画像」每版只写改了什么，可以恢复到这一版。 */
+.history-version { display: grid; gap: 6px; }
+.history-version .history-now { font-size: var(--fs-12); font-weight: 600; color: var(--ok-ink); }
+.history-changes { margin: 0; padding-left: 1.2em; display: grid; gap: 2px; font-size: var(--fs-14); color: var(--ink-2); }
+.history-version > .btn { justify-self: start; }

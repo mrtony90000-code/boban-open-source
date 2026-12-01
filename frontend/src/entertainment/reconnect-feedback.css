@@ -1,0 +1,12 @@
+/* 「立即重连」的结果反馈。文字 ≥14px、对比度 ≥4.5:1。
+ * 仍未恢复也是琥珀色：系统还在自动重试，不需要主播动手（红色只给需要动手的）。 */
+.live-reconnect-feedback { display: flex; align-items: center; gap: var(--sp-2) var(--sp-3); flex-wrap: wrap; margin: 0; padding: var(--sp-2) var(--sp-3); border-radius: var(--radius-sm); border: 1px solid var(--info-ink); background: var(--info-bg); color: var(--info-ink); font-size: var(--fs-14); line-height: 1.5; }
+.live-reconnect-feedback p { margin: 0; flex: 1 1 220px; min-width: 0; color: inherit; font-size: var(--fs-14); }
+.live-reconnect-feedback b { margin-right: var(--sp-2); font-size: var(--fs-16); }
+.live-reconnect-feedback .live-reconnect-code { white-space: nowrap; }
+.live-reconnect-dot { width: 10px; height: 10px; border-radius: 50%; background: currentColor; flex: none; }
+.live-reconnect-feedback[data-phase="pending"] .live-reconnect-dot { animation: live-reconnect-pulse var(--dur-breath) var(--ease-in-out) infinite; }
+.live-reconnect-feedback[data-phase="recovered"] { border-color: var(--ok-line); background: var(--ok-bg); color: var(--ok-ink); }
+.live-reconnect-feedback[data-phase="failed"] { border-color: var(--attention-line); background: var(--attention-bg); color: var(--attention-ink); }
+@keyframes live-reconnect-pulse { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .live-reconnect-feedback[data-phase="pending"] .live-reconnect-dot { animation: none; } }

@@ -1,0 +1,8 @@
+/* E3「数据与隐私」 */
+.bb-privacy section { margin: 0 0 14px; }
+.bb-privacy h3 { font-size: var(--fs-16); margin: 0 0 6px; }
+.bb-privacy p, .bb-privacy li { font-size: var(--fs-14); line-height: 1.7; color: var(--ink-2); margin: 0; }
+.bb-privacy ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+.bb-privacy b { color: var(--ink); }
+.bb-privacy-link { border: 0; background: none; padding: 0; color: var(--text-link, #0b6b75); font: inherit; cursor: pointer; text-decoration: underline; }
+.bb-privacy-link:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: 4px; }

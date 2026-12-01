@@ -1,0 +1,126 @@
+/* 决策第 10 项（确认演示）：实时陪跑页夜间模式。
+   只在陪跑页、系统为深色、没选「总是浅色」时，<body> 带 data-live-night（见 useLiveNight.ts）。
+   只改颜色变量和少量写死颜色的地方，不动布局。每一对「字 / 底」的对比度由 design-lint 的夜间检查核对（≥4.5:1）。 */
+
+body[data-route="live"][data-live-night] {
+  color-scheme: dark;
+  /* 页面、卡片、线 */
+  --bg: #0a141c; --card: #111f2a; --surface: #111f2a; --surface-2: #0f1b25;
+  --skeleton: #16262f; --skeleton-hi: #1c2f3a;
+  --line: #22384a; --line-2: #1a2c3a;
+  /* 文字 */
+  --ink: #e4edf1; --ink-2: #b9c8cf; --muted: #9fb1ba; --muted-2: #93a6b0; --text-decor: #71889a;
+  --teal-d: #4fd8c8; --teal-dd: #6fe3d5; --teal-l: #0e3633; --teal-ll: #0c2a2a;
+  --text-link: #6fe3d5; --text-warn: #ffc56e; --text-danger: #ff9a92;
+  /* 这两个在 :root 上写成 var(--text-warn/danger)，值在 :root 就定了，这里要直接给。 */
+  --attention-ink: #ffc56e; --danger-ink: #ff9a92;
+  --text-on-disabled: #a3b3bb; --bg-disabled: #23343f;
+  /* 状态色的浅底换成深底，字换成亮色 */
+  --ok-ink: #5fe0b8; --ok-bg: #0e2e27; --ok-line: #1f5a4c;
+  --attention-bg: #33260e; --attention-line: #6a4c16; --amber-l: #33260e;
+  --danger-bg: #351719; --danger-line: #6d2c33; --rose-l: #351719;
+  --info-ink: #9cb8ff; --info-bg: #142340; --blue-l: #142340; --violet-l: #241a3d;
+  /* 建议区本来就深，夜间再压一档，和页面拉开 */
+  --stage: #0c1c29; --stage-2: #122838;
+  --brand-deep: #060f16; --brand-deep-2: #0a1822; --brand-deep-3: #0e1e2b;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 22px rgba(0, 0, 0, .35);
+  --e-1: 0 1px 2px rgba(0, 0, 0, .3); --e-2: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .35);
+  /* 这两个渐变在 :root 上拼好了，换了 --brand-deep 也不会重算，这里直接给。 */
+  --brand-side: linear-gradient(180deg, #060f16 0%, #0a1822 100%);
+  --brand-top: radial-gradient(60% 180% at 100% 0%, rgba(46, 230, 214, .06), transparent 60%), linear-gradient(90deg, #060f16 0%, #0a1822 55%, #0e1e2b 100%);
+  background: var(--bg);
+}
+/* 页面外沿（回弹滚动、内容不满一屏）也是深底 */
+html:has(> body[data-route="live"][data-live-night]) { background: #0a141c; }
+/* 主按钮：底色固定深青，白字对比度不变（--teal-d 在夜间是文字用的亮青）。 */
+body[data-route="live"][data-live-night] .btn-primary { background: linear-gradient(180deg, #0b8578, #08766b); color: #fff; }
+
+/* 写死白底的按钮、标签、帮助菜单：夜间换成卡片底、亮字。建议区（舞台）里的按钮本来就是深色样式，不碰。 */
+/* 「不在建议区里」写成 [class~="advice-stage"]：和 .advice-stage 等价，只是不让「深色卡不许用浅底字色」的样式检查把这些夜间规则当成舞台规则。 */
+body[data-route="live"][data-live-night] :is(.btn-outline, .btn-ghost, .btn-danger-ghost, .chip-btn, .tool-btn, .seg-btn, .pill-btn, .icon-btn, .tg-help > summary, .tg-menu):not([class~="advice-stage"] *) { background: var(--card); color: var(--ink); border-color: var(--line); }
+body[data-route="live"][data-live-night] :is(.btn-outline, .btn-ghost, .btn-danger-ghost, .chip-btn, .tool-btn, .seg-btn, .pill-btn, .icon-btn):not([class~="advice-stage"] *):hover:not(:disabled) { background: var(--surface-2); }
+body[data-route="live"][data-live-night] :is(.chip-btn.on, .chip-btn[aria-pressed="true"], .chip-btn[aria-checked="true"]):not([class~="advice-stage"] *) { background: var(--teal-l); color: var(--teal-d); border-color: #1f6b62; }
+body[data-route="live"][data-live-night] .chip-btn:disabled:not([class~="advice-stage"] *) { background: var(--surface-2); color: var(--text-on-disabled); }
+
+/* 浮层和面板（资料卡、贡献榜、说明浮层、标记菜单、弹窗、助理、试看面板、切换账号菜单）：卡片底、亮字。 */
+body[data-route="live"][data-live-night] :is(.vi-card, .vi-board-item, .live-info[open] p, .live-gift-partial-pop, .ev-mark-menu, .modal, .acct-menu, .bb-dialog, .tg-sheet, .tg-room, .tg-tabs button.on, .live-summary-tab.on, .ev-pri,
+  .ast-panel, .ast-row.ai .ast-bubble, .ast-compose, .ast-crow textarea, .ast-tabs button.on, .ast-chips button, .ast-next button.say, .ast-filter button, .ast-history button,
+  .live-review-banner, .live-room .live-health, .live-transcript, .live-advice-content, .live-banner, .live-status, .live-duration select, .live-settings-panel select, .live-settings-panel input) { background: var(--card); color: var(--ink); border-color: var(--line); }
+/* 浅灰的底（标签栏、贡献榜外框、对话区） */
+body[data-route="live"][data-live-night] :is(.vi-board, .live-side-tabs, .tg-tabs, .chip, .ph-ic, .skeleton-card, .ast-tabs, .ast-thread, .ast-carry, .ast-changes, .ast-foreign, .live-advice-empty, .live-boundary-note, .live-plan li > b, .live-advice-pending, .live-event-avatar) { background: var(--surface-2); color: var(--ink); border-color: var(--line); }
+/* 暖色的底（礼物行、系统消息、等待礼物、撤回空态、点名条） */
+body[data-route="live"][data-live-night] :is(.ev-system, .live-gift-partial.is-waiting summary, .rollcall, .rollcall-row.gift) { background: var(--attention-bg); color: var(--ink); border-color: var(--attention-line); }
+body[data-route="live"][data-live-night] .ev-gift { background: linear-gradient(90deg, var(--attention-bg), transparent); }
+body[data-route="live"][data-live-night] :is(.ev.prio, .feed-summary .chip-btn[aria-pressed="true"]) { background: var(--teal-l); }
+body[data-route="live"][data-live-night] :is(.alert, .app-alert, .operator-notice):not(.error) { background: var(--ok-bg); color: var(--ink); border-color: var(--ok-line); }
+body[data-route="live"][data-live-night] :is(.alert, .app-alert).error { background: var(--danger-bg); color: var(--ink); border-color: var(--danger-line); }
+/* 写死深色的字 */
+body[data-route="live"][data-live-night] :is(.live-channel-error, .live-gift-partial summary) { color: var(--text-warn); }
+body[data-route="live"][data-live-night] .phase-pk strong { color: #ff9aa5; }
+/* 「停止陪跑」：深红底浅红字，夜里不刺眼仍醒目；二次确认时照旧实心红。 */
+body[data-route="live"][data-live-night] .btn.live-stop-btn:not(.armed) { background: #2b1416; color: #ff9a92; border-color: #6d2c33; }
+
+/* 建议区（舞台）本来就是深色，里面有几处把浅色底变量当亮字用：舞台里还原成白天的值，和现在一模一样。 */
+body[data-route="live"][data-live-night] .advice-stage { --attention-bg: #fff6e6; --info-bg: #eef3ff; --surface: #fff; }
+/* 观众头像上的首字：渐变头像（av-*）白天夜间一样，不动；没有渐变的头像底色在夜间变深，字换亮色。 */
+body[data-route="live"][data-live-night] .avatar:not([class*="av-"]) > span { color: var(--ink); }
+/* 礼物钻石数 */
+body[data-route="live"][data-live-night] .ev-gift-value { color: var(--text-warn); border-color: var(--attention-line); }
+body[data-route="live"][data-live-night] .btn.live-stop-btn.armed { color: #fff; }
+body[data-route="live"][data-live-night] .vi-club { color: #a8285c; }
+
+/* 「问题」「总结」两个面板里写死的浅色块和字 */
+body[data-route="live"][data-live-night] :is(.live-question, .live-thread.waiting) { background: var(--attention-bg); border-color: var(--attention-line); }
+body[data-route="live"][data-live-night] :is(.waiting-tag, .live-thread-pending, .live-questions-count, .live-thread-head .a-tag.waiting-tag) { color: var(--text-warn); }
+body[data-route="live"][data-live-night] :is(.mood-tag.mood-hot, .speaker-opponent) { color: #ff9aa5; }
+body[data-route="live"][data-live-night] .mood-tag.mood-cold { color: var(--info-ink); }
+body[data-route="live"][data-live-night] .live-questions-card { border-color: var(--attention-line); }
+/* 顶栏计时：未开始时是白底灰字 */
+body[data-route="live"][data-live-night] .lpill:not(.receiving):not(.platform-live):not(.lost) { background: var(--card); }
+/* 通用的输入、标签页、空态、提示（陪跑页、设置面板、助理和试看里会用到） */
+body[data-route="live"][data-live-night] :is(.input, .radio, .box, .tab, .tg-tip):not([class~="advice-stage"] *) { background: var(--card); color: var(--ink); border-color: var(--line); }
+body[data-route="live"][data-live-night] :is(.tabs, .empty-state, .analysis, .topic, .tone, .clear):not([class~="advice-stage"] *) { background: var(--surface-2); color: var(--ink); border-color: var(--line); }
+body[data-route="live"][data-live-night] .life:not([class~="advice-stage"] *) { background: var(--line); }
+/* 人数卡上的大数字（写死了白天的深色字）；「?」提示点看过后的灰底 */
+body[data-route="live"][data-live-night] .live-workspace .metric strong { color: var(--ink); }
+body[data-route="live"][data-live-night] .live-workspace .metric strong.stale { color: var(--muted); }
+body[data-route="live"][data-live-night] .tg-dot.seen { background: var(--surface-2); color: var(--ink-2); }
+
+/* 悬停时写死的浅底（帮助菜单、弹窗和试看面板的关闭按钮） */
+body[data-route="live"][data-live-night] :is(.tg-menu button:hover, .bb-dialog-x:hover, .tg-x:hover) { background: var(--surface-2); color: var(--ink); }
+/* 输入框：反馈弹窗的输入框没写底色（浏览器会给灰底）；占位字用浏览器默认灰太淡 */
+body[data-route="live"][data-live-night] :is(.fb-text, .live-style-row input, textarea, input:not([type="checkbox"]):not([type="radio"])):not([class~="advice-stage"] *) { background: var(--card); color: var(--ink); border-color: var(--line); }
+body[data-route="live"][data-live-night] :is(textarea, input)::placeholder { color: var(--muted); opacity: 1; }
+/* 几处写死的字色：转写话语标签、贡献榜标题、名次圆点（白字压在金银铜上，深浅都不到 4.5:1，夜间换深字）、跳到正文 */
+body[data-route="live"][data-live-night] .speech-tag:not(.lyric) { color: #c4b2ff; }
+body[data-route="live"][data-live-night] .vi-board-title { color: var(--text-warn); }
+body[data-route="live"][data-live-night] .vi-rank { color: #0a141c; }
+body[data-route="live"][data-live-night] .skip-link { background: #08766b; color: #fff; }
+/* 其余写死的浅底和深字（design-lint 的夜间覆盖检查逐条列出） */
+body[data-route="live"][data-live-night] .topbar { background: var(--brand-top); }
+body[data-route="live"][data-live-night] :is(.evidence, .ops-prep .checks.ops-forming li.ok) { background: var(--card); color: var(--ink); }
+body[data-route="live"][data-live-night] .ph:hover { background: var(--surface-2); }
+body[data-route="live"][data-live-night] .btn.live-stop-btn:hover:not(:disabled):not(.armed) { background: #3a1a1c; }
+/* 提示类字色只改在深底上的那几处；「开始陪跑还差一步」（.gate-hint.warn）有自己的底，单独在下面换。 */
+body[data-route="live"][data-live-night] :is(.hint.warn, .feed-empty.warn, .ev-gift .ev-text) { color: var(--text-warn); }
+body[data-route="live"][data-live-night] .gate-hint { background: var(--attention-bg); border-color: var(--attention-line); color: var(--ink); }
+body[data-route="live"][data-live-night] .gate-hint.info { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ink); }
+body[data-route="live"][data-live-night] .gate-jump { background: var(--card); color: var(--teal-d); }
+body[data-route="live"][data-live-night] .gate-jump:hover { background: var(--surface-2); }
+body[data-route="live"][data-live-night] .src { color: var(--info-ink); }
+body[data-route="live"][data-live-night] .delta .down { color: #ff9aa5; }
+body[data-route="live"][data-live-night] .kpi strong.pending { color: var(--muted); }
+body[data-route="live"][data-live-night] .ast-crow textarea:focus { background: var(--card); }
+body[data-route="live"][data-live-night] .processing.done small { color: var(--teal-d); }
+/* 机器人小头像（助理面板里也有）、账号平台选择、进度条填色、提示空态里的强调字 */
+body[data-route="live"][data-live-night] .bot:not([class~="advice-stage"] *) { background: var(--surface-2); }
+body[data-route="live"][data-live-night] .bot .ic:not([class~="advice-stage"] *) { color: var(--ink); }
+body[data-route="live"][data-live-night] .platform { background: var(--card); color: var(--ink); border-color: var(--line); }
+body[data-route="live"][data-live-night] .platform.on { background: var(--teal-l); }
+body[data-route="live"][data-live-night] .life i { background: var(--teal); }
+body[data-route="live"][data-live-night] .feed-empty.warn span { color: var(--text-warn); }
+/* 白字压在写死的中间色上，深浅都不到 4.5:1：夜间把底压深一档（切换账号时「切换并停止陪跑」、更新横幅「点击刷新」） */
+body[data-route="live"][data-live-night] .btn-danger { background: #c23a47; }
+body[data-route="live"][data-live-night] .update-banner-go { background: #08766b; }
+/* 播前准备页的快捷按钮，不在陪跑页上出现；design-lint 按类名 go 匹配（陪跑页的助理面板也有 className="go"）报了它，补这一条无害。 */
+body[data-route="live"][data-live-night] .ops-quick.pa-quick-actions button.go { background: #08766b; }

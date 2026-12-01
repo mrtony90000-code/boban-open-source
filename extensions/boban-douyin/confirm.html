@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>播伴AI · 确认账号连接</title><link rel="stylesheet" href="confirm.css"><script type="module" src="confirm.js"></script></head>
+<body><main>
+  <header><span class="brand">播伴AI</span><span class="badge">账号连接助手</span></header>
+  <h1>确认本次账号验证</h1><p class="intro">请先在刚打开的抖音创作者平台，由你本人完成登录，再核对下面的信息。</p>
+  <section class="accounts" aria-label="核对账号">
+    <div><h2>播伴中的目标账号</h2><p id="target-name">正在读取…</p><p id="target-handle" class="secondary"></p></div>
+    <div><h2>官网当前显示的账号</h2><p id="preview-name">等待官网账号信息</p><p id="preview-handle" class="secondary"></p><p class="note">这是页面线索，尚未由服务器验证账号归属。</p></div>
+  </section>
+  <section class="consent" aria-labelledby="scope-title"><h2 id="scope-title">确认后会做什么</h2>
+    <p>连接助手会读取 <strong>creator.douyin.com</strong> 使用的登录 Cookie，其中可能包含 <strong>douyin.com</strong> 的登录信息。持有这些 Cookie 的人可能可以使用你的抖音账号，请只在你信任的播伴AI网站上继续。不会读取其他网站。</p>
+    <p><strong>Cookie 会发送到三个地方：</strong></p>
+    <ul>
+      <li><strong>这个播伴AI网站的服务器：</strong>先向抖音创作者平台核对账号。只有和你选择的账号一致，才会加密保存。</li>
+      <li><strong>抖音：</strong>用来核对登录是否有效。开启实时陪跑后，还会用来接收<strong>你本人直播间</strong>的互动和礼物，不会发弹幕、送礼或点赞。</li>
+      <li><strong>TikHub（第三方数据服务）：</strong>更新主播画像时，Cookie 会发送给 TikHub，用来读取<strong>你本人账号</strong>的直播场次、观看、粉丝和作品受众等统计。TikHub 如何处理 Cookie，以它的条款为准。</li>
+    </ul>
+    <p class="data-use">整理后的统计数据会用于画像和直播建议；如果开启了 AI 分析，这些数据会发送给网站配置的 AI 服务。更新画像时会读取数据；网站管理员开启自动更新后，也会定期读取，不再单独询问。</p>
+    <p>这不是抖音官方授权，可能违反平台规则，并导致登录失效或账号受限。</p>
+    <p>取消不会读取登录凭据。你可以随时回到播伴AI取消或断开；这不会退出浏览器中的抖音，断开会删除播伴AI保存的 Cookie 并停止使用，但无法撤回已经发送给 TikHub 的 Cookie。如果担心泄露，请在抖音里退出登录或修改密码。</p>
+  </section>
+  <p id="status" class="status" role="status" aria-live="polite">正在读取连接请求…</p>
+  <div class="actions"><button id="refresh" type="button" class="secondary-button">重新读取官网账号</button><button id="cancel" type="button" class="secondary-button">取消</button><button id="submit" type="button" disabled>同意以上用途并连接</button></div>
+  <p class="footnote">请勿在任何网页、聊天或截图中粘贴登录 Cookie。验证结果请回到播伴查看。</p>
+</main></body></html>

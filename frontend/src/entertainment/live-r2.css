@@ -1,0 +1,46 @@
+/* R2 陪跑线第二批：只用 design-tokens.css 的变量（design-lint TOKEN_ONLY）。 */
+
+/* K3/F2 → shared StatusView (tone="channel"): one amber block at the top; two quiet buttons in a row. */
+.live-workspace .live-channel-notice > .bb-status { margin: 0; }
+.live-workspace .live-channel-notice-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.live-workspace .a-tag.basis { background: var(--attention-bg); color: var(--attention-ink); border: 1px solid var(--attention-line); }
+
+/* G2: three lights (弹幕 / 收音 / 画面): ok = fine; breathing = down 15 s or more, reconnecting by itself;
+   muted = connecting, off or stopped; a short flash when a channel comes back. */
+.live-lights { display: inline-flex; align-items: center; gap: var(--sp-2); padding: 0 var(--sp-2); font-size: var(--fs-12); color: var(--muted); white-space: nowrap; }
+.live-light { display: inline-flex; align-items: center; gap: 4px; }
+.live-light i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+.live-light.is-ok i { background: var(--ok); }
+.live-light.is-down { color: var(--attention-ink); font-weight: 700; }
+.live-light.is-down i { background: var(--attention); animation: liveLightBreath var(--dur-breath) ease-in-out infinite; }
+.live-light.recovered:not(.is-down) i { animation: liveLightFlash var(--dur-highlight) ease-out 1; }
+@keyframes liveLightBreath { 50% { opacity: .35; } }
+@keyframes liveLightFlash { 0% { box-shadow: 0 0 0 0 var(--ok); } 40% { box-shadow: 0 0 0 5px var(--ok-bg); } 100% { box-shadow: 0 0 0 0 var(--ok-bg); } }
+@media (prefers-reduced-motion: reduce) { .live-light.is-down i, .live-light.recovered i { animation: none; } }
+/* Phone: the lights shrink to three dots (names stay for screen readers) so the controls fit one row. */
+@media (max-width: 760px) {
+  .live-lights { padding: 0 2px; gap: 6px; }
+  .live-light { font-size: 0; }
+  .live-light i { width: 10px; height: 10px; }
+}
+
+/* K4: numbers on one line, digits aligned (3,364). */
+.live-workspace .metric strong { white-space: nowrap; overflow-wrap: normal; font-variant-numeric: tabular-nums; }
+
+/* K4: the armed stop is solid red with white text and a 3-second ring that runs out. */
+.btn.live-stop-btn.armed { display: inline-flex; align-items: center; gap: 6px; background: var(--danger); border-color: var(--danger); color: var(--surface); }
+.btn.live-stop-btn.armed:hover:not(:disabled) { background: var(--danger); filter: brightness(.94); }
+.live-stop-btn .stop-ring { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--surface); border-right-color: transparent; animation: liveStopRing var(--dur-stop-confirm) linear 1 both; }
+@keyframes liveStopRing { from { transform: rotate(0); opacity: 1; } to { transform: rotate(-360deg); opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .live-stop-btn .stop-ring { animation: none; } }
+
+/* K10: the pause control sits with the card tools (it used to float over 「最近 N 条」). */
+.live-workspace .advice-tools .advice-pause { padding: 0 var(--sp-3); }
+.live-workspace .advice-answered { display: flex; align-items: center; gap: var(--sp-2); margin: var(--sp-2) 0 0; font-size: var(--fs-14); color: var(--ok-ink); }
+.live-workspace .advice-empty .advice-review-btn { margin-top: var(--sp-3); }
+/* The right column is narrow on desktop (≥1100): the grouped number must fit on one line. */
+@media (min-width: 1100px) { .live-workspace .metric strong { font-size: var(--fs-18, 18px); } }
+@media (min-width: 1400px) { .live-workspace .metric strong { font-size: var(--fs-22, 22px); } }
+
+/* G2 placement: the tablet row (761–1099, chosen in LiveRoom) sits above the page, aligned right. */
+.live-workspace .live-lights-row { display: flex; flex: none; justify-content: flex-end; }

@@ -1,0 +1,74 @@
+/* 今晚卡：播前准备的默认形态。只用 design-tokens 里的变量。 */
+.tc-wrap { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); gap: var(--sp-4); align-items: start; padding-bottom: 112px; }
+.tc-side { display: grid; gap: var(--sp-4); position: sticky; top: var(--sp-4); }
+
+.tc-card { padding: var(--sp-5); }
+.tc-head h2 { font-size: var(--fs-22); margin: 0 0 var(--sp-1); }
+.tc-head p { margin: 0 0 var(--sp-4); color: var(--muted); font-size: var(--fs-14); }
+
+.tc-row { padding: var(--sp-3) 0; border-top: 1px solid var(--line-2); display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: var(--sp-3); align-items: start; }
+.tc-row.sub { padding-left: var(--sp-4); border-left: 3px solid var(--teal-l); border-top-style: dashed; }
+.tc-row.open .tc-label b { color: var(--attention-ink); }
+.tc-row.heard { background: var(--info-bg); border-radius: var(--radius-sm); padding-left: var(--sp-2); }
+.tc-label { display: flex; flex-direction: column; gap: 2px; font-size: var(--fs-14); padding-top: 6px; }
+.tc-label small { color: var(--muted-2); font-size: var(--fs-12); }
+.tc-label em { font-style: normal; font-size: var(--fs-12); width: fit-content; border-radius: 6px; padding: 0 6px; }
+.tc-flag { color: var(--attention-ink); background: var(--attention-bg); border: 1px solid var(--attention-line); }
+.tc-src { color: var(--muted); background: var(--line-2); }
+.tc-src.heard { color: var(--info-ink); background: var(--card); border: 1px solid var(--info); }
+
+.tc-chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.tc-chip { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink-2); font-size: var(--fs-14); cursor: pointer; }
+.tc-chip .ic { width: 14px; height: 14px; }
+.tc-chip:hover:not(:disabled) { border-color: var(--teal); color: var(--teal-d); }
+.tc-chip.on { background: var(--teal-d); border-color: var(--teal-d); color: var(--card); font-weight: 600; }
+.tc-chip.on:hover:not(:disabled) { color: var(--card); }
+.tc-chip.ghost { border-style: dashed; color: var(--muted); }
+.tc-chip:disabled { opacity: .6; cursor: default; }
+.tc-chip:focus-visible, .tc-more:focus-visible, .tc-samples button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.tc-type { display: inline-flex; gap: var(--sp-1); }
+.tc-type input { min-height: 36px; width: 9em; border: 1px solid var(--teal); border-radius: 999px; padding: 4px 12px; font-size: var(--fs-14); }
+
+.tc-more { margin-top: var(--sp-3); width: 100%; text-align: left; border: 1px dashed var(--line); background: var(--teal-ll); color: var(--teal-dd); border-radius: var(--radius-sm); padding: var(--sp-3); font-size: var(--fs-14); cursor: pointer; }
+.tc-more small { color: var(--muted); }
+.tc-auto-note { display: none; margin: var(--sp-3) 0 0; color: var(--muted-2); font-size: var(--fs-12); }
+
+.tc-ai { padding: var(--sp-4); }
+.tc-ai-who { display: flex; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-3); }
+.tc-ai-who small { display: block; color: var(--muted-2); font-size: var(--fs-12); }
+.tc-ai-who .bot { width: 36px; height: 36px; border-radius: 50%; background: var(--teal-l); color: var(--teal-dd); display: grid; place-items: center; }
+.tc-ai-who .bot .ic { width: 18px; height: 18px; }
+.tc-bubble { background: var(--teal-ll); border: 1px solid var(--teal-l); border-radius: 4px 14px 14px 14px; padding: var(--sp-2) var(--sp-3); margin: 0 0 var(--sp-2); font-size: var(--fs-14); line-height: 1.6; }
+.tc-bubble.heard { background: var(--info-bg); border-color: transparent; color: var(--info-ink); }
+.tc-bubble.wait { color: var(--muted); }
+.tc-say { display: flex; gap: var(--sp-2); margin: var(--sp-3) 0 var(--sp-2); }
+.tc-say input { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 8px 10px; font-size: var(--fs-14); }
+.tc-mic { white-space: nowrap; }
+.tc-mic.down { background: var(--teal-l); }
+.tc-say .btn:disabled { background: var(--bg-disabled); color: var(--text-on-disabled); box-shadow: none; }
+.tc-samples { display: flex; flex-wrap: wrap; gap: 6px; }
+.tc-samples button { border: 0; background: var(--line-2); color: var(--muted); border-radius: 999px; padding: 3px 10px; font-size: var(--fs-12); cursor: pointer; }
+
+/* A5：白条从正文区开始，不盖左侧导航（窄屏图标栏时 --side 自己变成 84px）；手机没有侧栏，铺满。 */
+.tc-bar { position: fixed; left: var(--side, 0px); right: 0; bottom: 0; z-index: 20; background: var(--card); border-top: 1px solid var(--line); box-shadow: var(--shadow); display: flex; justify-content: center; gap: var(--sp-4); align-items: center; padding: var(--sp-3) var(--sp-4); }
+.tc-bar-note { font-size: var(--fs-14); color: var(--ink-2); max-width: 640px; }
+.tc-bar-note b { display: block; color: var(--attention-ink); font-weight: 600; }
+.tc-bar-note small { display: block; color: var(--muted-2); font-size: var(--fs-12); margin-top: 2px; }
+
+@media (max-width: 760px) {
+ .tc-bar { left: 0; }
+}
+@media (max-width: 860px) {
+ .tc-wrap { grid-template-columns: minmax(0, 1fr); padding-bottom: 168px; }
+ .tc-side { position: static; order: -1; }
+ .tc-row { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); }
+ .tc-label { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 0; }
+ .tc-chip { min-height: var(--touch-min); }
+ .tc-card { padding: var(--sp-4); }
+ .tc-bar { flex-direction: column; align-items: stretch; gap: var(--sp-2); }
+ .tc-bar .btn { width: 100%; }
+ .tc-bar-note small { display: none; }
+ .tc-auto-note { display: block; }
+ /* the bar holds up to three note lines and the button (~175px at 390 wide) */
+ .tc-wrap { padding-bottom: 196px; }
+}

@@ -1,0 +1,38 @@
+/* 实时陪跑页样式：只用 design-tokens 的变量。 */
+
+/* B5: the session is held elsewhere — grey pill, plain notice with 刷新页面. */
+.lpill.lost { color: var(--muted); background: var(--bg-disabled); }
+.lpill.lost i { background: var(--text-decor); }
+.live-lost { align-items: center; }
+
+/* B11: an error stays in the notice row (one line, its own place) instead of opening over the
+   stage and covering 暂停建议 / 放大阅读 / 字号. The full text and 复制错误信息 stay reachable. */
+.live-workspace .live-slot:not(.open) .live-slot-item:first-child > .bb-notice { height: var(--live-slot-h); box-sizing: border-box; margin: 0; padding: var(--sp-1) var(--sp-3); display: flex; align-items: center; gap: var(--sp-2); }
+.live-workspace .live-slot:not(.open) .live-slot-item:first-child > .bb-notice .bb-notice-body { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--sp-2); min-width: 0; flex: 1; }
+.live-workspace .live-slot:not(.open) .live-slot-item:first-child > .bb-notice .bb-notice-feature,
+.live-workspace .live-slot:not(.open) .live-slot-item:first-child > .bb-notice .bb-notice-next { display: none; }
+.live-workspace .live-slot:not(.open) .live-slot-item:first-child > .bb-notice .bb-notice-text { margin: 0; min-width: 0; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.live-workspace .live-slot:not(.open) .live-slot-item:first-child > .bb-notice .bb-notice-actions { flex: none; display: flex; flex-wrap: nowrap; gap: var(--sp-1); margin: 0; }
+
+/* G8: 「先不开始」 is a real button with room around it, not 56×19 underlined text next to 「⋯」. */
+.live-undo-start { min-height: var(--touch-min-desktop); padding: 0 var(--sp-3); margin-right: var(--sp-2); border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink-2); font-size: var(--fs-14); font-weight: 600; text-decoration: none; opacity: 1; cursor: pointer; white-space: nowrap; }
+@media (max-width: 760px), (pointer: coarse) { .live-undo-start { min-height: var(--touch-min); margin-right: var(--sp-3); } }
+
+/* B9: 「在听 · N 秒前听到你说话」 next to the card title; amber after 20 s of silence. */
+.advice-title .advice-hearing { display: inline-flex; align-items: center; gap: 6px; color: var(--stage-ink-2); }
+.advice-title .advice-hearing::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex: none; }
+.advice-title .advice-hearing.quiet { color: var(--attention); }
+.advice-title .advice-hearing.quiet::before { background: var(--attention); }
+
+/* G4: phones show 「为什么这样说」 again (rule: shown, open by default), held to one
+   line so the pinned card stays short; a tap on the line opens the full reason. */
+@media (max-width: 760px) {
+  .advice-stage .flow-pin .flow-why { display: block; }
+  .advice-stage .flow-pin .flow-why[open] p { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; max-height: none; }
+  .advice-stage .flow-pin .flow-why.is-full[open] p { -webkit-line-clamp: unset; display: block; max-height: 4.5em; overflow-y: auto; }
+}
+
+/* 到点前 5 分钟计时变琥珀色；满 2 小时的结束条上「继续陪跑」和「查看本场复盘」并排。 */
+.lpill.warn { color: var(--attention); }
+.lpill.warn i { background: var(--attention); }
+.live-review-banner-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }

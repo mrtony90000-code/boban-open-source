@@ -1,0 +1,21 @@
+/* 问题反馈弹窗（E1） */
+.fb-form { display: flex; flex-direction: column; gap: 8px; }
+.fb-label { font-size: var(--fs-14); font-weight: 600; color: var(--ink); }
+.fb-text { width: 100%; box-sizing: border-box; font: inherit; font-size: var(--fs-16); line-height: 1.5; padding: 10px 12px; border: 1px solid #c8d4da; border-radius: 10px; resize: vertical; min-height: 110px; }
+.fb-text:focus-visible { outline: none; box-shadow: var(--focus-ring); border-color: var(--teal-d); }
+.fb-count { align-self: flex-end; font-size: var(--fs-12); color: var(--muted); }
+.fb-shot { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.fb-file-btn { cursor: pointer; }
+.fb-file-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.fb-shot-preview { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.fb-shot-preview img { max-width: 160px; max-height: 120px; border-radius: 8px; border: 1px solid #dde6e9; object-fit: contain; }
+.fb-shot-error { margin: 0; font-size: var(--fs-14); color: var(--text-warn); }
+.fb-context { font-size: var(--fs-14); color: var(--muted); }
+.fb-context summary { cursor: pointer; min-height: var(--touch-min-desktop); display: flex; align-items: center; }
+.fb-context ul { margin: 4px 0; padding-left: 20px; }
+.fb-context p { margin: 4px 0 0; }
+.fb-why { margin: 0; text-align: right; font-size: var(--fs-12); color: var(--muted); }
+.fb-id { font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) {
+ .fb-context summary { min-height: var(--touch-min); }
+}

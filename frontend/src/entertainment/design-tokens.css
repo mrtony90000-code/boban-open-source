@@ -1,0 +1,276 @@
+/*
+ * 播伴AI 工作台全局视觉规范（第四批 S 线，：H1 对比度与字号、H2 断点、H4 无障碍）
+ *
+ * 在 main.tsx 里紧跟 design.css 之后引入，所以这里的同名变量和同选择器规则覆盖 design.css；
+ * 各页面自己的 CSS 仍归各自的线（陪跑页 U、画像 E2、助理 H、复盘 R）——新代码请只用下面的变量。
+ *
+ * 对比度（WCAG 2.1，白底 #fff / 页面底 #f2f6f8）：
+ *   --ink 14.7:1 · --ink-2 9.2:1 · --muted 5.8/5.3:1 · --muted-2 5.1/4.7:1 · --text-decor 3.6/3.4:1（只给装饰性元信息）
+ */
+:root {
+  /* ---- 文字颜色：正文 ≥7:1，次要说明 ≥4.5:1，装饰性元信息 ≥3:1 ---- */
+  --ink: #142a3b;
+  --ink-2: #2d4556;
+  --muted: #5b6770;
+  --muted-2: #637079;
+  --text-decor: #7a8893;
+  --teal-d: #077a6f;          /* 白底文字 5.2:1；也是主按钮底色，白字 5.2:1 */
+  --text-link: var(--teal-dd);
+  --text-warn: #8f5508;       /* 琥珀浅底 5.7:1 */
+  --text-danger: #a43845;     /* 浅红底 5.9:1 */
+  --text-on-disabled: #4d5b64;
+  --bg-disabled: #dde6e9;     /* 禁用按钮：文字 5.5:1 */
+
+  /* ---- 字号：只用 6 档；正文 ≥14px，任何可见文字 ≥12px ---- */
+  --fs-12: 12px;  /* 角标、时间、来源注明 */
+  --fs-14: 14px;  /* 正文、按钮、说明 */
+  --fs-16: 16px;  /* 强调正文、导航、大按钮 */
+  --fs-18: 18px;  /* 区块标题 */
+  --fs-22: 22px;  /* 卡片标题 */
+  --fs-28: 28px;  /* 页面标题 */
+
+  /* ---- 间距：4 的倍数 ---- */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
+
+  /* ---- 交互 ---- */
+  --touch-min: 44px;          /* 手机（≤767px）和触屏上所有可点控件 */
+  --touch-min-desktop: 32px;  /* 桌面鼠标 */
+  --focus-ring: 0 0 0 3px rgba(11, 158, 143, .45);
+
+  /* ==== 第二层（效果页「设计语言与状态」）====
+   * 新代码只用下面的语义变量，不写死颜色（design-lint --strict 检查）。 */
+  /* 语义色。红色只给「需要你动手 / 会删东西」；系统在处理的一律琥珀。 */
+  --ok: #19b394;              /* 正常 · 已连接 */
+  --ok-ink: #0b6e5f;          /* 浅绿底文字 5.6:1 */
+  --ok-bg: #e9f8f4;
+  --ok-line: #bfe8df;
+  --attention: #f0a033;       /* 系统在处理，你照常播 */
+  --attention-ink: var(--text-warn);
+  --attention-bg: #fff6e6;
+  --attention-line: #f2d39b;
+  --danger: #c63a4b;          /* 需要你动手 / 会删东西 */
+  --danger-ink: var(--text-danger);
+  --danger-bg: #fdeef0;
+  --danger-line: #f1c0c7;
+  --info: #4b7cf0;            /* 说明、提示 */
+  --info-ink: #2f56b5;        /* 浅蓝底文字 6.1:1 */
+  --info-bg: #eef3ff;
+  --stage: #0c2235;           /* 陪跑舞台卡、放大阅读 */
+  --stage-2: #12304a;
+  --stage-ink: #f2f7fa;
+  --stage-ink-2: rgba(255, 255, 255, .78);   /* 深色卡上的说明字 */
+  --stage-ink-3: rgba(255, 255, 255, .66);   /* 深色卡上的次要字 */
+  --stage-line: rgba(255, 255, 255, .22);
+  --stage-fill: rgba(255, 255, 255, .06);
+  --stage-accent: #3fe0c8;                   /* 深色卡上的主按钮、在播圆点（G7 今晚） */
+  --stage-accent-ink: #08332d;
+  --stage-accent-glow: rgba(63, 224, 200, .24);
+  /* 线 0滚动流：深色舞台卡上的分层、大哥（琥珀）和管理员（蓝）的标记。 */
+  --stage-fill-1: rgba(255, 255, 255, .04);
+  --stage-fill-2: rgba(255, 255, 255, .08);
+  --stage-divider: rgba(255, 255, 255, .1);
+  --stage-track: rgba(255, 255, 255, .14);
+  --stage-chip-line: rgba(255, 255, 255, .18);
+  --stage-accent-line: rgba(63, 224, 200, .34);
+  --stage-boss-fill: rgba(240, 160, 51, .08);
+  --stage-boss-fill-2: rgba(240, 160, 51, .12);
+  --stage-boss-line: rgba(240, 160, 51, .7);
+  --stage-gifter-line: rgba(240, 160, 51, .6);
+  --stage-merge-flash: rgba(240, 160, 51, .32);
+  --stage-admin-fill: rgba(75, 124, 240, .28);
+  --stage-pin-shadow: 0 8px 16px rgba(12, 34, 53, .5);
+  --surface: #fff;
+  --surface-2: #f6f9fa;
+  --skeleton: #eef3f5;
+  --skeleton-hi: #f8fafb;
+
+  /* 品牌深蓝（G8，与官网同一套）：侧栏、顶栏、首屏骨架、官网跳转过渡都用这一组，从官网进来不断层。
+   *   深底上的文字和描边用 --on-deep-*；品牌字用官网同款「白 → 青」渐变。 */
+  --brand-deep: #0c2235; --brand-deep-2: #0e2840; --brand-deep-3: #12304a;
+  --brand-side: linear-gradient(180deg, var(--brand-deep) 0%, var(--brand-deep-2) 100%);
+  --brand-top: radial-gradient(60% 180% at 100% 0%, rgba(46, 230, 214, .10), transparent 60%), radial-gradient(40% 160% at 55% 0%, rgba(139, 123, 255, .08), transparent 60%), linear-gradient(90deg, var(--brand-deep) 0%, var(--brand-deep-2) 55%, var(--brand-deep-3) 100%);
+  --brand-word: linear-gradient(90deg, #fff, #2ee6d6);
+  --on-deep: #eef4f6; --on-deep-muted: #a9bccb; --on-deep-line: rgba(255, 255, 255, .10);
+  --on-deep-fill: rgba(255, 255, 255, .08); --on-deep-fill-hi: rgba(255, 255, 255, .14);
+  --on-deep-focus: #2fd6bf; /* 深底上的焦点框，和侧栏一致 */
+  /* 建议区（深色舞台）里没有头像图时的首字底色。原来的暖色渐变深端偏暗，沉底的回复卡整行 .8 透明后
+   *   首字只有 3.45:1；换浅一档，沉底时也 ≥5.9:1（首字仍用 --navy）。 */
+  --av-warm-stage: linear-gradient(140deg, #ffd0bf, #f7a8b6);
+
+  /* 圆角只留 3 档：控件 8 · 卡片里的块 12 · 页面级卡片 20 */
+  --r-s: 8px; --r-m: 12px; --r-l: 20px;
+  /* 阴影 3 档 = 层级 3 档：平铺 · 浮起的卡片 · 盖在上面的弹层 */
+  --e-1: 0 1px 2px rgba(20, 42, 59, .06);
+  --e-2: 0 1px 2px rgba(20, 42, 59, .04), 0 8px 24px rgba(20, 42, 59, .07);
+  --e-3: 0 18px 48px rgba(12, 34, 53, .22);
+  /* 动效（G3）：只动进出，不动位置。
+   *   进出与过渡只有 3 档：120 按下反馈 · 220 切换、出现 · 360 换卡、整块进场；更新了什么就高亮 1.2 秒。
+   *   循环动画单列（不算「过渡」）：转圈、打点 800 · 呼吸、闪烁、骨架闪光 1600 · 装饰背景 6 秒。
+   *   规则：不写死时长（npm run lint:design 会查）；不用 transition: all；不过渡 top/left/margin 这类位置属性，
+   *   要动就动 opacity / transform / 颜色；系统设置「减少动态效果」时一律关掉（design.css 末尾的全局规则）。 */
+  --dur-1: 120ms; --dur-2: 220ms; --dur-3: 360ms; --dur-highlight: 1200ms;
+  --dur-spin: 800ms; --dur-breath: 1600ms; --dur-ambient: 6s;
+  /* 功能计时（跟程序里的时长同步，不是动效档）：
+   *   「再点一次停止」倒计时环 = LiveRoom STOP_CONFIRM_MS；
+   *   建议卡的保护环、剩余时间条跟着 AdvicePanel 每 500 毫秒走一格，过渡同长才连续不顿。 */
+  --dur-stop-confirm: 3s;
+  --dur-tick: 500ms;
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+
+  /* ---- 断点（媒体查询里不能用变量，写死以下四个值）----
+   *   手机 ≤767px · 平板 768–1023px · 笔记本 1024–1439px · 桌面 ≥1440px
+   *   验收宽度 390 / 768 / 1024 / 1440。 */
+}
+
+/* ---------- 框架与公共组件：只换颜色和字号，不动布局 ---------- */
+@media (min-width: 1680px) { body { font-size: var(--fs-16); } }
+.nav-item { font-size: var(--fs-16); }
+.top-title h1 { font-size: var(--fs-28); }
+.top-title span { font-size: var(--fs-14); }
+.card-title { font-size: var(--fs-22); }
+.card-title.sm { font-size: var(--fs-18); }
+.card-title small, .section-title small { font-size: var(--fs-14); }
+.lead { font-size: var(--fs-16); }
+.muted-sm, .hint { font-size: var(--fs-12); }
+.hint.warn, .warn { color: var(--text-warn); }
+.link { font-size: var(--fs-14); color: var(--muted); }
+.btn { font-size: var(--fs-14); }
+.btn-sm { font-size: var(--fs-12); }
+.btn-primary { background: linear-gradient(180deg, #0b8578, var(--teal-d)); }
+/* 只改主按钮的禁用态（原 1.4:1）；其他禁用按钮按 WCAG 豁免，保持各页原样 */
+.btn-primary:disabled { background: var(--bg-disabled); color: var(--text-on-disabled); box-shadow: none; }
+.icon-btn { font-size: var(--fs-14); }
+.stepper li.current b, .stepper li.done b { background: linear-gradient(180deg, #0b8578, var(--teal-d)); }
+.chip-btn { font-size: var(--fs-12); }
+.chip-btn:disabled { opacity: 1; color: var(--text-on-disabled); background: #f2f5f7; }
+.chip { font-size: var(--fs-14); }
+.chip em, .mock-tag, .tag { font-size: var(--fs-12); }
+.mock-tag { color: #8a5a0b; }
+.status-warn { color: var(--text-warn); }
+.chip-btn.warn { color: var(--text-warn); }
+.acct-menu small { color: var(--muted); }
+.brand-name { font-size: var(--fs-22); }
+.workspace-card strong { font-size: var(--fs-14); }
+.workspace-card span { font-size: var(--fs-12); }
+.empty-state h2 { font-size: var(--fs-22); }
+.empty-state p { font-size: var(--fs-14); }
+.empty-state strong { font-size: var(--fs-16); }
+/* 无头像时的首字占位：浅色渐变底上用深色字（白字只有 1.7:1） */
+.avatar > span { color: var(--navy); text-shadow: none; }
+
+/* design.css 里小于 12px 的公共文字一律抬到 12px（页面私有 CSS 由各线按规范收敛） */
+.brand-tag, .id-facts dd small, .f-head em, .work p, .dur, .shift-item em, .src, .tone small, .caption em,
+.metric em, .ev-note, .ev-speech em, .dp-head small, .reading kbd, .kpi-src, .live-health,
+.feed time, .feed-toolbar small, .speech-feed .ev em, .review-chart > small, .mo .moment-evidence-action .btn {
+  font-size: var(--fs-12);
+}
+.review-chart svg text { font-size: var(--fs-12); }
+.dp-head small { color: #8a5a0b; }
+@media (max-width: 1280px) {
+  .brand-name { font-size: var(--fs-18); }
+  .nav-item { font-size: var(--fs-12); }
+  .brand-tag, .mock-card strong, .workspace-card strong { font-size: var(--fs-12); }
+}
+@media (max-width: 760px) {
+  .nav-item { font-size: var(--fs-12); }
+  .top-title h1 { font-size: var(--fs-18); }
+  .preview-ribbon { font-size: var(--fs-12); }
+  .top-cta .btn { font-size: var(--fs-14); }
+}
+
+/* 「一键初始化」入口：固定在左下角，背后可能是深色侧栏也可能是浅色正文，
+   给它自带浅底，任何宽度下文字都 ≥4.5:1 */
+.workspace-reset-entry { font-size: var(--fs-12); color: var(--muted); background: var(--surface); border-radius: var(--r-s); padding: 6px 10px; text-align: left; }
+/* 桌面侧栏底部给它让出位置，不再压住「当前设备工作区」说明；84px 窄侧栏里收窄到侧栏宽度内 */
+@media (min-width: 901px) { .sidebar-foot { padding-bottom: 48px; } }
+/* 手机上不再悬浮压住正文按钮：放回页面最底部、底栏之上 */
+@media (max-width: 767px) {
+  .workspace-reset-control { position: static; width: auto; margin: 0 12px calc(78px + env(safe-area-inset-bottom)); text-align: right; }
+  .workspace-reset-control .workspace-reset-entry { width: auto; }
+}
+@media (min-width: 901px) and (max-width: 1280px) {
+  .workspace-reset-control { left: 6px; width: 72px; }
+  .workspace-reset-entry { padding: 6px 4px; text-align: center; }
+}
+
+/* ---------- 侧栏导航：不显示序号（I1），播前准备标「可选」 ---------- */
+.nav-optional { flex: none; font-size: var(--fs-12); line-height: 1; padding: 4px 8px; border-radius: 999px; color: #cfe0ea; border: 1px solid rgba(255, 255, 255, .22); }
+.nav-item.active .nav-optional { color: #fff; border-color: rgba(255, 255, 255, .45); }
+/* 「可选」不再压在图标上——窄侧栏里放在名字下面；手机底栏太挤，只留给读屏（页面副标题本身写着「可选」） */
+@media (max-width: 1280px) {
+  .nav-optional { position: static; padding: 0; border: 0; background: none; color: #9fb6c4; }
+}
+@media (max-width: 760px) {
+  .nav-optional { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+/* K7：侧栏悬停加深底色 */
+.nav-item:not(.active):hover { background: rgba(255, 255, 255, .12); }
+/* K7：顶栏标题优先完整显示，账号名超长用省略号（原生下拉在 Safari 里不能省略，所以叠一层可见名字，下拉透明盖在上面） */
+.top-title h1 { flex: none; }
+@media (min-width: 761px) { .top-title { flex: 0 1 auto; } }
+/* 收缩时先让账号区让位，标题后让 */
+.top-right { flex: 0 9 auto; min-width: 0; }
+.acct-switch { min-width: 0; }
+/* overflow-x: clip：Safari 把被截断的长昵称、透明下拉的固有宽度仍算进页面可滚动宽度（390 宽横向能拖动）；clip 不产生滚动区，只裁横向 */
+.acct-chip { position: relative; min-width: 0; overflow-x: clip; }
+.acct-name { min-width: 0; max-width: 220px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 600; color: var(--ink); }
+/* 选择器带 body 和 >，压过陪跑页 `body[data-route="live"] .account-native-select{max-width:170px}`，透明下拉要盖满整块 */
+/* 陪跑页样式是按页拆包、后加载的，不能靠「design-tokens 在后」压过它，所以 max-width 用 !important */
+/* min-width:0：Safari 按最长选项的固有宽度算可滚动溢出，透明下拉会把账号区撑宽（390 宽陪跑页顶栏多 17px） */
+body .acct-chip > select.account-native-select { position: absolute; inset: 0; width: 100%; min-width: 0; max-width: 100% !important; opacity: 0; cursor: pointer; }
+@media (max-width: 1100px) { .acct-name { max-width: 165px; } }
+/* H-5：手机宽度胶囊只放头像（没头像时是名字首字的圆），不再把名字塞进小圆胶囊里被圆角裁掉；完整名字在点开的下拉里。 */
+@media (max-width: 760px) {
+ .acct-chip .acct-name { display: none; }
+ .ent-app-design .topbar .acct-chip { padding: 3px; }
+ .ent-app-design .topbar .acct-chip > .avatar { display: inline-grid; --s: 32px; object-fit: cover; }
+ /* 还没选账号：不放「未」字圆，保留文字「选择已接入账号」 */
+ .ent-app-design .topbar .acct-chip.acct-chip-empty { padding: 3px 12px; }
+ .ent-app-design .topbar .acct-chip.acct-chip-empty > .avatar { display: none; }
+ .ent-app-design .topbar .acct-chip.acct-chip-empty .acct-name { display: block; max-width: 34vw; font-size: var(--fs-12); }
+}
+/* G8：手机宽度标题不再被压成 0 宽、和账号名叠在一起（画像页右侧有两个按钮时）；放不下时账号区和按钮整体换到第二行 */
+@media (max-width: 760px) { .top-title { flex: 1 0 auto; } .top-right { margin-left: auto; } }
+
+/* ---------- H4 焦点：所有可聚焦控件都有 3px 焦点框 ---------- */
+:focus-visible { outline: 3px solid rgba(11, 158, 143, .45); outline-offset: 2px; }
+.sidebar :focus-visible { outline-color: #2fd6bf; }
+.acct-chip:focus-within { border-color: #5cc6b8; box-shadow: var(--focus-ring); background: #fff; }
+.input-wrap input:focus-visible, .input:focus-visible, textarea:focus-visible, select:focus-visible { box-shadow: var(--focus-ring); }
+
+/* ---------- H2 触控目标：手机和触屏 ≥44px，桌面 ≥32px ---------- */
+@media (max-width: 767px), (pointer: coarse) {
+  /* 段落里的行内文字链接按 WCAG 2.5.8 豁免，不抬高 */
+  .btn:not(.btn-link), .chip-btn, .acct-chip, .nav-item { min-height: var(--touch-min); }
+  .icon-btn { min-width: var(--touch-min); min-height: var(--touch-min); }
+  .account-native-select { min-height: var(--touch-min); }
+  .workspace-reset-entry { min-height: var(--touch-min); }
+}
+
+/* ---------- 第二层动效规则（G3）：进出淡入上移 8px；更新高亮 1.2 秒 ---------- */
+@keyframes bb-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes bb-highlight { from { background-color: var(--attention-bg); } to { background-color: transparent; } }
+.bb-enter { animation: bb-enter var(--dur-2) var(--ease-out) both; }
+.bb-updated { animation: bb-highlight var(--dur-highlight) var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { .bb-enter, .bb-updated { animation: none; } }
+
+/* （陪跑线反馈）：陪跑中 761–1099 宽顶栏放不下（标题被压、「停止陪跑」被截、横向多出几像素）。
+   这一段宽度里：顶栏允许换行，账号名再短一点，「问助理」只留图标（读屏仍念「问助理」）。 */
+@media (min-width: 761px) and (max-width: 1099px) {
+  body[data-route="live"] .topbar { flex-wrap: wrap; height: auto; min-height: var(--top); row-gap: var(--sp-2); padding-block: var(--sp-2); }
+  body[data-route="live"] .top-right { flex: 1 1 auto; min-width: 0; flex-wrap: wrap; justify-content: flex-end; }
+  body[data-route="live"] .acct-name { max-width: 96px; }
+  body[data-route="live"] .ast-head-btn:not(.ast-calibrate) .ast-head-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+/* ==== 收进「更多」，灰色（自带浅底，深色侧栏上也 ≥4.5:1）；平时层级在弹窗遮罩（70）之下，自己的确认框打开时才抬到最上。 */
+.workspace-reset-control:has(.workspace-reset-backdrop), body.assistant-open .workspace-reset-control:has(.workspace-reset-backdrop) { z-index: 160; }
+.workspace-reset-type { display: grid; gap: var(--sp-2); margin-top: var(--sp-3); font-size: var(--fs-14); color: var(--ink-2); }
+.workspace-reset-type input { min-height: var(--touch-min-desktop); border: 1px solid var(--line); border-radius: var(--r-s); padding: 0 var(--sp-3); font: inherit; }
+.workspace-reset-confirm:disabled { background: var(--bg-disabled); border-color: var(--bg-disabled); color: var(--text-on-disabled); cursor: not-allowed; }
+/* 展开「更多」时菜单项向上弹出，不把「更多」本身往上顶、也不盖住侧栏底部说明 */
+/* 窄屏时「更多」放在左下角，不和右下角的助理入口挤在一起；菜单从左边弹出，不被右边缘截断 */
+@media (max-width: 900px) { .workspace-reset-control { left: 100px; right: auto; text-align: left; } }
+@media (max-width: 767px) { .workspace-reset-control { left: auto; } }
+@media (max-width: 767px) { .workspace-reset-type input { min-height: var(--touch-min); } }

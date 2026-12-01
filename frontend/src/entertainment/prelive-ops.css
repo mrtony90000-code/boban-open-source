@@ -1,0 +1,230 @@
+/* 播前 AI 运营 (desktop). Layout layer from the hi-fi prototype on top of design.css /
+   prelive-agent.css tokens and components; class prefix pp- → ops-. */
+/* prep layout */
+.ops-prep { display: grid; grid-template-columns: minmax(380px, 440px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.card.ops-chat { padding: 0; }
+.ops-chat { position: sticky; top: calc(var(--top) + 18px); height: calc(100vh - var(--top) - 44px); min-height: 520px; padding: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; }
+.ops-chat-head { padding: 16px 18px 14px; border-bottom: 1px solid var(--line-2); background: linear-gradient(115deg, #eefaf7, #f5f9fc); display: grid; gap: 10px; }
+.ops-who { display: flex; align-items: center; gap: 10px; }
+.ops-who b { font-size: 15.5px; display: block; line-height: 1.3; }
+.ops-who small { font-size: 12px; color: var(--teal-d); }
+.ops-who small::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--teal); margin-right: 5px; vertical-align: 1px; }
+.ops-prog { display: flex; justify-content: space-between; align-items: baseline; font-size: 12.5px; color: var(--muted); }
+.ops-prog strong { color: var(--ink-2); font-weight: 600; }
+.ops-prog strong em { font-style: normal; color: var(--teal-d); font-variant-numeric: tabular-nums; }
+.ops-segs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.ops-seg { display: grid; gap: 3px; font-size: 11px; color: var(--muted-2); text-align: center; }
+/* 五段进度是可点的跳转按钮（去掉按钮默认样式，手机上可横滑）。 */
+button.ops-seg { border: 0; background: none; padding: 2px 0; font: inherit; font-size: var(--fs-12); cursor: pointer; border-radius: 4px; }
+button.ops-seg:hover { color: var(--teal-d); }
+/* 手机上五段一屏放下（不横滑）：只显示短名，间距收小。 */
+@media (max-width: 760px) { .ops-segs { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; } button.ops-seg { min-height: var(--touch-min); font-size: var(--fs-12); min-width: 0; } }
+.ops-seg i { display: block; height: 5px; border-radius: 3px; background: var(--line); transition: background var(--dur-3); }
+.ops-seg.on { color: var(--teal-d); font-weight: 600; }
+.ops-seg.on i { background: linear-gradient(90deg, #36c3b0, var(--teal)); }
+.ops-seg.now:not(.on) { color: var(--teal-d); }
+.ops-seg.now:not(.on) i { background: repeating-linear-gradient(90deg, var(--teal-l) 0 6px, var(--line) 6px 12px); }
+.ops-thread { min-height: 0; overflow-y: auto; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; scrollbar-width: thin; }
+.ops-row { display: flex; gap: 8px; align-items: flex-end; }
+.ops-row.me { justify-content: flex-end; padding-left: 44px; }
+.ops-row.ai { padding-right: 28px; }
+.ops-row .bot { width: 30px; height: 30px; flex: none; }
+.ops-row .bot .ic { width: 16px; height: 16px; }
+.ops-row .bot.ghost { visibility: hidden; }
+.ops-row .pa-message { font-size: 14px; line-height: 1.65; white-space: pre-wrap; max-width: 100%; }
+.ops-row .pa-message .src { display: block; font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+.ops-typing { display: inline-flex; gap: 4px; padding: 14px; }
+.ops-typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted-2); animation: opsblink var(--dur-spin) infinite; }
+.ops-typing i:nth-child(2) { animation-delay: .15s; } .ops-typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes opsblink { 0%, 80%, 100% { opacity: .3; } 40% { opacity: 1; } }
+.ops-quick { padding-left: 38px; }
+.ops-quick.pa-quick-actions button { font-size: 13px; padding: 6px 13px; color: var(--teal-d); border-color: #9fd9cf; cursor: pointer; }
+.ops-quick.pa-quick-actions button:hover { background: var(--teal-ll); }
+.ops-quick.pa-quick-actions button.go { background: linear-gradient(180deg, #13ad9c, var(--teal-d)); color: #fff; border-color: transparent; font-weight: 600; }
+.ops-compose { border-top: 1px solid var(--line); padding: 12px 16px 14px; display: grid; gap: 6px; background: #fff; }
+.ops-hint { font-size: 12px; color: var(--teal-d); }
+.ops-hint:empty { display: none; }
+.ops-crow { display: flex; gap: 8px; align-items: flex-end; }
+.ops-crow .input { height: 42px; font-size: 14.5px; padding: 0 12px; flex: 1; min-width: 0; }
+/* 打字框是能长高的多行框，最多 3 行；话筒是 42px 见方的图标按钮。 */
+.ops-crow .input.ops-text { height: 42px; min-height: 42px; max-height: calc(3 * 1.5em + 20px); padding: 9px 12px; line-height: 1.5; resize: none; overflow-y: auto; font-family: inherit; }
+.ops-crow .btn.ops-mic { width: 42px; padding: 0; justify-content: center; flex: none; }
+.ops-crow .input.fresh { border-color: #36bba9; background: var(--teal-ll); }
+.ops-crow .btn { height: 42px; padding: 0 14px; }
+.ops-mic { touch-action: none; -webkit-user-select: none; user-select: none; }
+.ops-mic.down { background: var(--teal-l); border-color: var(--teal); }
+.ops-kbd { font-size: 11.5px; color: var(--muted-2); }
+
+.ops-right { display: grid; gap: 18px; min-width: 0; }
+.ops-right .card { padding: 22px 24px; }
+.ops-right .hero { font-size: 24px; }
+.ops-slot-notes { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 4px; }
+.ops-slot-notes li { font-size: 13.5px; color: var(--ink-2); background: #fff; border: 1px solid var(--line-2); border-radius: 8px; padding: 3px 9px; }
+.ops-slot-notes li.new { animation: opsnew var(--dur-highlight) ease-out; }
+@keyframes opsnew { 0% { background: var(--teal-l); } 100% { background: #fff; } }
+.checks li.ops-now { border-color: var(--teal); box-shadow: 0 0 0 4px rgba(11, 158, 143, .1); }
+.checks li .ops-st { margin-left: auto; align-self: flex-start; flex: none; }
+.checks li > div { min-width: 0; flex: 1; }
+.checks li > div > b { display: block; font-size: 14.5px; }
+.checks li > div > small { color: var(--muted); font-size: 12px; }
+.ops-pill { font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 1px 9px; white-space: nowrap; }
+.ops-pill.wait { background: var(--line-2); color: var(--muted); }
+.ops-pill.talk { background: var(--blue-l); color: var(--blue); }
+.ops-pill.done { background: var(--teal-l); color: var(--teal-dd); }
+.ops-gen-row { display: flex; gap: 14px; align-items: center; margin-top: 4px; }
+.ops-gen-row p { flex: 1; margin: 0; }
+
+.ops-card-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+.ops-card-head > div { flex: 1; min-width: 0; }
+.ops-card-head .card-sub { margin: 2px 0 0; }
+.ops-edit { flex: none; }
+.card.ops-editing [data-edit] { outline: 1.5px dashed var(--teal); outline-offset: 2px; border-radius: 4px; background: var(--teal-ll); }
+.ops-edit-note { font-size: 12px; color: var(--teal-d); margin: -6px 0 12px; }
+.ops-chg { display: inline-block; font-size: 10.5px; font-weight: 600; color: #a26a0e; background: #fff4de; border: 1px solid #f6dfac; border-radius: 5px; padding: 0 5px; margin-left: 6px; vertical-align: 1px; font-style: normal; }
+.ops-flash { animation: opsflash var(--dur-highlight) ease-out; }
+@keyframes opsflash { 0% { box-shadow: 0 0 0 3px #f6dfac; } 100% { box-shadow: 0 0 0 0 transparent; } }
+.ops-rhythm { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.ops-rhythm li p { margin: 8px 0 0; }
+.ops-rhythm .r-head small { white-space: normal; }
+.ops-say { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
+.ops-tabs { margin-bottom: 12px; }
+.ops-lines { display: grid; gap: 10px; }
+.ops-lines .topic { display: flex; gap: 10px; align-items: flex-start; }
+.ops-lines .topic q { flex: 1; min-width: 0; font-size: 15px; color: var(--ink); quotes: "「" "」"; }
+.ops-group { margin-top: 14px; }
+.ops-group:first-of-type { margin-top: 0; }
+.ops-group h4 { margin: 0 0 8px; font-size: 12.5px; color: var(--muted); font-weight: 600; letter-spacing: .04em; }
+.ops-group .checks { margin: 0; }
+.ops-group .checks li { padding: 10px 12px; }
+.ops-confirm .btn-lg { margin-top: 4px; }
+.ops-head-chips { margin-top: 8px; }
+.ops-right .head-card .head-info h2 { font-size: 21px; }
+
+/* steps while generating */
+.ops-steps { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; }
+.ops-steps li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted-2); }
+.ops-steps li b { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; flex: none; font-size: 12px; color: transparent; }
+.ops-steps li.doing { color: var(--ink); }
+.ops-steps li.doing b { border-color: var(--teal); border-top-color: transparent; animation: opsrot var(--dur-spin) linear infinite; }
+.ops-steps li.done { color: var(--ink-2); }
+.ops-steps li.done b { background: var(--teal); border-color: var(--teal); color: #fff; }
+@keyframes opsrot { to { transform: rotate(360deg); } }
+
+.ops-who .ops-skip { margin-left: auto; }
+.ops-hint.error { color: var(--rose); }
+.ops-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ops-slot-item { all: unset; cursor: pointer; display: flex; gap: 4px; align-items: center; width: 100%; }
+.ops-slot-item span { color: var(--muted); }
+.ops-slot-item .ic { width: 13px; height: 13px; margin-left: auto; color: var(--muted-2); opacity: 0; }
+.ops-slot-item:hover .ic, .ops-slot-item:focus-visible .ic { opacity: 1; }
+.ops-slot-item:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; border-radius: 6px; }
+.ops-slot-edit { display: flex; gap: 6px; align-items: center; }
+.ops-slot-edit span { color: var(--muted); flex: none; }
+.ops-slot-edit .input { height: 32px; padding: 0 8px; flex: 1; min-width: 0; }
+.ops-pin { color: var(--teal-d); font-weight: 600; }
+.ops-field { display: grid; gap: 4px; font-size: 13px; margin-top: 8px; }
+.ops-plan-ref, .advice-plan-ref { margin: 4px 0 0; font-size: 12px; color: var(--teal-d); }
+/* card made while the live sound was interrupted says what it was based on. */
+.advice-basis-note { margin: 4px 0 0; padding: 2px 8px; font-size: 12px; border-radius: 6px; background: #fff4e5; color: #8a4b00; }
+.ops-change { margin: 0; }
+.ops-actions-list { margin: 6px 0 0; padding-left: 18px; color: var(--ink-2); font-size: 13.5px; }
+.ops-rhythm .input { margin-top: 6px; font-size: 13.5px; }
+.ops-rhythm textarea.input, .ops-card textarea.input { width: 100%; box-sizing: border-box; padding: 6px 8px; height: auto; resize: vertical; }
+.ops-right textarea.input { width: 100%; box-sizing: border-box; padding: 8px 10px; height: auto; resize: vertical; }
+.ops-skip-card { border-color: var(--amber); }
+.rollcall-row.key-user { border-left: 3px solid var(--amber); padding-left: 8px; }
+.key-user-tag { background: var(--amber-l); }
+@media (max-width: 1100px) { .ops-prep { grid-template-columns: 1fr; } .ops-chat { position: static; height: 70vh; } }
+@media (prefers-reduced-motion: reduce) { .ops-typing i, .ops-steps li.doing b { animation: none !important; } }
+
+/* feedback batch 1: start inside the chat, multi-select answers, profile gate */
+.ops-start { padding-left: 38px; }
+.ops-start.pa-quick-actions button.go { font-size: 14px; padding: 8px 18px; display: inline-flex; align-items: center; gap: 6px; }
+.ops-multi.pa-quick-actions button { display: inline-flex; align-items: center; gap: 4px; }
+.ops-multi.pa-quick-actions button.on { background: var(--teal-l); border-color: var(--teal); color: var(--teal-d); font-weight: 600; }
+.ops-multi.pa-quick-actions button.go:disabled { opacity: .55; cursor: default; }
+.ops-multi.pa-quick-actions button svg { width: 13px; height: 13px; }
+.ops-profile-missing { margin: 4px 0 4px 38px; padding: 10px 12px; border-radius: 12px; background: var(--info-bg); color: var(--info-ink); font-size: var(--fs-14); }
+.ops-gate { margin: 4px 0 4px 38px; border: 1px solid #f3c9a5; background: #fff8f0; border-radius: 12px; padding: 12px 14px; display: grid; gap: 8px; }
+.ops-gate b { display: flex; align-items: center; gap: 6px; font-size: 14.5px; color: #8a4b12; }
+.ops-gate b svg { width: 16px; height: 16px; }
+.ops-gate p { font-size: 13px; line-height: 1.7; color: var(--ink-2, #4a5d6a); margin: 0; }
+.ops-mic:disabled { opacity: .55; }
+
+/* E2: 「还差」 names each open item; tapping one makes the AI ask that one */
+.ops-missing { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); }
+.ops-missing button { font: inherit; font-size: 12.5px; color: var(--teal-d); background: #fff; border: 1px solid #9fd9cf; border-radius: 999px; padding: 2px 10px; cursor: pointer; }
+.ops-missing button:hover:not(:disabled) { background: var(--teal-ll); }
+.ops-missing button:disabled { opacity: .55; cursor: default; }
+.ops-right .card .ops-missing { margin: 10px 0 2px; }
+.ops-live-note, .ops-plan-missing { margin: 0; }
+/* D9: the plan does not retry by itself — the streamer has to press 「重新出方案」, so red. */
+.card.ops-plan-failed { border-color: var(--danger-line); background: var(--danger-bg); }
+.card.ops-plan-failed .card-title { color: var(--danger-ink); }
+.ops-plan-failed .btn { margin-top: 10px; }
+
+/* K9：播前页不用警示色。没聊的格子是灰色虚线，聊好的是白底实线加绿勾；
+   提示、改动标记、跳过确认都用中性色。D9：红色给要主播动手的事，琥珀色给系统在处理的事。 */
+.ops-prep .checks.ops-forming li.todo { border: 1px dashed #cdd6dc; background: #fafbfc; }
+.ops-prep .checks.ops-forming li.ok { border: 1px solid var(--line); background: #fff; }
+.ops-prep .checks.ops-forming li .ck { margin-left: auto; align-self: flex-start; }
+.ops-prep .checks.ops-forming .fi { background: #eef2f5; color: var(--ink-2); }
+.ops-prep .checks.ops-forming li.ok .fi { background: var(--teal-l); color: var(--teal-dd); }
+/* The finished plan's lists (重点用户/别碰的话题/活动节点) are filled, not "to do". */
+.ops-prep .ops-group .checks li.todo { border-color: var(--line); background: #fff; }
+.ops-prep .ops-chg { color: var(--ink-2); background: #eef2f5; border-color: #d9e1e6; }
+.ops-prep .ops-skip-card { border-color: var(--line); }
+.ops-gate { border-color: var(--line); background: #f6f8fa; }
+.ops-gate b { color: var(--ink); }
+.ops-row.me.ops-sent .pa-message { opacity: .92; }
+@media (min-width: 1100px) { .ops-docked .ops-open-chat { display: none; } }
+
+/* 节奏表统一白底细描边；到点要做的段（按主播说的时间钉住）用琥珀色提醒。只改颜色，不动布局。 */
+.ops-rhythm li.r-plain { background: var(--surface); border: 1px solid var(--line); }
+.ops-rhythm li.r-plain .r-ic { color: var(--muted); }
+.ops-rhythm li.r-plain b { color: var(--ink); }
+.ops-rhythm li.r-attn { background: var(--surface); border: 1px solid var(--attention-line); box-shadow: inset 3px 0 0 var(--attention); }
+.ops-rhythm li.r-attn .r-ic { color: var(--attention-ink); }
+.ops-rhythm li.r-attn b { color: var(--ink); }
+.ops-rhythm li.r-attn .ops-pin { color: var(--attention-ink); font-weight: 600; }
+
+/* 方案顶部一行状态「今晚方案已同步到陪跑 · 时间　[去陪跑页] [不用这份]」。 */
+.ops-syncbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-m); border: 1px solid var(--ok-line); background: var(--ok-bg); }
+.ops-syncbar.pending { border-color: var(--attention-line); background: var(--attention-bg); }
+.ops-syncbar-text { flex: 1 1 260px; min-width: 0; display: grid; gap: 2px; }
+.ops-syncbar-text b { display: flex; align-items: center; gap: var(--sp-1); font-size: var(--fs-16); color: var(--ok-ink); }
+.ops-syncbar.pending .ops-syncbar-text b { color: var(--attention-ink); }
+.ops-syncbar-text b svg { width: 16px; height: 16px; flex: none; }
+.ops-syncbar-text small { font-size: var(--fs-12); color: var(--muted); }
+.ops-syncbar-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+@media (max-width: 767px) { .ops-syncbar-actions .btn { min-height: var(--touch-min); } }
+
+/* 手机上节奏表单列，每段一行「时间 + 段名 + 目标」，点开看具体做法；钉住时间的段琥珀描边 + 标签。 */
+.ops-rsegs { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); }
+.ops-rseg { border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); }
+.ops-rseg.pinned { border-color: var(--attention-line); box-shadow: inset 3px 0 0 var(--attention); }
+.ops-rseg-head { width: 100%; min-height: var(--touch-min); display: grid; grid-template-columns: minmax(0, 1fr) 24px; gap: 2px var(--sp-2); padding: var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-4); border: 0; background: none; color: inherit; font: inherit; text-align: left; border-radius: var(--r-m); cursor: pointer; }
+.ops-rseg-time { grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); font-size: var(--fs-14); font-weight: 700; color: var(--teal-d); font-variant-numeric: tabular-nums; }
+.ops-rseg-time em { font-style: normal; font-size: var(--fs-12); font-weight: 600; padding: 0 var(--sp-2); border-radius: 999px; background: var(--attention-bg); color: var(--attention-ink); }
+.ops-rseg-title { grid-column: 1; font-size: var(--fs-16); color: var(--ink); }
+.ops-rseg-goal { grid-column: 1; font-size: var(--fs-14); color: var(--ink-2); line-height: 1.6; }
+.ops-rseg-chev { grid-column: 2; grid-row: 1 / 4; align-self: center; width: 20px; height: 20px; color: var(--muted); transition: transform var(--dur-2) var(--ease-out); }
+.ops-rseg.open .ops-rseg-chev { transform: rotate(180deg); }
+.ops-rseg-body { border-top: 1px dashed var(--line); padding: var(--sp-2) var(--sp-4) var(--sp-3); font-size: var(--fs-14); line-height: 1.65; color: var(--ink-2); }
+.ops-rseg-body ul { margin: 0; padding-left: 18px; display: grid; gap: var(--sp-1); }
+.ops-rseg-body p { margin: 0; }
+/* 心态适配：上下排 */
+.ops-mind { display: grid; gap: var(--sp-3); }
+.ops-mind-mode { display: flex; align-items: center; gap: var(--sp-2); }
+.ops-mind-mode b { flex: 1; font-size: var(--fs-16); }
+.ops-mind-list { margin: 0; padding-left: var(--sp-5); display: grid; gap: var(--sp-2); font-size: var(--fs-16); line-height: 1.65; color: var(--ink); }
+.ops-mind-sub { margin: 0; font-size: var(--fs-14); color: var(--muted); font-weight: 600; }
+.ops-mind-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); }
+.ops-mind-lines li { padding: var(--sp-2) var(--sp-3); border-radius: var(--r-m); background: var(--surface-2); font-size: var(--fs-16); line-height: 1.65; color: var(--ink); }
+/* 手机上改节奏表时（编辑表单）也单列 */
+@media (max-width: 760px) { .ops-rhythm { grid-template-columns: minmax(0, 1fr); } .ops-rhythm li:not(:last-child)::after { content: none; } }
+@media (prefers-reduced-motion: reduce) { .ops-rseg-chev { transition: none; } }
+
+/* 手机上「回到顶部」在顶栏里（不浮在内容上，不挡可点的东西）。 */
+.ops-totop { flex: none; width: var(--touch-min); height: var(--touch-min); display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 1px solid var(--on-deep-line, var(--line)); border-radius: 50%; background: var(--on-deep-fill, var(--surface)); color: var(--on-deep, var(--ink)); cursor: pointer; }
+.ops-totop svg { width: 20px; height: 20px; transform: rotate(-90deg); }

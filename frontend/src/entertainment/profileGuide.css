@@ -1,0 +1,50 @@
+/* 资料不足时的引导提问面板（ProfileGuide.tsx）。只用 design-tokens.css 的变量，手机断点 ≤760px。 */
+.pg-panel { display: grid; gap: var(--sp-3); padding: var(--sp-4) var(--sp-5); border-radius: var(--r-l); background: var(--surface); box-shadow: var(--e-2); border: 1.5px solid var(--ok); }
+.pg-head { display: grid; grid-template-columns: auto 1fr auto; gap: var(--sp-3); align-items: start; }
+.pg-bot { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--brand-deep); color: var(--on-deep); }
+.pg-bot .ic { width: 22px; height: 22px; }
+.pg-head h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-2); margin: 0; font-size: var(--fs-18); }
+.pg-head h3 small { font-size: var(--fs-12); font-weight: 400; color: var(--muted); }
+.pg-why { margin: var(--sp-1) 0 0; font-size: var(--fs-14); color: var(--ink-2); line-height: 1.6; }
+.pg-later { border: 0; background: none; color: var(--muted); font-size: var(--fs-14); min-height: var(--touch-min-desktop); padding: 0 var(--sp-2); cursor: pointer; }
+.pg-progress { display: flex; align-items: center; gap: var(--sp-3); }
+.pg-steps { flex: 1; display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.pg-stepno { flex: none; font-size: var(--fs-12); color: var(--muted); }
+.pg-error { margin: 0; font-size: var(--fs-14); color: var(--danger-ink); }
+.pg-steps li { flex: 1; height: 4px; border-radius: 2px; background: var(--line); }
+.pg-steps li.done { background: var(--ok); }
+.pg-steps li.on { background: var(--brand-deep); }
+.pg-body { display: grid; gap: var(--sp-3); }
+.pg-q { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-2); margin: 0; font-size: var(--fs-16); font-weight: 600; color: var(--ink); }
+.pg-q small { flex-basis: 100%; font-size: var(--fs-12); font-weight: 400; color: var(--muted); }
+.pg-qno { font-size: var(--fs-12); font-weight: 600; color: var(--ok-ink); background: var(--ok-bg); padding: 1px 8px; border-radius: 999px; }
+.pg-taggroup h4 { display: flex; align-items: baseline; gap: var(--sp-2); margin: 0 0 var(--sp-2); font-size: var(--fs-14); color: var(--ink-2); }
+.pg-taggroup h4 small { font-size: var(--fs-12); font-weight: 400; color: var(--muted); }
+.pg-chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.pg-chip { display: inline-flex; align-items: center; gap: 4px; min-height: var(--touch-min-desktop); padding: 0 var(--sp-3); border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: var(--fs-14); cursor: pointer; }
+.pg-chip .ic { width: 14px; height: 14px; }
+.pg-chip.on { border-color: var(--ok); background: var(--ok-bg); color: var(--ok-ink); font-weight: 600; }
+.pg-chip:disabled { opacity: .45; cursor: not-allowed; }
+.pg-own { display: grid; gap: var(--sp-1); font-size: var(--fs-12); color: var(--muted); }
+.pg-own input, .pg-tone { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); color: var(--ink); font: inherit; font-size: var(--fs-16); }
+.pg-tone { line-height: 1.6; resize: vertical; }
+.pg-dest { margin: 0; font-size: var(--fs-12); color: var(--muted); }
+.pg-summary { display: grid; gap: var(--sp-1); padding: var(--sp-3); border-radius: var(--r-m); background: var(--surface-2); }
+.pg-summary p { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin: 0; font-size: var(--fs-14); }
+.pg-summary b { min-width: 6em; color: var(--ink-2); font-weight: 600; }
+.pg-foot { display: grid; gap: var(--sp-3); }
+.pg-connect { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin: 0; padding: var(--sp-2) var(--sp-3); border-radius: var(--r-m); background: var(--attention-bg); color: var(--attention-ink); font-size: var(--fs-14); }
+.pg-connect .ic { width: 16px; height: 16px; }
+.pg-connect .link { font-weight: 600; }
+.pg-actions { display: flex; justify-content: flex-end; gap: var(--sp-2); flex-wrap: wrap; }
+.pg-later-bar { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); border-radius: var(--r-m); background: var(--ok-bg); color: var(--ok-ink); font-size: var(--fs-14); }
+.pg-later-bar span { flex: 1; }
+.pg-later-bar .ic { width: 18px; height: 18px; }
+.pg-addtag { display: inline-flex; align-items: center; gap: 4px; padding: 3px 12px; border-radius: 999px; border: 1px dashed var(--ok); background: transparent; color: var(--ok-ink); font: inherit; font-size: var(--fs-14); cursor: pointer; }
+.pg-addtag .ic { width: 14px; height: 14px; }
+@media (max-width: 760px) {
+ .pg-panel { padding: var(--sp-3); }
+ .pg-chip { min-height: var(--touch-min); }
+ .pg-head h3 small { flex-basis: 100%; }
+ .pg-actions .btn { flex: 1; min-height: var(--touch-min); }
+}

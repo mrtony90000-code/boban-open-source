@@ -1,0 +1,108 @@
+/* 登录、认领、横幅、账号设置、未登录介绍页。只用 design-tokens.css 的变量（lint:design 登记）。 */
+
+/* ---------- 浮层 ---------- */
+.auth-backdrop { z-index: 75; }
+.auth-backdrop-top { z-index: 95; }
+.auth-modal { width: min(440px, 100%); padding: var(--sp-5); border-radius: var(--r-l); background: var(--surface); box-shadow: var(--e-3); }
+.auth-modal.is-wide { width: min(560px, 100%); }
+.auth-modal .auth-card { border: 0; box-shadow: none; padding: 0; background: transparent; }
+
+/* ---------- 通用文字和按钮行 ---------- */
+.auth-title { margin: 0; font-size: var(--fs-22); font-weight: 800; color: var(--ink); }
+.auth-lead { margin: var(--sp-2) 0 0; font-size: var(--fs-14); color: var(--muted); }
+.auth-body { margin: var(--sp-3) 0 0; font-size: var(--fs-16); color: var(--ink-2); line-height: 1.6; }
+.auth-note { margin: var(--sp-3) 0 0; padding: var(--sp-2) var(--sp-3); border-radius: var(--r-s); background: var(--info-bg); color: var(--info-ink); font-size: var(--fs-14); }
+.auth-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-5); }
+.auth-actions-split { justify-content: space-between; }
+.auth-message { margin: var(--sp-3) 0 0; padding: var(--sp-2) var(--sp-3); border-radius: var(--r-s); font-size: var(--fs-14); }
+.auth-message.is-error { background: var(--danger-bg); color: var(--danger-ink); border: 1px solid var(--danger-line); }
+.auth-message.is-ok { background: var(--ok-bg); color: var(--ok-ink); border: 1px solid var(--ok-line); }
+.auth-code-ref { font-size: var(--fs-12); opacity: .85; }
+
+/* ---------- 登录面板 ---------- */
+.auth-login-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+.auth-form { display: grid; gap: var(--sp-4); margin-top: var(--sp-4); }
+.auth-field { display: grid; gap: var(--sp-1); font-size: var(--fs-14); color: var(--ink-2); font-weight: 600; }
+.auth-field-label { font-size: var(--fs-14); color: var(--ink-2); font-weight: 600; }
+.auth-input { width: 100%; min-height: var(--touch-min); padding: 0 var(--sp-3); border: 1px solid var(--line); border-radius: var(--r-s); background: var(--surface); color: var(--ink); font-size: var(--fs-16); font-weight: 400; }
+.auth-input:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.auth-code-row { display: flex; gap: var(--sp-2); }
+.auth-code-row .auth-input { flex: 1; min-width: 0; letter-spacing: 2px; }
+.auth-code-row .btn { flex: none; min-height: var(--touch-min); white-space: nowrap; }
+.auth-captcha { display: grid; gap: var(--sp-2); }
+.auth-captcha-row { display: flex; align-items: center; gap: var(--sp-2); }
+.auth-captcha-img { width: 120px; height: 44px; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--surface-2); }
+.auth-consent { display: flex; align-items: flex-start; gap: var(--sp-2); font-size: var(--fs-14); color: var(--muted); }
+.auth-consent input { width: 18px; height: 18px; margin-top: 2px; flex: none; }
+.auth-link { border: 0; background: none; padding: 0; color: var(--text-link); font: inherit; cursor: pointer; text-decoration: underline; }
+.auth-submit { min-height: var(--touch-min); font-size: var(--fs-16); }
+.auth-doc { width: min(400px, 100%); }
+
+/* ---------- 整页（介绍、认领、提示） ---------- */
+.auth-page { min-height: 100vh; background: var(--surface-2); color: var(--ink); }
+.auth-page-top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-3) var(--sp-5); background: var(--brand-top); color: var(--on-deep); }
+.auth-brand { display: inline-flex; align-items: center; gap: var(--sp-2); }
+.auth-brand-name { font-size: var(--fs-18); font-weight: 800; background: var(--brand-word); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.auth-page-main { width: min(960px, 100%); margin: 0 auto; padding: var(--sp-6) var(--sp-5) var(--sp-7); display: grid; gap: var(--sp-5); }
+.auth-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-l); box-shadow: var(--e-2); padding: var(--sp-5); width: min(560px, 100%); margin: 0 auto; }
+.auth-hero { text-align: center; display: grid; gap: var(--sp-3); justify-items: center; }
+.auth-hero-title { margin: 0; font-size: var(--fs-28); font-weight: 800; }
+.auth-hero-lead { margin: 0; max-width: 620px; font-size: var(--fs-16); color: var(--ink-2); line-height: 1.7; }
+.auth-hero-cta { min-height: var(--touch-min); padding: 0 var(--sp-5); font-size: var(--fs-16); }
+.auth-features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-3); }
+.auth-feature { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-m); padding: var(--sp-4); box-shadow: var(--e-1); }
+.auth-feature h2 { margin: 0 0 var(--sp-1); font-size: var(--fs-16); }
+.auth-feature p { margin: 0; font-size: var(--fs-14); color: var(--muted); line-height: 1.6; }
+.auth-demo { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-l); padding: var(--sp-5); box-shadow: var(--e-2); }
+.auth-demo-head { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; }
+.auth-demo-head h2 { margin: 0; font-size: var(--fs-18); }
+.auth-demo-tag { font-size: var(--fs-12); padding: 2px var(--sp-2); border-radius: 999px; background: var(--attention-bg); color: var(--attention-ink); border: 1px solid var(--attention-line); }
+.auth-demo-stage { margin-top: var(--sp-3); padding: var(--sp-4); border-radius: var(--r-m); background: var(--stage); color: var(--stage-ink); display: grid; gap: var(--sp-3); }
+.auth-demo-meta { margin: 0; font-size: var(--fs-12); color: var(--stage-ink-3); }
+.auth-demo-card { padding: var(--sp-3) var(--sp-4); border-radius: var(--r-m); background: var(--stage-fill-2); border: 1px solid var(--stage-accent-line); }
+.auth-demo-card.is-soft { border-color: var(--stage-chip-line); background: var(--stage-fill-1); }
+.auth-demo-card strong { display: block; font-size: var(--fs-16); color: var(--stage-accent); }
+.auth-demo-card p { margin: var(--sp-1) 0 0; font-size: var(--fs-14); color: var(--stage-ink-2); line-height: 1.6; }
+.auth-demo-foot { margin: var(--sp-3) 0 0; font-size: var(--fs-14); color: var(--muted); }
+
+/* ---------- 横幅、小提示 ---------- */
+.auth-banner { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); padding: var(--sp-2) var(--sp-4); background: var(--info-bg); color: var(--info-ink); border-bottom: 1px solid var(--line); font-size: var(--fs-14); }
+.auth-banner-actions { display: inline-flex; gap: var(--sp-2); }
+.auth-hint-bar { position: fixed; left: 0; right: 0; margin: 0 auto; width: max-content; bottom: var(--sp-4); z-index: 65; display: flex; align-items: center; gap: var(--sp-3); max-width: calc(100vw - 32px); padding: var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-4); border-radius: 999px; background: var(--attention-bg); color: var(--attention-ink); border: 1px solid var(--attention-line); box-shadow: var(--e-2); font-size: var(--fs-14); }
+.auth-hint-action { border: 0; border-radius: 999px; padding: var(--sp-1) var(--sp-3); min-height: var(--touch-min-desktop); background: var(--surface); color: var(--text-link); font: inherit; font-weight: 700; cursor: pointer; white-space: nowrap; }
+
+/* ---------- 侧栏账号入口、账号设置 ---------- */
+.auth-account { margin-top: var(--sp-2); display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); border: 1px solid var(--on-deep-line); border-radius: var(--r-m); color: var(--on-deep); font-size: var(--fs-12); }
+.auth-account-phone { font-variant-numeric: tabular-nums; }
+.auth-account-open { border: 0; background: var(--on-deep-fill); color: var(--on-deep); border-radius: var(--r-s); padding: var(--sp-1) var(--sp-2); font: inherit; cursor: pointer; }
+.auth-account-open:hover { background: var(--on-deep-fill-hi); }
+.auth-account-compact { display: none; border: 1px solid var(--on-deep-line); background: var(--on-deep-fill); color: var(--on-deep); border-radius: 999px; padding: 0 var(--sp-3); min-height: var(--touch-min); font-size: var(--fs-12); cursor: pointer; }
+.auth-facts { margin: var(--sp-4) 0 0; display: grid; gap: var(--sp-2); }
+.auth-facts div { display: flex; justify-content: space-between; gap: var(--sp-3); padding-bottom: var(--sp-2); border-bottom: 1px solid var(--line); font-size: var(--fs-14); }
+.auth-facts dt { color: var(--muted); }
+.auth-facts dd { margin: 0; color: var(--ink); font-variant-numeric: tabular-nums; }
+.auth-confirm { margin-top: var(--sp-4); }
+.auth-deletion-list { margin: var(--sp-2) 0 0; padding-left: var(--sp-5); font-size: var(--fs-14); color: var(--ink-2); line-height: 1.7; }
+.auth-deletion-entry { margin-top: var(--sp-4); text-align: right; }
+.auth-deletion .btn-danger:disabled { opacity: .45; }
+
+@media (max-width: 1023px) {
+ .auth-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+ .auth-page-top { padding: var(--sp-2) var(--sp-4); }
+ .auth-page-main { padding: var(--sp-5) var(--sp-4) var(--sp-6); }
+ .auth-features { grid-template-columns: minmax(0, 1fr); }
+ .auth-card, .auth-demo { padding: var(--sp-4); }
+ .auth-modal { padding: var(--sp-4); }
+ .auth-actions .btn { flex: 1 1 auto; min-height: var(--touch-min); }
+ .auth-hint-bar { bottom: calc(80px + env(safe-area-inset-bottom)); }
+ .auth-hint-action { min-height: var(--touch-min); }
+}
+@media (max-width: 760px) {
+ .auth-account-compact { display: inline-flex; align-items: center; }
+}
+/* 协议正文 */
+.auth-doc:has(.auth-doc-body) { width: min(640px, 100%); }
+.auth-doc-body { max-height: min(60vh, 520px); overflow: auto; margin: 8px 0 12px; padding-right: 4px; }
+.auth-doc-body p { margin: 0 0 10px; font-size: var(--fs-14); line-height: 1.7; color: var(--ink-2); white-space: pre-wrap; }

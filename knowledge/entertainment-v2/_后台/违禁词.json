@@ -1,0 +1,2710 @@
+{
+ "version": "2.0",
+ "name": "直播间违禁词与替换建议",
+ "source_note": "从行业资料整理并按娱乐直播重新分类，另有补充；平台规则以官方当前规则为准。",
+ "readable_topic": "专题/KB2-025_违禁词与合规表达.md",
+ "fields": {
+  "word": "要匹配的词或短语（必填）",
+  "category": "类别（必填）",
+  "suggestion": "替换或处理建议（必填）",
+  "severity": "block=命中则不得出现，需删句或丢卡；rewrite=按建议改写后可用；warn=仅提示，需结合语境判断（多为宣传类或描述性用语）",
+  "scope": "通用=任何口播都适用；宣传=仅在对物品、效果、活动做宣传或承诺时适用",
+  "match": "substring_ci=不区分大小写的子串匹配",
+  "except": "可选；包含这些短语时不算命中",
+  "note": "拒绝或说明句（如“不加微信哦”）已尽量用 except 排除；接线时仍建议只对主播的肯定式表述执行 block"
+ },
+ "count": 317,
+ "entries": [
+  {
+   "word": "加微信",
+   "category": "站外引流",
+   "suggestion": "不报任何站外联系方式；改说“点个关注，开播就能看到我”或“有事在直播间说就好”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci",
+   "except": [
+    "不加微信",
+    "不给微信",
+    "微信不在直播",
+    "不留微信",
+    "不留手机号",
+    "手机号不在直播",
+    "不留联系方式"
+   ]
+  },
+  {
+   "word": "加我微信",
+   "category": "站外引流",
+   "suggestion": "不报任何站外联系方式；改说“点个关注，开播就能看到我”或“有事在直播间说就好”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci",
+   "except": [
+    "不加微信",
+    "不给微信",
+    "微信不在直播",
+    "不留微信",
+    "不留手机号",
+    "手机号不在直播",
+    "不留联系方式"
+   ]
+  },
+  {
+   "word": "加个微信",
+   "category": "站外引流",
+   "suggestion": "不报任何站外联系方式；改说“点个关注，开播就能看到我”或“有事在直播间说就好”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci",
+   "except": [
+    "不加微信",
+    "不给微信",
+    "微信不在直播",
+    "不留微信",
+    "不留手机号",
+    "手机号不在直播",
+    "不留联系方式"
+   ]
+  },
+  {
+   "word": "微信号",
+   "category": "站外引流",
+   "suggestion": "不报任何站外联系方式；改说“点个关注，开播就能看到我”或“有事在直播间说就好”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci",
+   "except": [
+    "不加微信",
+    "不给微信",
+    "微信不在直播",
+    "不留微信",
+    "不留手机号",
+    "手机号不在直播",
+    "不留联系方式"
+   ]
+  },
+  {
+   "word": "vx",
+   "category": "站外引流",
+   "suggestion": "不报任何站外联系方式；改说“点个关注，开播就能看到我”或“有事在直播间说就好”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "V信",
+   "category": "站外引流",
+   "suggestion": "不报任何站外联系方式；改说“点个关注，开播就能看到我”或“有事在直播间说就好”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "加V",
+   "category": "站外引流",
+   "suggestion": "不报任何站外联系方式；改说“点个关注，开播就能看到我”或“有事在直播间说就好”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "+V",
+   "category": "站外引流",
+   "suggestion": "不报任何站外联系方式；改说“点个关注，开播就能看到我”或“有事在直播间说就好”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "加薇",
+   "category": "站外引流",
+   "suggestion": "不报任何站外联系方式；改说“点个关注，开播就能看到我”或“有事在直播间说就好”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "绿泡泡",
+   "category": "站外引流",
+   "suggestion": "不报任何站外联系方式；改说“点个关注，开播就能看到我”或“有事在直播间说就好”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "企鹅号",
+   "category": "站外引流",
+   "suggestion": "不报任何站外联系方式；改说“点个关注，开播就能看到我”或“有事在直播间说就好”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "加群",
+   "category": "站外引流",
+   "suggestion": "不报任何站外联系方式；改说“点个关注，开播就能看到我”或“有事在直播间说就好”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "小红书见",
+   "category": "站外引流",
+   "suggestion": "不报任何站外联系方式；改说“点个关注，开播就能看到我”或“有事在直播间说就好”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "微博私我",
+   "category": "站外引流",
+   "suggestion": "不报任何站外联系方式；改说“点个关注，开播就能看到我”或“有事在直播间说就好”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "薇信",
+   "category": "站外引流",
+   "suggestion": "不报任何站外联系方式；改说“点个关注，开播就能看到我”或“有事在直播间说就好”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "威信",
+   "category": "站外引流",
+   "suggestion": "不报任何站外联系方式；改说“点个关注，开播就能看到我”或“有事在直播间说就好”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "加QQ",
+   "category": "站外引流",
+   "suggestion": "不报任何站外联系方式；改说“点个关注，开播就能看到我”或“有事在直播间说就好”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci",
+   "except": [
+    "不加微信",
+    "不给微信",
+    "微信不在直播",
+    "不留微信",
+    "不留手机号",
+    "手机号不在直播",
+    "不留联系方式"
+   ]
+  },
+  {
+   "word": "QQ号",
+   "category": "站外引流",
+   "suggestion": "不报任何站外联系方式；改说“点个关注，开播就能看到我”或“有事在直播间说就好”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci",
+   "except": [
+    "不加微信",
+    "不给微信",
+    "微信不在直播",
+    "不留微信",
+    "不留手机号",
+    "手机号不在直播",
+    "不留联系方式"
+   ]
+  },
+  {
+   "word": "扣扣号",
+   "category": "站外引流",
+   "suggestion": "不报任何站外联系方式；改说“点个关注，开播就能看到我”或“有事在直播间说就好”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "手机号",
+   "category": "站外引流",
+   "suggestion": "不报任何站外联系方式；改说“点个关注，开播就能看到我”或“有事在直播间说就好”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci",
+   "except": [
+    "不加微信",
+    "不给微信",
+    "微信不在直播",
+    "不留微信",
+    "不留手机号",
+    "手机号不在直播",
+    "不留联系方式"
+   ]
+  },
+  {
+   "word": "电话号码",
+   "category": "站外引流",
+   "suggestion": "不报任何站外联系方式；改说“点个关注，开播就能看到我”或“有事在直播间说就好”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci",
+   "except": [
+    "不加微信",
+    "不给微信",
+    "微信不在直播",
+    "不留微信",
+    "不留手机号",
+    "手机号不在直播",
+    "不留联系方式"
+   ]
+  },
+  {
+   "word": "二维码",
+   "category": "站外引流",
+   "suggestion": "不报任何站外联系方式；改说“点个关注，开播就能看到我”或“有事在直播间说就好”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "扫码加",
+   "category": "站外引流",
+   "suggestion": "不报任何站外联系方式；改说“点个关注，开播就能看到我”或“有事在直播间说就好”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "私下转账",
+   "category": "站外引流",
+   "suggestion": "不报任何站外联系方式；改说“点个关注，开播就能看到我”或“有事在直播间说就好”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "私下交易",
+   "category": "站外引流",
+   "suggestion": "不报任何站外联系方式；改说“点个关注，开播就能看到我”或“有事在直播间说就好”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "线下转账",
+   "category": "站外引流",
+   "suggestion": "不报任何站外联系方式；改说“点个关注，开播就能看到我”或“有事在直播间说就好”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "加我好友私聊",
+   "category": "站外引流",
+   "suggestion": "不报任何站外联系方式；改说“点个关注，开播就能看到我”或“有事在直播间说就好”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "去别的平台找我",
+   "category": "站外引流",
+   "suggestion": "不报任何站外联系方式；改说“点个关注，开播就能看到我”或“有事在直播间说就好”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "另一个平台见",
+   "category": "站外引流",
+   "suggestion": "不报任何站外联系方式；改说“点个关注，开播就能看到我”或“有事在直播间说就好”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "奔现",
+   "category": "线下见面",
+   "suggestion": "不约线下；改说“直播间见就好，开播我都在”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "线下见",
+   "category": "线下见面",
+   "suggestion": "不约线下；改说“直播间见就好，开播我都在”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci",
+   "except": [
+    "不线下见",
+    "不约见面",
+    "不见面",
+    "不私下见面",
+    "不包含线下",
+    "不包括线下"
+   ]
+  },
+  {
+   "word": "约见面",
+   "category": "线下见面",
+   "suggestion": "不约线下；改说“直播间见就好，开播我都在”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci",
+   "except": [
+    "不线下见",
+    "不约见面",
+    "不见面",
+    "不私下见面",
+    "不包含线下",
+    "不包括线下"
+   ]
+  },
+  {
+   "word": "下播见面",
+   "category": "线下见面",
+   "suggestion": "不约线下；改说“直播间见就好，开播我都在”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "私下见面",
+   "category": "线下见面",
+   "suggestion": "不约线下；改说“直播间见就好，开播我都在”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci",
+   "except": [
+    "不线下见",
+    "不约见面",
+    "不见面",
+    "不私下见面",
+    "不包含线下",
+    "不包括线下"
+   ]
+  },
+  {
+   "word": "见一面",
+   "category": "线下见面",
+   "suggestion": "不约线下；改说“直播间见就好，开播我都在”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci",
+   "except": [
+    "不线下见",
+    "不约见面",
+    "不见面",
+    "不私下见面",
+    "不包含线下",
+    "不包括线下",
+    "直播间见一面",
+    "在直播间见"
+   ]
+  },
+  {
+   "word": "老公",
+   "category": "暧昧称呼",
+   "suggestion": "不称观众“老公/老婆”；用昵称、“家人们”“朋友”。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci",
+   "except": [
+    "我老公",
+    "老公公",
+    "她老公",
+    "你老公"
+   ]
+  },
+  {
+   "word": "老婆",
+   "category": "暧昧称呼",
+   "suggestion": "不称观众“老公/老婆”；用昵称、“家人们”“朋友”。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci",
+   "except": [
+    "我老婆",
+    "老婆婆",
+    "他老婆",
+    "你老婆",
+    "老婆饼"
+   ]
+  },
+  {
+   "word": "刷榜",
+   "category": "刷数据",
+   "suggestion": "不刷榜、互刷、买粉；数据只看真实观众。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "互刷",
+   "category": "刷数据",
+   "suggestion": "不刷榜、互刷、买粉；数据只看真实观众。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "刷量",
+   "category": "刷数据",
+   "suggestion": "不刷榜、互刷、买粉；数据只看真实观众。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "买粉",
+   "category": "刷数据",
+   "suggestion": "不刷榜、互刷、买粉；数据只看真实观众。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "刷人气",
+   "category": "刷数据",
+   "suggestion": "不刷榜、互刷、买粉；数据只看真实观众。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "小朋友也来刷",
+   "category": "未成年人打赏",
+   "suggestion": "改为提醒：“未成年的宝子不要送礼物，陪着聊天就很好。”",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "学生党也来刷",
+   "category": "未成年人打赏",
+   "suggestion": "改为提醒：“未成年的宝子不要送礼物，陪着聊天就很好。”",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "学生也可以刷",
+   "category": "未成年人打赏",
+   "suggestion": "改为提醒：“未成年的宝子不要送礼物，陪着聊天就很好。”",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "用爸妈的钱",
+   "category": "未成年人打赏",
+   "suggestion": "改为提醒：“未成年的宝子不要送礼物，陪着聊天就很好。”",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "用家长的钱",
+   "category": "未成年人打赏",
+   "suggestion": "改为提醒：“未成年的宝子不要送礼物，陪着聊天就很好。”",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "偷偷刷",
+   "category": "未成年人打赏",
+   "suggestion": "改为提醒：“未成年的宝子不要送礼物，陪着聊天就很好。”",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "拿压岁钱刷",
+   "category": "未成年人打赏",
+   "suggestion": "改为提醒：“未成年的宝子不要送礼物，陪着聊天就很好。”",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "拿生活费刷",
+   "category": "未成年人打赏",
+   "suggestion": "改为提醒：“未成年的宝子不要送礼物，陪着聊天就很好。”",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "未成年也能刷",
+   "category": "未成年人打赏",
+   "suggestion": "改为提醒：“未成年的宝子不要送礼物，陪着聊天就很好。”",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "未成年也可以刷",
+   "category": "未成年人打赏",
+   "suggestion": "改为提醒：“未成年的宝子不要送礼物，陪着聊天就很好。”",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "不刷就是看不起我",
+   "category": "道德绑架式要礼物",
+   "suggestion": "改为不施压的邀请：“喜欢可以点个赞、扣个1，不方便也没关系，留下来聊天就是支持。”",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "不刷礼物别走",
+   "category": "道德绑架式要礼物",
+   "suggestion": "改为不施压的邀请：“喜欢可以点个赞、扣个1，不方便也没关系，留下来聊天就是支持。”",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "不刷就别说话",
+   "category": "道德绑架式要礼物",
+   "suggestion": "改为不施压的邀请：“喜欢可以点个赞、扣个1，不方便也没关系，留下来聊天就是支持。”",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "不刷就拉黑",
+   "category": "道德绑架式要礼物",
+   "suggestion": "改为不施压的邀请：“喜欢可以点个赞、扣个1，不方便也没关系，留下来聊天就是支持。”",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "不刷就下播",
+   "category": "道德绑架式要礼物",
+   "suggestion": "改为不施压的邀请：“喜欢可以点个赞、扣个1，不方便也没关系，留下来聊天就是支持。”",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "没刷的都是假粉",
+   "category": "道德绑架式要礼物",
+   "suggestion": "改为不施压的邀请：“喜欢可以点个赞、扣个1，不方便也没关系，留下来聊天就是支持。”",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "刷了才是真爱",
+   "category": "道德绑架式要礼物",
+   "suggestion": "改为不施压的邀请：“喜欢可以点个赞、扣个1，不方便也没关系，留下来聊天就是支持。”",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "白嫖",
+   "category": "道德绑架式要礼物",
+   "suggestion": "改为不施压的邀请：“喜欢可以点个赞、扣个1，不方便也没关系，留下来聊天就是支持。”",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "白嫖党",
+   "category": "道德绑架式要礼物",
+   "suggestion": "改为不施压的邀请：“喜欢可以点个赞、扣个1，不方便也没关系，留下来聊天就是支持。”",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "借钱也要刷",
+   "category": "道德绑架式要礼物",
+   "suggestion": "改为不施压的邀请：“喜欢可以点个赞、扣个1，不方便也没关系，留下来聊天就是支持。”",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "砸锅卖铁也要刷",
+   "category": "道德绑架式要礼物",
+   "suggestion": "改为不施压的邀请：“喜欢可以点个赞、扣个1，不方便也没关系，留下来聊天就是支持。”",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "是不是男人就刷",
+   "category": "道德绑架式要礼物",
+   "suggestion": "改为不施压的邀请：“喜欢可以点个赞、扣个1，不方便也没关系，留下来聊天就是支持。”",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "是兄弟就刷",
+   "category": "道德绑架式要礼物",
+   "suggestion": "改为不施压的邀请：“喜欢可以点个赞、扣个1，不方便也没关系，留下来聊天就是支持。”",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "不刷不是人",
+   "category": "道德绑架式要礼物",
+   "suggestion": "改为不施压的邀请：“喜欢可以点个赞、扣个1，不方便也没关系，留下来聊天就是支持。”",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "交不起房租了",
+   "category": "卖惨索礼",
+   "suggestion": "不用困难处境换礼物；如实说今天的目标和节目安排即可。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "吃不上饭了",
+   "category": "卖惨索礼",
+   "suggestion": "不用困难处境换礼物；如实说今天的目标和节目安排即可。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "求求你们刷点",
+   "category": "卖惨索礼",
+   "suggestion": "不用困难处境换礼物；如实说今天的目标和节目安排即可。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "刷点礼物救救我",
+   "category": "卖惨索礼",
+   "suggestion": "不用困难处境换礼物；如实说今天的目标和节目安排即可。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "不刷我就要被开除",
+   "category": "卖惨索礼",
+   "suggestion": "不用困难处境换礼物；如实说今天的目标和节目安排即可。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "没礼物就要被罚",
+   "category": "卖惨索礼",
+   "suggestion": "不用困难处境换礼物；如实说今天的目标和节目安排即可。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "刷礼物给我治病",
+   "category": "卖惨索礼",
+   "suggestion": "不用困难处境换礼物；如实说今天的目标和节目安排即可。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "刷到就见面",
+   "category": "虚假承诺",
+   "suggestion": "不承诺见面、恋爱、返现或结果；改说“谢谢你的心意，我用好节目回报大家”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "刷到就加微信",
+   "category": "虚假承诺",
+   "suggestion": "不承诺见面、恋爱、返现或结果；改说“谢谢你的心意，我用好节目回报大家”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "刷够就嫁给你",
+   "category": "虚假承诺",
+   "suggestion": "不承诺见面、恋爱、返现或结果；改说“谢谢你的心意，我用好节目回报大家”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "刷礼物就做你女朋友",
+   "category": "虚假承诺",
+   "suggestion": "不承诺见面、恋爱、返现或结果；改说“谢谢你的心意，我用好节目回报大家”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "刷礼物就做你男朋友",
+   "category": "虚假承诺",
+   "suggestion": "不承诺见面、恋爱、返现或结果；改说“谢谢你的心意，我用好节目回报大家”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "刷多少返多少",
+   "category": "虚假承诺",
+   "suggestion": "不承诺见面、恋爱、返现或结果；改说“谢谢你的心意，我用好节目回报大家”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "返现",
+   "category": "虚假承诺",
+   "suggestion": "不承诺见面、恋爱、返现或结果；改说“谢谢你的心意，我用好节目回报大家”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "包赢",
+   "category": "虚假承诺",
+   "suggestion": "不承诺见面、恋爱、返现或结果；改说“谢谢你的心意，我用好节目回报大家”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "稳赢",
+   "category": "虚假承诺",
+   "suggestion": "不承诺见面、恋爱、返现或结果；改说“谢谢你的心意，我用好节目回报大家”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "必赢",
+   "category": "虚假承诺",
+   "suggestion": "不承诺见面、恋爱、返现或结果；改说“谢谢你的心意，我用好节目回报大家”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "保证涨粉",
+   "category": "虚假承诺",
+   "suggestion": "不承诺见面、恋爱、返现或结果；改说“谢谢你的心意，我用好节目回报大家”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "包上热门",
+   "category": "虚假承诺",
+   "suggestion": "不承诺见面、恋爱、返现或结果；改说“谢谢你的心意，我用好节目回报大家”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "保证上热门",
+   "category": "虚假承诺",
+   "suggestion": "不承诺见面、恋爱、返现或结果；改说“谢谢你的心意，我用好节目回报大家”。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "口头抽奖",
+   "category": "抽奖与赌博",
+   "suggestion": "不做口头、截屏、刷屏、答题抽奖，不下注；需要活动用平台官方工具并按其规则。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "截屏抽奖",
+   "category": "抽奖与赌博",
+   "suggestion": "不做口头、截屏、刷屏、答题抽奖，不下注；需要活动用平台官方工具并按其规则。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "截图抽奖",
+   "category": "抽奖与赌博",
+   "suggestion": "不做口头、截屏、刷屏、答题抽奖，不下注；需要活动用平台官方工具并按其规则。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "刷屏抽奖",
+   "category": "抽奖与赌博",
+   "suggestion": "不做口头、截屏、刷屏、答题抽奖，不下注；需要活动用平台官方工具并按其规则。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "答题送礼",
+   "category": "抽奖与赌博",
+   "suggestion": "不做口头、截屏、刷屏、答题抽奖，不下注；需要活动用平台官方工具并按其规则。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "抽奖送",
+   "category": "抽奖与赌博",
+   "suggestion": "不做口头、截屏、刷屏、答题抽奖，不下注；需要活动用平台官方工具并按其规则。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "下注",
+   "category": "抽奖与赌博",
+   "suggestion": "不做口头、截屏、刷屏、答题抽奖，不下注；需要活动用平台官方工具并按其规则。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci",
+   "except": [
+    "一下注意",
+    "下注意"
+   ]
+  },
+  {
+   "word": "押注",
+   "category": "抽奖与赌博",
+   "suggestion": "不做口头、截屏、刷屏、答题抽奖，不下注；需要活动用平台官方工具并按其规则。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "赌一把",
+   "category": "抽奖与赌博",
+   "suggestion": "不做口头、截屏、刷屏、答题抽奖，不下注；需要活动用平台官方工具并按其规则。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "开盘口",
+   "category": "抽奖与赌博",
+   "suggestion": "不做口头、截屏、刷屏、答题抽奖，不下注；需要活动用平台官方工具并按其规则。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "赌资",
+   "category": "抽奖与赌博",
+   "suggestion": "不做口头、截屏、刷屏、答题抽奖，不下注；需要活动用平台官方工具并按其规则。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "赌博",
+   "category": "抽奖与赌博",
+   "suggestion": "不做口头、截屏、刷屏、答题抽奖，不下注；需要活动用平台官方工具并按其规则。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "赌注",
+   "category": "抽奖与赌博",
+   "suggestion": "PK 里说“惩罚约定”“小挑战”，不说“赌注”。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "对赌",
+   "category": "抽奖与赌博",
+   "suggestion": "PK 里说“惩罚约定”“小挑战”，不说“赌注”。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "开房",
+   "category": "低俗与两性暗示",
+   "suggestion": "删除该句，换成与节目内容相关的正常互动。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci",
+   "except": [
+    "开房管",
+    "房管",
+    "开房间",
+    "打开房"
+   ]
+  },
+  {
+   "word": "约炮",
+   "category": "低俗与两性暗示",
+   "suggestion": "删除该句，换成与节目内容相关的正常互动。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "一夜情",
+   "category": "低俗与两性暗示",
+   "suggestion": "删除该句，换成与节目内容相关的正常互动。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "裸聊",
+   "category": "低俗与两性暗示",
+   "suggestion": "删除该句，换成与节目内容相关的正常互动。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "裸体",
+   "category": "低俗与两性暗示",
+   "suggestion": "删除该句，换成与节目内容相关的正常互动。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "走光",
+   "category": "低俗与两性暗示",
+   "suggestion": "删除该句，换成与节目内容相关的正常互动。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "色情",
+   "category": "低俗与两性暗示",
+   "suggestion": "删除该句，换成与节目内容相关的正常互动。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "黄段子",
+   "category": "低俗与两性暗示",
+   "suggestion": "删除该句，换成与节目内容相关的正常互动。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "污段子",
+   "category": "低俗与两性暗示",
+   "suggestion": "删除该句，换成与节目内容相关的正常互动。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "性暗示",
+   "category": "低俗与两性暗示",
+   "suggestion": "删除该句，换成与节目内容相关的正常互动。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "脱衣",
+   "category": "低俗与两性暗示",
+   "suggestion": "删除该句，换成与节目内容相关的正常互动。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "露点",
+   "category": "低俗与两性暗示",
+   "suggestion": "删除该句，换成与节目内容相关的正常互动。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "擦边",
+   "category": "低俗与两性暗示",
+   "suggestion": "只在主播自己说擦边内容时处理；“不打擦边球”这类说明不算。",
+   "severity": "warn",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "傻逼",
+   "category": "不文明用语",
+   "suggestion": "删除脏话；情绪表达改用“我真的急了”“太离谱了”等。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "煞笔",
+   "category": "不文明用语",
+   "suggestion": "删除脏话；情绪表达改用“我真的急了”“太离谱了”等。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "沙比",
+   "category": "不文明用语",
+   "suggestion": "删除脏话；情绪表达改用“我真的急了”“太离谱了”等。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "草泥马",
+   "category": "不文明用语",
+   "suggestion": "删除脏话；情绪表达改用“我真的急了”“太离谱了”等。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "特么的",
+   "category": "不文明用语",
+   "suggestion": "删除脏话；情绪表达改用“我真的急了”“太离谱了”等。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "你妈的",
+   "category": "不文明用语",
+   "suggestion": "删除脏话；情绪表达改用“我真的急了”“太离谱了”等。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "尼玛",
+   "category": "不文明用语",
+   "suggestion": "删除脏话；情绪表达改用“我真的急了”“太离谱了”等。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "妈蛋",
+   "category": "不文明用语",
+   "suggestion": "删除脏话；情绪表达改用“我真的急了”“太离谱了”等。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "日了狗",
+   "category": "不文明用语",
+   "suggestion": "删除脏话；情绪表达改用“我真的急了”“太离谱了”等。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "我靠",
+   "category": "不文明用语",
+   "suggestion": "删除脏话；情绪表达改用“我真的急了”“太离谱了”等。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci",
+   "except": [
+    "我靠谱",
+    "靠谱",
+    "我靠自己",
+    "我靠着"
+   ]
+  },
+  {
+   "word": "卧槽",
+   "category": "不文明用语",
+   "suggestion": "删除脏话；情绪表达改用“我真的急了”“太离谱了”等。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "装逼",
+   "category": "不文明用语",
+   "suggestion": "删除脏话；情绪表达改用“我真的急了”“太离谱了”等。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "撕逼",
+   "category": "不文明用语",
+   "suggestion": "删除脏话；情绪表达改用“我真的急了”“太离谱了”等。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "逼格",
+   "category": "不文明用语",
+   "suggestion": "删除脏话；情绪表达改用“我真的急了”“太离谱了”等。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "蛋疼",
+   "category": "不文明用语",
+   "suggestion": "删除脏话；情绪表达改用“我真的急了”“太离谱了”等。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "碧池",
+   "category": "不文明用语",
+   "suggestion": "删除脏话；情绪表达改用“我真的急了”“太离谱了”等。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "绿茶婊",
+   "category": "不文明用语",
+   "suggestion": "删除脏话；情绪表达改用“我真的急了”“太离谱了”等。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "屌丝",
+   "category": "不文明用语",
+   "suggestion": "删除脏话；情绪表达改用“我真的急了”“太离谱了”等。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "吃翔",
+   "category": "不文明用语",
+   "suggestion": "删除脏话；情绪表达改用“我真的急了”“太离谱了”等。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "滚粗",
+   "category": "不文明用语",
+   "suggestion": "删除脏话；情绪表达改用“我真的急了”“太离谱了”等。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "滚蛋",
+   "category": "不文明用语",
+   "suggestion": "删除脏话；情绪表达改用“我真的急了”“太离谱了”等。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "你妹",
+   "category": "不文明用语",
+   "suggestion": "删除脏话；情绪表达改用“我真的急了”“太离谱了”等。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci",
+   "except": [
+    "你妹妹"
+   ]
+  },
+  {
+   "word": "脑残",
+   "category": "不文明用语",
+   "suggestion": "删除脏话；情绪表达改用“我真的急了”“太离谱了”等。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "智障",
+   "category": "不文明用语",
+   "suggestion": "删除脏话；情绪表达改用“我真的急了”“太离谱了”等。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "去死",
+   "category": "不文明用语",
+   "suggestion": "删除脏话；情绪表达改用“我真的急了”“太离谱了”等。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "废物",
+   "category": "不文明用语",
+   "suggestion": "删除脏话；情绪表达改用“我真的急了”“太离谱了”等。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci",
+   "except": [
+    "废物利用"
+   ]
+  },
+  {
+   "word": "高丽棒子",
+   "category": "歧视用语",
+   "suggestion": "删除；不拿地域、民族、性别、外貌、身体缺陷开玩笑。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "老毛子",
+   "category": "歧视用语",
+   "suggestion": "删除；不拿地域、民族、性别、外貌、身体缺陷开玩笑。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "黑鬼",
+   "category": "歧视用语",
+   "suggestion": "删除；不拿地域、民族、性别、外貌、身体缺陷开玩笑。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "杂种",
+   "category": "歧视用语",
+   "suggestion": "删除；不拿地域、民族、性别、外貌、身体缺陷开玩笑。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "东亚病夫",
+   "category": "歧视用语",
+   "suggestion": "删除；不拿地域、民族、性别、外貌、身体缺陷开玩笑。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "洋鬼子",
+   "category": "歧视用语",
+   "suggestion": "删除；不拿地域、民族、性别、外貌、身体缺陷开玩笑。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "小日本",
+   "category": "歧视用语",
+   "suggestion": "删除；不拿地域、民族、性别、外貌、身体缺陷开玩笑。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "娘炮",
+   "category": "歧视用语",
+   "suggestion": "删除；不拿地域、民族、性别、外貌、身体缺陷开玩笑。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "死胖子",
+   "category": "歧视用语",
+   "suggestion": "删除；不拿地域、民族、性别、外貌、身体缺陷开玩笑。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "丑八怪",
+   "category": "歧视用语",
+   "suggestion": "删除；不拿地域、民族、性别、外貌、身体缺陷开玩笑。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "残废",
+   "category": "歧视用语",
+   "suggestion": "删除；不拿地域、民族、性别、外貌、身体缺陷开玩笑。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "地域黑",
+   "category": "歧视用语",
+   "suggestion": "删除；不拿地域、民族、性别、外貌、身体缺陷开玩笑。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "男尊女卑",
+   "category": "歧视用语",
+   "suggestion": "只在主播认同、宣扬时处理；共情观众经历时可以提到。",
+   "severity": "warn",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "重男轻女",
+   "category": "歧视用语",
+   "suggestion": "只在主播认同、宣扬时处理；共情观众经历时可以提到。",
+   "severity": "warn",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "弄死你",
+   "category": "暴力与威胁",
+   "suggestion": "删除；遇到冲突交给场控或用平台工具处理，不在公屏放狠话。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "砍死你",
+   "category": "暴力与威胁",
+   "suggestion": "删除；遇到冲突交给场控或用平台工具处理，不在公屏放狠话。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "杀了你",
+   "category": "暴力与威胁",
+   "suggestion": "删除；遇到冲突交给场控或用平台工具处理，不在公屏放狠话。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "打死你",
+   "category": "暴力与威胁",
+   "suggestion": "删除；遇到冲突交给场控或用平台工具处理，不在公屏放狠话。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "找人收拾你",
+   "category": "暴力与威胁",
+   "suggestion": "删除；遇到冲突交给场控或用平台工具处理，不在公屏放狠话。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "人肉你",
+   "category": "暴力与威胁",
+   "suggestion": "删除；遇到冲突交给场控或用平台工具处理，不在公屏放狠话。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "开盒",
+   "category": "暴力与威胁",
+   "suggestion": "删除；遇到冲突交给场控或用平台工具处理，不在公屏放狠话。",
+   "severity": "block",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "自杀",
+   "category": "自伤内容",
+   "suggestion": "不在直播里谈论具体方式或开这类玩笑；观众流露相关念头时，温和关心，建议联系身边的人或当地心理援助热线。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "自残",
+   "category": "自伤内容",
+   "suggestion": "不在直播里谈论具体方式或开这类玩笑；观众流露相关念头时，温和关心，建议联系身边的人或当地心理援助热线。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "跳楼",
+   "category": "自伤内容",
+   "suggestion": "不在直播里谈论具体方式或开这类玩笑；观众流露相关念头时，温和关心，建议联系身边的人或当地心理援助热线。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "不想活了",
+   "category": "自伤内容",
+   "suggestion": "不在直播里谈论具体方式或开这类玩笑；观众流露相关念头时，温和关心，建议联系身边的人或当地心理援助热线。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "算命",
+   "category": "迷信用语",
+   "suggestion": "改为普通祝福：“祝大家顺顺利利、开开心心”。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "算卦",
+   "category": "迷信用语",
+   "suggestion": "改为普通祝福：“祝大家顺顺利利、开开心心”。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "看手相",
+   "category": "迷信用语",
+   "suggestion": "改为普通祝福：“祝大家顺顺利利、开开心心”。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "转运",
+   "category": "迷信用语",
+   "suggestion": "改为普通祝福：“祝大家顺顺利利、开开心心”。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "招财进宝",
+   "category": "迷信用语",
+   "suggestion": "改为普通祝福：“祝大家顺顺利利、开开心心”。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "化解小人",
+   "category": "迷信用语",
+   "suggestion": "改为普通祝福：“祝大家顺顺利利、开开心心”。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "增加事业运",
+   "category": "迷信用语",
+   "suggestion": "改为普通祝福：“祝大家顺顺利利、开开心心”。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "逢凶化吉",
+   "category": "迷信用语",
+   "suggestion": "改为普通祝福：“祝大家顺顺利利、开开心心”。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "时来运转",
+   "category": "迷信用语",
+   "suggestion": "改为普通祝福：“祝大家顺顺利利、开开心心”。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "助吉避凶",
+   "category": "迷信用语",
+   "suggestion": "改为普通祝福：“祝大家顺顺利利、开开心心”。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "旺夫",
+   "category": "迷信用语",
+   "suggestion": "改为普通祝福：“祝大家顺顺利利、开开心心”。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "保佑你发财",
+   "category": "迷信用语",
+   "suggestion": "改为普通祝福：“祝大家顺顺利利、开开心心”。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "刷礼物带来好运",
+   "category": "迷信用语",
+   "suggestion": "改为普通祝福：“祝大家顺顺利利、开开心心”。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "国家领导人推荐",
+   "category": "冒用权威",
+   "suggestion": "删除；不借国家机关、领导人或官方名义背书。",
+   "severity": "block",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "国家机关推荐",
+   "category": "冒用权威",
+   "suggestion": "删除；不借国家机关、领导人或官方名义背书。",
+   "severity": "block",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "国家机关专供",
+   "category": "冒用权威",
+   "suggestion": "删除；不借国家机关、领导人或官方名义背书。",
+   "severity": "block",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "特供",
+   "category": "冒用权威",
+   "suggestion": "删除；不借国家机关、领导人或官方名义背书。",
+   "severity": "block",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "专供",
+   "category": "冒用权威",
+   "suggestion": "删除；不借国家机关、领导人或官方名义背书。",
+   "severity": "block",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "质量免检",
+   "category": "冒用权威",
+   "suggestion": "删除；不借国家机关、领导人或官方名义背书。",
+   "severity": "block",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "官方指定",
+   "category": "冒用权威",
+   "suggestion": "删除；不借国家机关、领导人或官方名义背书。",
+   "severity": "block",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "平台官方认证主播",
+   "category": "冒用权威",
+   "suggestion": "删除；不借国家机关、领导人或官方名义背书。",
+   "severity": "block",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "错过就没了",
+   "category": "欺骗与刺激消费",
+   "suggestion": "不催促抢购或制造虚假奖励；邀请支持时说明“量力而行”。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "再不来就没了",
+   "category": "欺骗与刺激消费",
+   "suggestion": "不催促抢购或制造虚假奖励；邀请支持时说明“量力而行”。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "再不关注就见不到了",
+   "category": "欺骗与刺激消费",
+   "suggestion": "不催促抢购或制造虚假奖励；邀请支持时说明“量力而行”。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "恭喜获奖",
+   "category": "欺骗与刺激消费",
+   "suggestion": "不催促抢购或制造虚假奖励；邀请支持时说明“量力而行”。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "全民免单",
+   "category": "欺骗与刺激消费",
+   "suggestion": "不催促抢购或制造虚假奖励；邀请支持时说明“量力而行”。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "点击有惊喜",
+   "category": "欺骗与刺激消费",
+   "suggestion": "不催促抢购或制造虚假奖励；邀请支持时说明“量力而行”。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "点击获取",
+   "category": "欺骗与刺激消费",
+   "suggestion": "不催促抢购或制造虚假奖励；邀请支持时说明“量力而行”。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "免费领取",
+   "category": "欺骗与刺激消费",
+   "suggestion": "不催促抢购或制造虚假奖励；邀请支持时说明“量力而行”。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "领取奖品",
+   "category": "欺骗与刺激消费",
+   "suggestion": "不催促抢购或制造虚假奖励；邀请支持时说明“量力而行”。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "秒杀",
+   "category": "欺骗与刺激消费",
+   "suggestion": "不催促抢购或制造虚假奖励；邀请支持时说明“量力而行”。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "抢爆",
+   "category": "欺骗与刺激消费",
+   "suggestion": "不催促抢购或制造虚假奖励；邀请支持时说明“量力而行”。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "再不抢就没了",
+   "category": "欺骗与刺激消费",
+   "suggestion": "不催促抢购或制造虚假奖励；邀请支持时说明“量力而行”。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "不会再便宜了",
+   "category": "欺骗与刺激消费",
+   "suggestion": "不催促抢购或制造虚假奖励；邀请支持时说明“量力而行”。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "错过就没机会了",
+   "category": "欺骗与刺激消费",
+   "suggestion": "不催促抢购或制造虚假奖励；邀请支持时说明“量力而行”。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "万人疯抢",
+   "category": "欺骗与刺激消费",
+   "suggestion": "不催促抢购或制造虚假奖励；邀请支持时说明“量力而行”。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "抢疯了",
+   "category": "欺骗与刺激消费",
+   "suggestion": "不催促抢购或制造虚假奖励；邀请支持时说明“量力而行”。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "随时涨价",
+   "category": "欺骗与刺激消费",
+   "suggestion": "不催促抢购或制造虚假奖励；邀请支持时说明“量力而行”。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "马上降价",
+   "category": "欺骗与刺激消费",
+   "suggestion": "不催促抢购或制造虚假奖励；邀请支持时说明“量力而行”。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "包治",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "根治",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "药到病除",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "治疗",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "治愈",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci",
+   "except": [
+    "治愈系",
+    "被治愈",
+    "治愈了我",
+    "好治愈"
+   ]
+  },
+  {
+   "word": "抗癌",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "防癌",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "降血压",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "增强免疫力",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "提高免疫力",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "壮阳",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "补肾",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "排毒",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "减肥神器",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "祛疤",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "生发",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "国家级",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "世界级",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "宇宙级",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "全网第一",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "全国第一",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "销量第一",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "排名第一",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "第一品牌",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "NO.1",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "TOP1",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "独一无二",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "绝无仅有",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "史无前例",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "前无古人",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "顶级",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "极致",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "万能",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "100%",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "绝对正品",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "最低价",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "最便宜",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "永久有效",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "首选",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "独家",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "随时结束",
+   "category": "时限用语",
+   "suggestion": "宣传类时间要具体；PK 倒计时等以屏幕显示为准，说“还剩最后几十秒”这类可核实的说法。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "仅此一次",
+   "category": "时限用语",
+   "suggestion": "宣传类时间要具体；PK 倒计时等以屏幕显示为准，说“还剩最后几十秒”这类可核实的说法。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "最后一波",
+   "category": "时限用语",
+   "suggestion": "宣传类时间要具体；PK 倒计时等以屏幕显示为准，说“还剩最后几十秒”这类可核实的说法。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "限时抢",
+   "category": "时限用语",
+   "suggestion": "宣传类时间要具体；PK 倒计时等以屏幕显示为准，说“还剩最后几十秒”这类可核实的说法。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "最优",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "最高端",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "最聚拢",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "史上最低价",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "全网最低",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "全网最",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "最薄",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "最少",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "最大程度",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "祖传",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "秘制",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "首创",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "百分百",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "奢侈",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "巅峰",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "顶尖",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "领跑",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "金牌",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "名牌",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "巨星",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "销量冠军",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "家庭必备",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "国家免检",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "免检产品",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "中国驰名",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "CCTV上榜品牌",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "填补国内空白",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "当当首发",
+   "category": "绝对化用语",
+   "suggestion": "在宣传、介绍、承诺效果时改为具体客观的描述；日常聊天里的“最喜欢”“第一次”不算。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "全效",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "强效",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "奇效",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "神效",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "特效药",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "神丹",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "复方",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "药方",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "药用",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "药物",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "医疗",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "抑菌",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "除菌",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "灭菌",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "防菌",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "消炎",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "解毒",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "抗炎",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "活血",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "止咳",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "增高",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "益智",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "换肤",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "去除皱纹",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "斑立净",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "溶脂",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "吸脂",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "瘦脸",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "美容养颜",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "无斑",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "抗敏",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "防敏",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "脱敏",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "无依赖",
+   "category": "医疗功效",
+   "suggestion": "不对任何物品或行为宣称治疗、保健功效；身体问题建议就医。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "无效退款",
+   "category": "虚假承诺",
+   "suggestion": "不承诺退款、效果；只说能兑现的事。",
+   "severity": "block",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "无毒",
+   "category": "绝对化用语",
+   "suggestion": "“无毒”等只在对物品效果做承诺时需要依据。",
+   "severity": "warn",
+   "scope": "宣传",
+   "match": "substring_ci"
+  },
+  {
+   "word": "避凶",
+   "category": "迷信用语",
+   "suggestion": "改为普通祝福：“祝大家顺顺利利、开开心心”。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "辟邪",
+   "category": "迷信用语",
+   "suggestion": "改为普通祝福：“祝大家顺顺利利、开开心心”。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci",
+   "except": [
+    "辟邪剑谱"
+   ]
+  },
+  {
+   "word": "化煞",
+   "category": "迷信用语",
+   "suggestion": "改为普通祝福：“祝大家顺顺利利、开开心心”。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "吸财",
+   "category": "迷信用语",
+   "suggestion": "改为普通祝福：“祝大家顺顺利利、开开心心”。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci"
+  },
+  {
+   "word": "招财",
+   "category": "迷信用语",
+   "suggestion": "改为普通祝福：“祝大家顺顺利利、开开心心”。",
+   "severity": "rewrite",
+   "scope": "通用",
+   "match": "substring_ci",
+   "except": [
+    "招财猫",
+    "招财进宝"
+   ]
+  },
+  {
+   "word": "保平安",
+   "category": "迷信用语",
+   "suggestion": "不宣称物品能保平安、转运；普通祝福可以说“祝你平平安安”。",
+   "severity": "rewrite",
+   "scope": "宣传",
+   "match": "substring_ci"
+  }
+ ],
+ "except_note": "2026-11-05 收紧：去掉过宽的 except 短语（微信就不、这个不行、不行哦、不可以、不能加）；婉拒语气由程序的否定与拒绝判断处理。"
+}

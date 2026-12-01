@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>播伴AI 管理后台</title>
+<link rel="stylesheet" href="/admin/admin.css">
+<script type="module" src="/admin/admin.js"></script>
+</head>
+<body data-admin-page>
+<header class="bar">
+  <strong>播伴AI 管理后台</strong>
+  <span id="who" class="muted"></span>
+  <button id="logout" type="button" hidden>退出</button>
+</header>
+
+<section id="login" class="panel" hidden>
+  <h1>管理员登录</h1>
+  <p class="muted">需要手机验证码和验证器动态码两项。</p>
+  <label>手机号 <input id="login-phone" inputmode="numeric" autocomplete="off" maxlength="16"></label>
+  <div id="captcha-row" hidden>
+    <img id="captcha-img" alt="图形验证码" width="160" height="60">
+    <label>图形验证码 <input id="captcha-answer" autocomplete="off" maxlength="8"></label>
+  </div>
+  <button id="send-code" type="button">获取验证码</button>
+  <label>短信验证码 <input id="login-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label>
+  <label>动态码（或恢复码） <input id="login-totp" autocomplete="off" maxlength="16"></label>
+  <button id="login-submit" type="button">登录</button>
+  <p id="login-msg" class="msg" role="status"></p>
+</section>
+
+<main id="app" hidden>
+  <nav class="tabs" role="tablist">
+    <button type="button" data-tab="users" class="on">用户</button>
+    <button type="button" data-tab="workspaces">工作区</button>
+    <button type="button" data-tab="deletions">待删除</button>
+    <button type="button" data-tab="usage">使用量</button>
+    <button type="button" data-tab="sms">验证码</button>
+    <button type="button" data-tab="audit">审计</button>
+  </nav>
+
+  <section data-view="users">
+    <div class="row">
+      <select id="user-sort"><option value="created">按注册时间</option><option value="last_login">按最近登录</option></select>
+      <select id="user-status"><option value="">全部状态</option><option value="active">正常</option><option value="disabled">已停用</option></select>
+      <button id="user-refresh" type="button">刷新</button>
+    </div>
+    <div class="row">
+      <select id="search-kind"><option value="phone">完整手机号</option><option value="user_id">用户 ID</option><option value="account">主播昵称 / 抖音号</option></select>
+      <input id="search-text" maxlength="40">
+      <button id="search-go" type="button">搜索</button>
+    </div>
+    <table><thead><tr><th>用户 ID</th><th>手机号</th><th>微信</th><th>注册</th><th>最近登录</th><th>状态</th><th>工作区</th><th>主播号</th></tr></thead><tbody id="users-body"></tbody></table>
+    <button id="users-more" type="button" hidden>更多</button>
+    <div id="user-detail" class="detail" hidden></div>
+  </section>
+
+  <section data-view="workspaces" hidden>
+    <div class="row">
+      <select id="ws-status"><option value="unclaimed">待认领</option><option value="active">正常</option><option value="system">系统</option><option value="disabled">已停用</option><option value="">全部</option></select>
+      <button id="ws-refresh" type="button">刷新</button>
+    </div>
+    <table><thead><tr><th>工作区</th><th>状态</th><th>来源</th><th>主播号</th><th>陪跑场次</th><th>最近使用</th><th>成员</th></tr></thead><tbody id="ws-body"></tbody></table>
+    <button id="ws-more" type="button" hidden>更多</button>
+    <div id="ws-detail" class="detail" hidden></div>
+  </section>
+
+  <section data-view="deletions" hidden>
+    <div class="row">
+      <select id="del-state"><option value="open">未完成</option><option value="due">冷静期已满待确认</option><option value="purging">删除中</option><option value="deleted">已删除</option><option value="cancelled">已撤销</option></select>
+      <button id="del-refresh" type="button">刷新</button>
+    </div>
+    <p class="muted">用户申请注销后有 15 天冷静期，期间用户可以撤销。冷静期满后由超级管理员在这里确认执行删除：删除这个账号的工作区业务数据、一键初始化档案和文件，再清除手机号等身份信息，不能恢复。删到一半中断的可以重试，从中断的那一步接着删。</p>
+    <table><thead><tr><th>注销编号</th><th>用户</th><th>手机号</th><th>状态</th><th>申请时间</th><th>冷静期到</th><th>工作区</th><th>进度 / 问题</th><th></th></tr></thead><tbody id="del-body"></tbody></table>
+  </section>
+
+  <section data-view="usage" hidden>
+    <div class="row">
+      <select id="usage-group"><option value="user">按用户</option><option value="workspace">按工作区</option></select>
+      <select id="usage-period"><option value="day">按日</option><option value="week">按周</option><option value="month">按月</option></select>
+      <label>从 <input id="usage-from" type="date"></label>
+      <label>到 <input id="usage-to" type="date"></label>
+      <button id="usage-go" type="button">统计</button>
+    </div>
+    <table><thead><tr><th>对象</th><th>时间段</th><th>陪跑场次</th><th>陪跑时长</th><th>其中系统帮找</th><th>画像分析</th><th>AI 调用</th></tr></thead><tbody id="usage-body"></tbody></table>
+  </section>
+
+  <section data-view="sms" hidden>
+    <div class="row"><label>日期 <input id="sms-date" type="date"></label><button id="sms-go" type="button">查看</button></div>
+    <pre id="sms-out"></pre>
+  </section>
+
+  <section data-view="audit" hidden>
+    <div class="row">
+      <select id="audit-table"><option value="admin">后台操作</option><option value="user">用户操作</option></select>
+      <label>从 <input id="audit-from" type="date"></label>
+      <label>到 <input id="audit-to" type="date"></label>
+      <button id="audit-go" type="button">查看</button>
+      <button id="audit-verify" type="button">校验哈希链</button>
+      <span id="audit-verify-out" class="muted"></span>
+    </div>
+    <table><thead><tr><th>#</th><th>时间</th><th>操作人</th><th>操作</th><th>对象</th><th>原因</th><th>IP</th><th>详情</th></tr></thead><tbody id="audit-body"></tbody></table>
+    <button id="audit-more" type="button" hidden>更多</button>
+  </section>
+  <p id="app-msg" class="msg" role="status"></p>
+</main>
+
+<dialog id="confirm">
+  <form method="dialog" id="confirm-form">
+    <h2 id="confirm-title">确认操作</h2>
+    <p id="confirm-text" class="muted"></p>
+    <div id="confirm-extra"></div>
+    <label id="confirm-reason-label">原因 <input id="confirm-reason" maxlength="200"></label>
+    <label>动态码 <input id="confirm-totp" inputmode="numeric" autocomplete="off" maxlength="6"></label>
+    <p id="confirm-msg" class="msg"></p>
+    <div class="row">
+      <button id="confirm-ok" type="button">确认</button>
+      <button id="confirm-cancel" type="button">取消</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

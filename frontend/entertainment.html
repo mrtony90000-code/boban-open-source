@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta name="theme-color" content="#0c2235">
+<title>播伴AI</title>
+<!-- G12 / MOB-26：加到手机桌面时有图标、全屏打开。 -->
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="播伴AI">
+<style>
+/* 首屏骨架：不依赖 JS 和外部样式，HTML 一到就能画出来（第四批 F 线 A1）。
+   G8：画成工作台的样子——深蓝侧栏和顶栏（与官网、工作台同一套深蓝，见 design-tokens.css 的 --brand-*），
+   内容区浅底。从官网的深蓝过渡进来，再换成真正的工作台，全程不出现纯黑或纯白。 */
+html{background:#0c2235}
+body{margin:0;background:#f2f6f8}
+.boot-frame{min-height:100vh;box-sizing:border-box;display:grid;grid-template-columns:232px minmax(0,1fr);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+.boot-side{background:linear-gradient(180deg,#0c2235 0%,#0e2840 100%);padding:22px 12px 18px;display:flex;flex-direction:column;gap:6px}
+.boot-brand{display:flex;align-items:center;gap:9px;padding:0 10px 26px}
+.boot-brand img{width:32px;height:32px}
+.boot-brand b,.boot b{background:linear-gradient(90deg,#fff,#2ee6d6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.boot-brand b{font-size:25px;font-weight:800;letter-spacing:1px}
+.boot-nav{height:48px;border-radius:12px;background:rgba(255,255,255,.05)}
+.boot-nav:first-of-type{background:rgba(25,180,160,.22)}
+.boot-main{display:flex;flex-direction:column;min-width:0}
+.boot-top{height:72px;flex:none;background:radial-gradient(60% 180% at 100% 0%,rgba(46,230,214,.10),transparent 60%),radial-gradient(40% 160% at 55% 0%,rgba(139,123,255,.08),transparent 60%),linear-gradient(90deg,#0c2235 0%,#0e2840 55%,#12304a 100%);border-bottom:1px solid rgba(255,255,255,.10)}
+.boot{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#41545c;text-align:center;padding:0 16px;box-sizing:border-box}
+.boot img{width:64px;height:64px;border-radius:16px}
+.boot b{font-size:20px;letter-spacing:.5px;background-image:linear-gradient(90deg,#0c2235,#0b9e8f)}
+.boot-bar{width:160px;height:4px;border-radius:2px;background:#e1e9ec;overflow:hidden}
+.boot-bar i{display:block;width:40%;height:100%;border-radius:2px;background:#0b9e8f;animation:boot 1.1s ease-in-out infinite}
+@keyframes boot{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+.boot-slow{max-width:320px;color:#41545c}
+.boot-slow button{margin-top:8px;font:inherit;padding:8px 18px;border-radius:10px;border:0;background:#0b9e8f;color:#fff;cursor:pointer}
+.boot-code{display:block;margin-top:4px;font-size:12px;color:#5b6770;font-variant-numeric:tabular-nums}
+.boot-slow button.boot-copy{background:#fff;color:#2d4556;border:1px solid #e3eaee;margin-left:8px}
+@media (max-width:1280px){.boot-frame{grid-template-columns:84px minmax(0,1fr)}.boot-side{padding:22px 10px 18px}.boot-brand{flex-direction:column;gap:4px;padding:0 0 22px}.boot-brand b{font-size:18px}.boot-nav{height:64px}}
+@media (max-width:760px){.boot-frame{grid-template-columns:minmax(0,1fr);padding-bottom:66px}.boot-side{position:fixed;left:0;right:0;bottom:0;height:66px;box-sizing:border-box;flex-direction:row;padding:6px;background:#0c2235}.boot-brand{display:none}.boot-nav{flex:1;height:auto}.boot-top{height:65px}}
+@media (prefers-reduced-motion:reduce){.boot-bar i{animation:none;width:100%}}
+</style>
+<script>
+/* 15 秒还没进入工作台：提示重试。入口脚本加载失败：自动整页重试一次，再失败就提示。 */
+(function(){
+ var key="boban.boot.retry",w=window,slowTimer;
+ /* 加载失败页带错误码 BB-SYS-8003 和追踪号，可复制；失败的资源记进 sessionStorage 供下次上报。 */
+ function trace(){var a=new Uint8Array(6),s="";try{crypto.getRandomValues(a);}catch(e){for(var i=0;i<6;i++)a[i]=Math.random()*256|0;}for(var j=0;j<6;j++)s+=("0"+a[j].toString(16)).slice(-2);return s.toUpperCase();}
+ function stamp(d){function p(n){return("0"+n).slice(-2);}return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds());}
+ var bootTrace;
+ function failed(url){
+  var id=bootTrace||(bootTrace=trace()),line="BB-SYS-8003 · "+id+" · "+stamp(new Date())+" · 页面加载";
+  var code=document.getElementById("boot-code");if(code)code.textContent="（BB-SYS-8003 · "+id.slice(0,6)+"）";
+  var copy=document.getElementById("boot-copy");if(copy)copy.onclick=function(){var done=function(){copy.textContent="已复制";};try{navigator.clipboard.writeText(line+"\n页面没有加载出来").then(done,function(){copy.textContent="没复制上，请截图，页面打开后在「问题反馈」里附上";});}catch(e){copy.textContent="没复制上，请截图，页面打开后在「问题反馈」里附上";}};
+  try{sessionStorage.setItem("boban.boot.failure",JSON.stringify({code:"BB-SYS-8003",trace_id:id,at:new Date().toISOString(),asset:String(url||"").replace(/^.*\/assets\//,"assets/"),ua:navigator.userAgent}));}catch(e){}
+ }
+ function show(id,url){var el=document.getElementById(id);if(el)el.hidden=false;var bar=document.getElementById("boot-bar");if(bar&&id==="boot-failed"){bar.hidden=true;clearTimeout(slowTimer);var slow=document.getElementById("boot-slow");if(slow)slow.hidden=true;var loading=document.getElementById("boot-loading");if(loading)loading.hidden=true;failed(url);}}
+ function retriedRecently(){try{var at=+sessionStorage.getItem(key);return at&&Date.now()-at<60000;}catch(e){return true;}}
+ w.__bobanRetry=function(){try{sessionStorage.setItem(key,String(Date.now()));}catch(e){}location.reload();};
+ slowTimer=setTimeout(function(){if(!w.__bobanBooted)show("boot-slow");},15000);
+ w.__bobanBootDone=function(){clearTimeout(slowTimer);try{sessionStorage.removeItem(key);}catch(e){}};
+ w.addEventListener("error",function(event){
+  var target=event.target;
+  if(w.__bobanBooted||!target||target===w||(target.tagName!=="SCRIPT"&&target.tagName!=="LINK"))return;
+  var url=target.src||target.href||"";
+  if(url.indexOf("/assets/")<0)return;
+  if(target.tagName==="LINK"&&target.rel!=="modulepreload")return;
+  if(retriedRecently())show("boot-failed",url);else w.__bobanRetry();
+ },true);
+})();
+</script>
+<script type="module" src="/src/entertainment/main.tsx"></script>
+</head>
+<body>
+<div id="root"><div class="boot-frame">
+<div class="boot-side" aria-hidden="true"><div class="boot-brand"><img src="/icon.svg" width="32" height="32" alt=""><b>播伴AI</b></div><i class="boot-nav"></i><i class="boot-nav"></i><i class="boot-nav"></i><i class="boot-nav"></i><i class="boot-nav"></i></div>
+<div class="boot-main"><div class="boot-top" aria-hidden="true"></div>
+<div class="boot" role="status" aria-live="polite">
+ <img src="/icon.svg" width="64" height="64" alt="">
+ <b>播伴AI</b>
+ <span id="boot-loading">正在加载…</span>
+ <div class="boot-bar" id="boot-bar" aria-hidden="true"><i></i></div>
+ <div class="boot-slow" id="boot-slow" hidden>网络有点慢，还在努力加载。<br><button type="button" onclick="__bobanRetry()">点这里重试</button></div>
+ <div class="boot-slow" id="boot-failed" hidden>页面没有加载出来，可能是网络不稳定，已保存的内容都在。<small class="boot-code" id="boot-code"></small><button type="button" onclick="__bobanRetry()">重新加载</button><button type="button" class="boot-copy" id="boot-copy">复制错误信息</button></div>
+</div></div></div></div>
+</body>
+</html>

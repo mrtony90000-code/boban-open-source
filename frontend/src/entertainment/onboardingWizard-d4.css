@@ -1,0 +1,159 @@
+/* D4 / D8 / IXD-19：接入向导按全站规范重做。
+   照确认的演示（feat/ux-onboard-demo 的 demo-ux-onboard/Wizard.tsx）：
+   - 字号只用 12/14/16/18/22；说明字用 --muted（正文灰，不再更浅）；手机上最小 12px；
+   - 外框、头部、进度、第 1 步、第 2 步全部只用 design-tokens 变量（在 design-lint 的 TOKEN_ONLY 里）；
+   - 第 2 步操作按钮固定在向导底部（.ob-foot），候选列表自己滚；
+   - 矮窗口（1280×720）收上下留白，第 1 步提示放输入框正下方，不被底栏裁。
+   旧的 onboardingWizard.css 仍管第 3、4 步的内容；这里放在它后面，用 .ob-d4 提高优先级覆盖。 */
+
+.onboarding-backdrop { padding: var(--sp-5); }
+.onboarding-dialog.ob-d4 { width: min(720px, 100%); max-height: 100%; height: auto; border-radius: var(--r-l); background: var(--surface); box-shadow: var(--e-3); color: var(--ink); font-size: var(--fs-14); }
+.onboarding-dialog.ob-d4.ob-step-2 { height: 100%; max-height: 820px; }
+.onboarding-dialog.ob-d4.ob-step-3, .onboarding-dialog.ob-d4.ob-step-4 { width: min(1104px, 100%); }
+
+/* 头部与进度 */
+.onboarding-dialog.ob-d4 .ob-header { min-height: 0; padding: var(--sp-4) var(--sp-4) 0 var(--sp-5); border: 0; }
+.onboarding-dialog.ob-d4 .ob-header h2 { gap: var(--sp-2); font-size: var(--fs-18); line-height: 1.4; font-weight: 800; color: var(--ink); letter-spacing: 0; }
+.onboarding-dialog.ob-d4 .ob-header h2 > .ic { width: 20px; height: 20px; font-size: var(--fs-18); color: var(--teal-d); }
+.onboarding-dialog.ob-d4 .ob-close { width: var(--touch-min); height: var(--touch-min); border-radius: var(--r-m); font-size: var(--fs-18); color: var(--muted); }
+.onboarding-dialog.ob-d4 .ob-close:hover { background: var(--surface-2); color: var(--ink); }
+.onboarding-dialog.ob-d4 .ob-stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); height: auto; margin: var(--sp-3) var(--sp-5) 0; padding: 0 0 var(--sp-3); border: 0; border-bottom: 1px solid var(--line); align-items: center; }
+.onboarding-dialog.ob-d4 .ob-stages li { position: static; flex-direction: row; justify-content: center; gap: var(--sp-2); font-size: var(--fs-14); line-height: 1.4; color: var(--muted); text-align: center; }
+.onboarding-dialog.ob-d4 .ob-stages li::after { content: none; display: none; }
+.onboarding-dialog.ob-d4 .ob-stages li > span { width: 24px; height: 24px; flex: none; border: 1.5px solid var(--line); border-radius: 50%; background: var(--surface); font-size: var(--fs-12); color: var(--muted); }
+.onboarding-dialog.ob-d4 .ob-stages li > span > .ic { width: 14px; height: 14px; font-size: var(--fs-14); }
+.onboarding-dialog.ob-d4 .ob-stages li > span > .ob-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted-2); }
+.onboarding-dialog.ob-d4 .ob-stages li.current { color: var(--ink); }
+.onboarding-dialog.ob-d4 .ob-stages li.current > span { border: 1.5px solid var(--teal-d); background: var(--teal-d); }
+.onboarding-dialog.ob-d4 .ob-stages li.current > span > .ob-dot { background: var(--surface); }
+.onboarding-dialog.ob-d4 .ob-stages li.complete { color: var(--ink-2); }
+.onboarding-dialog.ob-d4 .ob-stages li.complete > span { border-color: var(--ok); background: var(--ok-bg); color: var(--ok-ink); }
+.onboarding-dialog.ob-d4 .ob-stages li b { font-weight: 500; white-space: nowrap; }
+.onboarding-dialog.ob-d4 .ob-stages li.current b { font-weight: 700; }
+
+/* 主体 */
+.onboarding-dialog.ob-d4 .ob-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--sp-5); }
+.onboarding-dialog.ob-d4.ob-step-1 .ob-body { display: block; padding: var(--sp-5); }
+.onboarding-dialog.ob-d4 .ob-heading { margin: 0 auto var(--sp-4); text-align: center; }
+.onboarding-dialog.ob-d4 .ob-heading h3,
+.onboarding-dialog.ob-d4 .ob-intro h3 { font-size: var(--fs-22) !important; line-height: 1.35; font-weight: 800; letter-spacing: 0; color: var(--ink); }
+.onboarding-dialog.ob-d4 .ob-heading > p,
+.onboarding-dialog.ob-d4 .ob-intro > p { margin-top: var(--sp-1) !important; font-size: var(--fs-16) !important; line-height: 1.6; color: var(--muted); }
+.onboarding-dialog.ob-d4 .ob-error { font-size: var(--fs-14); line-height: 1.6; }
+.onboarding-dialog.ob-d4 .ob-note { justify-content: center; margin-top: var(--sp-3); font-size: var(--fs-14); line-height: 1.6; color: var(--muted); }
+.onboarding-dialog.ob-d4 .ob-text-button { min-height: var(--touch-min-desktop); font-size: var(--fs-14); color: var(--text-link); }
+
+/* 按钮：全站尺寸 */
+.onboarding-dialog.ob-d4 .ob-button { gap: var(--sp-2); height: auto; min-height: var(--touch-min); padding: 0 var(--sp-5); border-radius: var(--r-m); border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font-size: var(--fs-16); font-weight: 700; box-shadow: none; }
+.onboarding-dialog.ob-d4 .ob-button.primary { border-color: var(--teal-d); background: var(--teal-d); color: var(--surface); }
+.onboarding-dialog.ob-d4 .ob-button.primary:hover:not(:disabled) { background: var(--ok-ink); }
+.onboarding-dialog.ob-d4 .ob-button.secondary:hover:not(:disabled) { background: var(--surface-2); }
+.onboarding-dialog.ob-d4 .ob-button > .ic { width: 18px; height: 18px; }
+.onboarding-dialog.ob-d4 .ob-actions { gap: var(--sp-3); margin-top: var(--sp-4); }
+.onboarding-dialog.ob-d4 .ob-actions > .primary { min-width: 240px; }
+
+/* 第 1 步 */
+.onboarding-dialog.ob-d4 .ob-intro { width: 100%; max-width: 480px; margin: 0 auto; display: grid; gap: var(--sp-4); text-align: center; }
+.onboarding-dialog.ob-d4 .ob-intro > p { margin-top: calc(-1 * var(--sp-3)) !important; }
+.onboarding-dialog.ob-d4 .ob-platforms { display: flex; justify-content: center; gap: var(--sp-3); margin: 0; }
+.onboarding-dialog.ob-d4 .ob-platforms button { height: auto; min-height: var(--touch-min); min-width: 120px; gap: var(--sp-2); padding: 0 var(--sp-4); border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink-2); font-size: var(--fs-16); font-weight: 600; }
+.onboarding-dialog.ob-d4 .ob-platforms button svg { width: 22px; height: 22px; }
+.onboarding-dialog.ob-d4 .ob-platforms button.selected { border-color: var(--teal-d); background: var(--ok-bg); color: var(--ink); box-shadow: inset 0 0 0 1px var(--teal-d); }
+.onboarding-dialog.ob-d4 .ob-query { display: grid; gap: var(--sp-2); text-align: left; }
+/* D14 同理：输入框边框加深，看得出是输入框。 */
+.onboarding-dialog.ob-d4 .ob-query > div { height: auto; min-height: 48px; gap: var(--sp-2); padding: 0 var(--sp-3); border: 1px solid var(--muted-2); border-radius: var(--r-m); background: var(--surface); }
+.onboarding-dialog.ob-d4 .ob-query > div:focus-within { border-color: var(--teal-d); box-shadow: var(--focus-ring); }
+.onboarding-dialog.ob-d4 .ob-query > div > .ic { width: 20px; height: 20px; font-size: var(--fs-18); color: var(--muted); }
+.onboarding-dialog.ob-d4 .ob-query input { font-size: var(--fs-16); line-height: 1.5; }
+.onboarding-dialog.ob-d4 .ob-query input::placeholder { font-size: var(--fs-16); color: var(--muted); }
+.onboarding-dialog.ob-d4 .ob-query-hint { margin: 0; font-size: var(--fs-14); line-height: 1.6; color: var(--attention-ink); }
+.onboarding-dialog.ob-d4 .ob-query-hint:empty { display: none; }
+.onboarding-dialog.ob-d4 .ob-query-tip { margin: 0; font-size: var(--fs-14); line-height: 1.6; color: var(--muted); }
+/* 查询超过 8 秒的「查询稍慢，请稍等」。 */
+.onboarding-dialog.ob-d4 .ob-query-slow { margin: 0; font-size: var(--fs-14); line-height: 1.6; color: var(--muted); text-align: center; }
+.onboarding-dialog.ob-d4 .ob-query > .ob-button { width: 100%; height: auto; min-height: 48px; margin-top: var(--sp-2); font-size: var(--fs-16); }
+.onboarding-dialog.ob-d4 .ob-query > .ob-button > .ic { display: inline-block; }
+.onboarding-dialog.ob-d4 .ob-try-others { display: grid; justify-items: center; gap: var(--sp-2); margin: 0; padding-top: var(--sp-1); }
+.onboarding-dialog.ob-d4 .ob-try-others p { margin: 0; font-size: var(--fs-14); color: var(--muted); }
+.onboarding-dialog.ob-d4 .ob-try-others .ob-button { width: 100%; }
+.onboarding-dialog.ob-d4 .ob-read-note { border-top: 1px solid var(--line); padding-top: var(--sp-3); text-align: left; }
+.onboarding-dialog.ob-d4 .ob-read-note summary { display: inline-flex; align-items: center; gap: var(--sp-1); min-height: var(--touch-min-desktop); cursor: pointer; list-style: none; font-size: var(--fs-14); color: var(--muted); }
+.onboarding-dialog.ob-d4 .ob-read-note summary::-webkit-details-marker { display: none; }
+.onboarding-dialog.ob-d4 .ob-read-note summary::after { content: "›"; margin-left: var(--sp-1); transition: transform var(--dur-2) var(--ease-out); }
+.onboarding-dialog.ob-d4 .ob-read-note[open] summary::after { transform: rotate(90deg); }
+.onboarding-dialog.ob-d4 .ob-read-note p { margin-top: var(--sp-1); font-size: var(--fs-14); line-height: 1.7; color: var(--ink-2); }
+.onboarding-dialog.ob-d4 .ob-miss { text-align: left; }
+
+/* 第 2 步：列表自己滚，预览卡和底栏不动 */
+.onboarding-dialog.ob-d4.ob-step-2 .ob-body { display: flex; flex-direction: column; gap: var(--sp-3); overflow-y: auto; padding-bottom: var(--sp-3); }
+.onboarding-dialog.ob-d4.ob-step-2 .ob-heading { flex: none; margin: 0; }
+.onboarding-dialog.ob-d4.ob-step-2 .ob-heading > p { font-size: var(--fs-14) !important; }
+.onboarding-dialog.ob-d4 .ob-candidates { flex: 1 1 auto; min-height: 132px; overflow-y: auto; overscroll-behavior: contain; display: grid; grid-auto-rows: max-content; align-content: start; gap: var(--sp-1); margin: 0; padding: 2px; }
+.onboarding-dialog.ob-d4 .ob-candidates .ob-candidate,
+.onboarding-dialog.ob-d4 .ob-candidates .ob-candidate.selected { height: auto; min-height: 60px; gap: var(--sp-3); padding: var(--sp-2) var(--sp-3); border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); }
+.onboarding-dialog.ob-d4 .ob-candidates .ob-candidate:hover:not(:disabled) { border-color: var(--teal-d); }
+.onboarding-dialog.ob-d4 .ob-candidates .ob-candidate.selected { border-color: var(--teal-d); background: var(--ok-bg); box-shadow: inset 0 0 0 1px var(--teal-d); }
+.onboarding-dialog.ob-d4 .ob-candidates .ob-candidate > .avatar { width: 40px !important; height: 40px !important; min-width: 40px; flex: 0 0 40px; font-size: var(--fs-16) !important; }
+.onboarding-dialog.ob-d4 .ob-radio { width: 20px; height: 20px; border: 1.5px solid var(--muted-2); background: var(--surface); }
+.onboarding-dialog.ob-d4 .selected > .ob-radio { border-color: var(--teal-d); background: var(--teal-d); color: var(--surface); }
+.onboarding-dialog.ob-d4 .ob-candidate-main b { font-size: var(--fs-16); line-height: 1.4; color: var(--ink); }
+.onboarding-dialog.ob-d4 .ob-candidate-main small,
+.onboarding-dialog.ob-d4 .ob-candidate-main em { font-size: var(--fs-14); line-height: 1.5; color: var(--muted); }
+.onboarding-dialog.ob-d4 .ob-preview { flex: none; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-2) var(--sp-4); padding: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface-2); text-align: left; animation: bb-enter var(--dur-2) var(--ease-out) both; }
+.onboarding-dialog.ob-d4 .ob-preview > .avatar { width: 72px !important; height: 72px !important; }
+.onboarding-dialog.ob-d4 .ob-preview-main { min-width: 0; display: grid; gap: 2px; }
+.onboarding-dialog.ob-d4 .ob-preview h4 { font-size: var(--fs-18); overflow-wrap: anywhere; }
+.onboarding-dialog.ob-d4 .ob-preview-id { font-size: var(--fs-14); color: var(--muted); }
+.onboarding-dialog.ob-d4 .ob-preview-bio { font-size: var(--fs-14); line-height: 1.6; color: var(--ink-2); overflow-wrap: anywhere; }
+.onboarding-dialog.ob-d4 .ob-preview-stats { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-4); font-size: var(--fs-14); color: var(--muted); }
+.onboarding-dialog.ob-d4 .ob-preview-stats b { font-size: var(--fs-16); color: var(--ink); }
+.onboarding-dialog.ob-d4 .ob-preview-link { justify-self: start; display: inline-flex; align-items: center; min-height: var(--touch-min-desktop); font-size: var(--fs-14); font-weight: 600; color: var(--text-link); text-decoration: underline; text-underline-offset: 3px; }
+.onboarding-dialog.ob-d4 .ob-preview-note { grid-column: 1 / -1; display: flex; align-items: flex-start; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); border-radius: var(--r-s); background: var(--info-bg); color: var(--info-ink); font-size: var(--fs-14); line-height: 1.6; }
+.onboarding-dialog.ob-d4 .ob-preview-note .ic { flex: none; margin-top: 3px; }
+.onboarding-dialog.ob-d4 .ob-foot { flex: none; display: flex; justify-content: flex-end; gap: var(--sp-3); padding: var(--sp-3) var(--sp-5); border-top: 1px solid var(--line); background: var(--surface); }
+.onboarding-dialog.ob-d4 .ob-foot .ob-button.primary { min-width: 240px; }
+
+/* 第 3、4 步的底部说明 */
+.onboarding-dialog.ob-d4 .ob-footer { height: auto; min-height: 0; padding: var(--sp-2) var(--sp-5); border-top: 1px solid var(--line); font-size: var(--fs-14); color: var(--muted); }
+.onboarding-dialog.ob-d4 .ob-footer > span:first-child { font-size: var(--fs-14); color: var(--muted); }
+
+/* 矮窗口（1280×720 一类）：收一点上下留白，第 1 步不被裁（IXD-19）。 */
+@media (max-height: 760px) and (min-width: 761px) {
+  .onboarding-backdrop { padding: var(--sp-4); }
+  .onboarding-dialog.ob-d4 .ob-body, .onboarding-dialog.ob-d4.ob-step-1 .ob-body { padding: var(--sp-4) var(--sp-5); }
+  .onboarding-dialog.ob-d4 .ob-intro { gap: var(--sp-3); }
+  .onboarding-dialog.ob-d4.ob-step-2 .ob-heading h3 { font-size: var(--fs-18) !important; }
+  .onboarding-dialog.ob-d4 .ob-preview { padding: var(--sp-3); }
+}
+
+/* 手机：全屏，字号不小于 12px（D4 / MOB-11） */
+@media (max-width: 760px) {
+  .onboarding-backdrop { inset: 0; padding: 0; z-index: 320; }
+  .onboarding-dialog.ob-d4, .onboarding-dialog.ob-d4.ob-step-2, .onboarding-dialog.ob-d4.ob-step-3, .onboarding-dialog.ob-d4.ob-step-4 { width: 100%; height: 100dvh; max-height: none; border-radius: 0; }
+  .onboarding-dialog.ob-d4 .ob-header { padding: calc(var(--sp-2) + env(safe-area-inset-top, 0px)) var(--sp-2) 0 var(--sp-4); }
+  .onboarding-dialog.ob-d4 .ob-header h2 { font-size: var(--fs-16); }
+  .onboarding-dialog.ob-d4 .ob-stages { margin: var(--sp-2) var(--sp-4) 0; }
+  .onboarding-dialog.ob-d4 .ob-stages li { flex-direction: column; gap: 2px; font-size: var(--fs-12); }
+  .onboarding-dialog.ob-d4 .ob-body, .onboarding-dialog.ob-d4.ob-step-1 .ob-body { padding: var(--sp-4); }
+  .onboarding-dialog.ob-d4 .ob-heading h3, .onboarding-dialog.ob-d4 .ob-intro h3 { font-size: var(--fs-18) !important; }
+  .onboarding-dialog.ob-d4 .ob-heading > p, .onboarding-dialog.ob-d4 .ob-intro > p { font-size: var(--fs-14) !important; }
+  .onboarding-dialog.ob-d4 .ob-platforms button { flex: 1; min-width: 0; }
+  .onboarding-dialog.ob-d4 .ob-query input, .onboarding-dialog.ob-d4 .ob-query input::placeholder { font-size: var(--fs-16); }
+  .onboarding-dialog.ob-d4 .ob-candidates .ob-candidate, .onboarding-dialog.ob-d4 .ob-candidates .ob-candidate.selected { flex-wrap: nowrap; }
+  .onboarding-dialog.ob-d4 .ob-candidate-main small, .onboarding-dialog.ob-d4 .ob-candidate-main em { font-size: var(--fs-14); }
+  .onboarding-dialog.ob-d4 .ob-preview { padding: var(--sp-3); gap: var(--sp-2) var(--sp-3); }
+  .onboarding-dialog.ob-d4 .ob-preview > .avatar { width: 56px !important; height: 56px !important; }
+  .onboarding-dialog.ob-d4 .ob-preview-link, .onboarding-dialog.ob-d4 .ob-read-note summary, .onboarding-dialog.ob-d4 .ob-text-button { min-height: var(--touch-min); }
+  .onboarding-dialog.ob-d4 .ob-foot { padding: var(--sp-3) var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom, 0px)); }
+  .onboarding-dialog.ob-d4 .ob-foot .ob-button { flex: 1; min-width: 0; padding: 0 var(--sp-3); }
+  .onboarding-dialog.ob-d4 .ob-foot .ob-button.primary { flex: 2; min-width: 0; }
+  .onboarding-dialog.ob-d4 .ob-actions { flex-wrap: wrap; }
+  .onboarding-dialog.ob-d4 .ob-actions .ob-button { flex: 1; font-size: var(--fs-16); }
+  .onboarding-dialog.ob-d4 .ob-actions > .primary { min-width: 0; }
+  .onboarding-dialog.ob-d4 .ob-note, .onboarding-dialog.ob-d4 .ob-footer, .onboarding-dialog.ob-d4 .ob-footer p { font-size: var(--fs-12); }
+  /* 第 3、4 步里旧样式在手机上压到 9–11px 的小字，统一抬到 12px */
+  .onboarding-dialog.ob-d4 .ob-tag, .onboarding-dialog.ob-d4 .ob-source, .onboarding-dialog.ob-d4 .ob-profile header p,
+  .onboarding-dialog.ob-d4 .ob-field-updated h4 > small, .onboarding-dialog.ob-d4 .ob-extra-fields > div,
+  .onboarding-dialog.ob-d4 .ob-profile-compact header p, .onboarding-dialog.ob-d4 .ob-profile-compact .ob-eyebrow,
+  .onboarding-dialog.ob-d4 .ob-candidate-stat small, .onboarding-dialog.ob-d4 .ob-eyebrow { font-size: var(--fs-12); }
+}

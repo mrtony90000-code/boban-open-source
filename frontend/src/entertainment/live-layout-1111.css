@@ -1,0 +1,138 @@
+/* 实时陪跑页布局。
+   只用 design-tokens 的变量；放在其它陪跑样式之后加载。 */
+
+/* 演示⑤：没有提示时提示行不占位（1440×900 上方那条空白）。 */
+.live-workspace .live-slot:not([data-count]) { height: 0; }
+
+/* B8：电脑上整页一屏高，只让各区内部滚动；点按钮不会把页面带着滚。 */
+@media (min-width: 1100px) and (min-height: 700px) {
+  .live-workspace { height: calc(100dvh - var(--top) - var(--ribbon) - 32px); min-height: 0; }
+  .live-workspace .live-stage-grid { flex: 1; min-height: 0; align-items: stretch; }
+  .live-workspace .live-stage-col { display: flex; flex-direction: column; min-height: 0; }
+  .live-workspace .live-stage-col > .advice-stage { flex: 1; min-height: 0; overflow: hidden; }
+  .live-workspace .live-side { min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+  /* The picture/numbers block gives way first, so 互动/转写/总结 keep at least 320px. */
+  .live-workspace .live-side > .live-aux { flex: 0 1 auto; min-height: 120px; overflow-y: auto; }
+  .live-workspace .live-side > .live-side-panel.on { flex: 1; min-height: 320px; overflow: hidden; display: flex; flex-direction: column; }
+  .live-workspace .live-side > .live-side-panel.on > * { flex: 1; min-height: 0; }
+}
+
+/* B1 / B13 / 演示①：主卡固定在建议区最上面；要念的那句固定两行高（手机三行），
+   字号随建议区宽度变（约 30–56px），超长时由页面逐级缩小（电脑下限 26px），不把下面推走。 */
+.live-workspace .advice-stage.is-flow { container-type: inline-size; }
+@media (min-width: 761px) { .advice-stage .flow-pin { position: relative; } }
+.advice-stage .flow-pin-body { max-height: none; overflow: visible; }
+/* The size variables live on the button so its reserved height (two lines of the unshrunk size)
+   and the text inside agree; the text starts at the top, so the first line never moves. */
+.advice-stage .flow-pin-say { --say: clamp(32px, 4.2cqi, 56px); --say-lines: 2; display: flex; align-items: flex-start; min-height: calc(var(--say) * 1.3 * var(--say-lines)); }
+.advice-stage[data-scale="0"] .flow-pin-say { --say: clamp(26px, 3.6cqi, 48px); }
+.advice-stage[data-scale="2"] .flow-pin-say { --say: clamp(36px, 4.8cqi, 60px); }
+.advice-stage[data-scale="3"] .flow-pin-say { --say: clamp(40px, 5.4cqi, 64px); }
+.advice-stage .flow-pin-say span {
+  flex: 1; min-width: 0;
+  font-size: var(--say); line-height: 1.3;
+  max-height: calc(var(--say) * 1.3 * var(--say-lines)); overflow: hidden;
+}
+@media (max-width: 760px) {
+  .advice-stage .flow-pin-say { --say: 25px; --say-lines: 3; }
+  .advice-stage[data-scale="0"] .flow-pin-say { --say: var(--fs-22); }
+  .advice-stage[data-scale="2"] .flow-pin-say { --say: 28px; }
+  .advice-stage[data-scale="3"] .flow-pin-say { --say: 32px; }
+  /* A line too long even at the smallest size grows the card; on a phone the pinned card still stops at 40% of the screen and scrolls inside. */
+  .advice-stage:not(.is-big) .flow-pin-body { max-height: 40dvh; overflow-y: auto; }
+}
+
+/* B13：换卡时整张卡亮一下，挂 3 秒「新」。 */
+.advice-stage .flow-pin.is-fresh { animation: flow-pin-flash var(--dur-3) var(--ease-out); }
+@keyframes flow-pin-flash { 0% { box-shadow: 0 0 0 3px var(--stage-accent); } 100% { box-shadow: 0 0 0 0 transparent; } }
+.advice-stage .flow-pin-new { position: absolute; top: -10px; right: 14px; padding: 1px 10px; border-radius: 999px; background: var(--stage-accent); color: var(--stage-accent-ink); font-size: var(--fs-12); font-weight: 800; }
+@media (prefers-reduced-motion: reduce) { .advice-stage .flow-pin.is-fresh { animation: none; } }
+
+/* 「现在在聊」收成一行放在主卡下面，「要点」点开；完整内容在右栏「总结」。 */
+.advice-stage .flow-summary { padding: 6px 12px; }
+.advice-stage .flow-now { align-items: center; }
+.advice-stage .flow-now span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 400; color: var(--stage-ink-2); }
+.advice-stage .flow-points-toggle { display: inline-flex; align-items: center; }
+.advice-stage .flow-points:not(.is-open) { display: none; }
+
+/* 没在陪跑时，建议区中间就是那一个按钮。 */
+.advice-stage .advice-stage-action { flex: 1; min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--sp-3); text-align: center; padding: var(--sp-5) var(--sp-4); }
+.advice-stage .advice-stage-action h3 { margin: 0; font-size: clamp(22px, 2.6cqi, 32px); color: var(--stage-ink); }
+.advice-stage .advice-stage-action p { margin: 0; color: var(--stage-ink-2); font-size: var(--fs-16); }
+.advice-stage .live-stage-big { min-height: 64px; padding: 0 40px; border-radius: 16px; font-size: var(--fs-28); font-weight: 800; }
+.live-workspace .advice-stage.has-stage-action .advice-empty, .live-workspace .advice-stage.has-stage-action .flow, .live-workspace .advice-stage.has-stage-action .advice-body { display: none; }
+@media (max-width: 760px) { .advice-stage .live-stage-big { min-height: 56px; font-size: var(--fs-22); padding: 0 28px; } }
+
+/* B3 / 演示②：大字跟随——只留建议区，主卡占满，换卡照常亮一下；「锁定这一条」时不换。 */
+.live-workspace.is-big .live-side, .live-workspace.is-big .live-side-tabbar { display: none; }
+@media (min-width: 1100px) { .live-workspace.is-big .live-stage-grid { grid-template-columns: minmax(0, 1fr); } }
+.advice-stage.is-big .flow-summary, .advice-stage.is-big .flow-list-wrap, .advice-stage.is-big .flow-thanks { display: none; }
+.advice-stage.is-big .flow-pin { flex: 1; min-height: 0; justify-content: center; padding: var(--sp-5) var(--sp-6); border-width: 2px; }
+.advice-stage.is-big .flow-pin-say { --say: clamp(40px, 5.6cqi, 96px); --say-lines: 4; min-height: 0; }
+.advice-stage.is-big .flow-pin-body { flex: 1; min-height: 0; overflow-y: auto; }
+/* In 大字跟随 the card body is the limit (the line shrinks to fit it); a line too long even then scrolls, never cut. */
+.advice-stage.is-big .flow-pin-say span { max-height: none; }
+.advice-stage.is-big .flow-pin-foot { flex: none; }
+.advice-stage.is-big .flow-pin-top { display: flex; align-items: center; gap: var(--sp-2); }
+.advice-stage .flow-lock { margin-left: auto; min-height: 36px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--stage-line); background: transparent; color: var(--stage-ink); font: inherit; font-weight: 700; cursor: pointer; }
+.advice-stage .flow-lock.on { background: var(--attention); border-color: var(--attention); color: var(--stage-accent-ink); }
+.advice-stage .flow-lock-pending { align-self: flex-start; margin: 0; padding: 2px 12px; border-radius: 10px; background: var(--attention); color: var(--stage-accent-ink); font-weight: 700; }
+.advice-stage .advice-big-btn.on { background: var(--stage-accent); border-color: var(--stage-accent); color: var(--stage-accent-ink); }
+@media (max-width: 760px) { .advice-stage.is-big .flow-pin-say { --say: 34px; --say-lines: 6; } .advice-stage.is-big .flow-pin { justify-content: flex-start; padding: var(--sp-4); } }
+
+/* G7：手机横屏（高 ≤500）默认进大字跟随；顶栏压成一行，主卡用满。 */
+@media (max-height: 500px) and (orientation: landscape) {
+  .advice-stage.is-big .flow-pin-say { --say: clamp(26px, 4.6cqi, 44px); --say-lines: 3; }
+  .advice-stage.is-big .flow-pin { padding: var(--sp-2) var(--sp-5); }
+}
+
+/* G1 / 演示③：手机小窗「列表让道」——小窗所在一侧，列表让出一条道，昵称和回复句不再被盖住；
+   收起后的「直播画面」标签也停在这条道里。MOB-24：小窗为了避让按钮自动藏起时，标签照样留着。 */
+@media (max-width: 760px) {
+  .live-workspace.has-pip-lane-right .advice-stage .flow-list-wrap, .live-workspace.has-pip-lane-right .advice-stage .flow-thanks, .live-workspace.has-pip-lane-right .advice-stage .flow-summary { margin-right: 96px; }
+  .live-workspace.has-pip-lane-left .advice-stage .flow-list-wrap, .live-workspace.has-pip-lane-left .advice-stage .flow-thanks, .live-workspace.has-pip-lane-left .advice-stage .flow-summary { margin-left: 96px; }
+  .live-workspace.is-big .live-pip, .live-workspace.is-big .live-pip-tab { display: none; }
+}
+@media (max-width: 360px) {
+  .live-workspace.has-pip-lane-right .advice-stage .flow-list-wrap, .live-workspace.has-pip-lane-right .advice-stage .flow-thanks, .live-workspace.has-pip-lane-right .advice-stage .flow-summary { margin-right: 72px; }
+  .live-workspace.has-pip-lane-left .advice-stage .flow-list-wrap, .live-workspace.has-pip-lane-left .advice-stage .flow-thanks, .live-workspace.has-pip-lane-left .advice-stage .flow-summary { margin-left: 72px; }
+}
+
+/* MOB-24：「下一条：昵称（标签）›」太长时截断，不伸出卡片。 */
+.advice-stage .flow-next { max-width: 100%; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.advice-stage .flow-pin-foot { flex-wrap: wrap; min-width: 0; }
+
+/* MOB-27：平板竖屏（761–1099）陪跑顶栏压成一行：页面标题左边导航里已经有，收起；账号名截短。 */
+@media (min-width: 761px) and (max-width: 1099px) {
+  body[data-route="live"] .topbar { flex-wrap: nowrap; }
+  body[data-route="live"] .topbar .top-title { display: none; }
+  body[data-route="live"] .topbar .top-right { flex-wrap: nowrap; margin-left: auto; min-width: 0; }
+  body[data-route="live"] .topbar .acct-switch { max-width: 160px; min-width: 0; }
+  /* After a stop there are more buttons (再开一场 / 设置 / 查看本场复盘): 帮助 keeps one line, the account name gives way first. */
+  body[data-route="live"] .topbar .tg-help > summary { white-space: nowrap; }
+  body[data-route="live"] .topbar .acct-switch { flex: 0 1 auto; max-width: 128px; }
+  body[data-route="live"] .live-workspace-controls { flex-wrap: nowrap; gap: 6px; }
+  body[data-route="live"] .live-workspace-controls .btn { min-height: 40px; padding-inline: 12px; white-space: nowrap; }
+  body[data-route="live"] .live-workspace-controls .lpill .lpill-text { white-space: nowrap; }
+}
+
+/* G7：手机横屏的大字跟随一屏放下——收起灯那一行和外边距，建议区占满顶栏以下。 */
+@media (max-height: 500px) and (orientation: landscape) {
+  body[data-route="live"] .main { padding: 8px; }
+  .live-workspace.is-big { height: calc(100dvh - var(--top) - var(--ribbon) - 16px); min-height: 0; gap: 8px; }
+  .live-workspace.is-big .live-lights-row { display: none; }
+  .live-workspace.is-big .live-stage-grid { flex: 1; min-height: 0; grid-template-columns: minmax(0, 1fr); align-items: stretch; }
+  .live-workspace.is-big .live-stage-col { display: flex; flex-direction: column; min-height: 0; }
+  .live-workspace.is-big .live-stage-col > .advice-stage { flex: 1; min-height: 0; padding: 8px 16px; }
+  .live-workspace.is-big .advice-stage .flow { min-height: 0; }
+  .live-workspace.is-big .advice-stage .flow-pin { justify-content: flex-start; }
+  .live-workspace.is-big .advice-stage .flow-who-quote, .live-workspace.is-big .advice-stage .flow-why { display: none; }
+}
+
+/* B7：没开始时右侧暂时用不到的块（人数、节奏）先收起。MOB-21：手机上没开始时不显示陪跑那条标签栏，
+   底部只留全站的一条；手机上的画面块也先收起（开始后才有画面）。 */
+.live-workspace.is-idle .metric-row, .live-workspace.is-idle .metric-info, .live-workspace.is-idle .phase-card { display: none; }
+@media (max-width: 760px) {
+  .live-workspace.is-idle .live-side-tabbar, .live-workspace.is-idle .video-card { display: none; }
+}
+.live-pip-tab.live-pip-hint { pointer-events: none; opacity: .85; }

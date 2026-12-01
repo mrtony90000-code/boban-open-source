@@ -1,0 +1,69 @@
+/* G6「今晚方案」五个格子 + 播前页两栏（方案在左、助理固定在右）。只用 design-tokens 变量。 */
+.ops-prep.g6 { grid-template-columns: minmax(0, 1fr) minmax(360px, 420px); }
+.ops-prep.g6 > .ops-chat { grid-column: 2; grid-row: 1; }
+.ops-prep.g6 > .ops-right { grid-column: 1; grid-row: 1; }
+@media (max-width: 1100px) {
+ .ops-prep.g6 { grid-template-columns: minmax(0, 1fr); }
+ .ops-prep.g6 > .ops-chat, .ops-prep.g6 > .ops-right { grid-column: 1; grid-row: auto; }
+}
+.ops-where-wide { display: inline; }
+.ops-where-narrow { display: none; }
+@media (max-width: 1100px) { .ops-where-wide { display: none; } .ops-where-narrow { display: inline; } }
+
+.prep-plan { display: grid; gap: 12px; }
+.prep-plan-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+.prep-plan-head h2 { margin: 0; font-size: var(--fs-22); }
+.prep-plan-head span { font-size: var(--fs-14); color: var(--muted); }
+.prep-jump { display: none; margin-left: auto; }
+@media (max-width: 1100px) { .prep-jump { display: inline-flex; } }
+
+.prep-cells { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.prep-cell { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; padding: 14px 16px; border: 1.5px dashed var(--line); border-radius: var(--r-m); background: var(--surface-2); transition: background var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out); }
+.prep-cell.done { border-style: solid; border-color: var(--ok-line); background: var(--surface); }
+.prep-cell.now { border-color: var(--teal-d); }
+.prep-cell.flash { animation: prep-flash var(--dur-highlight) var(--ease-out) both; }
+@keyframes prep-flash { from { background: var(--ok-bg); } to { background: var(--surface); } }
+.prep-dot { display: grid; place-items: center; width: 24px; height: 24px; margin-top: 1px; border: 1.5px dashed var(--muted-2); border-radius: 50%; color: var(--surface); }
+.prep-cell.done .prep-dot { border: 0; background: var(--ok); }
+.prep-dot svg { width: 14px; height: 14px; }
+.prep-body { min-width: 0; }
+.prep-body h3 { margin: 0; font-size: var(--fs-16); line-height: 1.5; }
+.prep-body > p { margin: 2px 0 0; font-size: var(--fs-14); color: var(--muted); }
+.prep-body > small { display: block; margin-top: 6px; font-size: var(--fs-12); color: var(--muted); }
+.prep-items { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; padding: 0; list-style: none; }
+.prep-item { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 4px 10px; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--surface); color: var(--ink); font: inherit; font-size: var(--fs-14); text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.prep-item:disabled { cursor: default; }
+.prep-item span { color: var(--muted); font-size: var(--fs-12); white-space: nowrap; }
+.prep-item svg { flex: none; width: 13px; height: 13px; color: var(--muted); }
+.prep-items .ops-slot-edit { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.prep-rhythm { display: grid; gap: 4px; margin: 6px 0 0; padding: 0; list-style: none; font-size: var(--fs-14); }
+.prep-rhythm b { display: inline-block; min-width: 96px; margin-right: 8px; font-variant-numeric: tabular-nums; color: var(--teal-d); }
+.prep-gen { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; padding-top: 4px; }
+.prep-gen .hint { margin: 0; }
+
+.prep-saved { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-14); color: var(--ok-ink); white-space: nowrap; }
+.prep-saved i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+.prep-saved.flash i { animation: prep-dot var(--dur-highlight) var(--ease-out) both; }
+@keyframes prep-dot { 0% { box-shadow: 0 0 0 0 var(--ok-line); } 50% { box-shadow: 0 0 0 6px var(--ok-line); } 100% { box-shadow: 0 0 0 0 transparent; } }
+.prep-head-actions { display: inline-flex; align-items: center; gap: 12px; }
+@media (max-width: 760px) {
+ .prep-cell { padding: 12px; gap: 10px; }
+ .prep-saved .prep-saved-time { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .prep-cell, .prep-cell.flash, .prep-saved.flash i { animation: none; transition: none; } }
+/* 格子里的小列表不吃全站列表样式（节奏表行距、条目边框）。 */
+.prep-rhythm li, .prep-items li { display: block; min-height: 0; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+/* 「去跟助理聊」跳过来时留出顶栏高度，不被 sticky 顶栏盖住。 */
+.ops-prep.g6 > .ops-chat { scroll-margin-top: calc(var(--top, 72px) + 12px); }
+/* P-2：顶栏是深色底，「边聊边存」用浅色字（--on-deep 对深底约 12:1，不低于 4.5:1）。 */
+.topbar .prep-saved { color: var(--on-deep); }
+.prep-body > small.prep-planned { margin-top: 4px; color: var(--ink-2); }
+.ops-prep.g6 .ops-seg { color: var(--muted); }
+.ops-prep.g6 .ops-seg.on, .ops-prep.g6 .ops-seg.now:not(.on) { color: var(--teal-d); }
+/* P-2：手机上底部有导航栏，「先出方案」贴在导航栏上方，不被挡住。 */
+@media (max-width: 760px) {
+ .prep-gen { position: sticky; bottom: calc(66px + env(safe-area-inset-bottom) + 8px); z-index: 2; margin: 0 -12px -12px; padding: 10px 12px; border-top: 1px solid var(--line-2); border-radius: 0 0 var(--r-m) var(--r-m); background: var(--surface); }
+}
+
+/* 从五段进度跳过来时，停下的位置让出顶栏。 */
+.prep-cell { scroll-margin-top: calc(var(--top, 64px) + 12px); }

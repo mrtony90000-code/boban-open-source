@@ -1,0 +1,33 @@
+/* G8 品牌连贯：从官网到工作台不断层（前端框架线）。
+   侧栏、顶栏都用官网同一套深蓝（design-tokens.css 的 --brand-*），品牌字用官网的「白 → 青」渐变。
+   不是暗色模式（T7）：只有框架的两条边是深色，页面内容仍是浅底。
+   只许用变量（已登记 design-lint 的 TOKEN_ONLY）。 */
+
+/* 首屏骨架（entertainment.html）把根背景设成深蓝，从官网过渡过来不闪白；工作台样式一到就还原成浅底。 */
+html:root { background: var(--bg); }
+
+.sidebar { background: var(--brand-side); }
+.brand-name { background: var(--brand-word); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* 顶栏：深蓝，和侧栏连成一个「门框」。原来的浅色毛玻璃去掉。 */
+.topbar { background: var(--brand-top); -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom-color: var(--on-deep-line); color: var(--on-deep); }
+.topbar .top-title h1 { color: var(--on-deep); }
+.topbar .top-title span { color: var(--on-deep-muted); }
+
+/* 账号切换：深底上的半透明胶囊 */
+.topbar .acct-chip { background: var(--on-deep-fill); border-color: var(--on-deep-line); }
+.topbar .acct-chip:hover, .topbar .acct-chip:focus-within { background: var(--on-deep-fill-hi); border-color: var(--on-deep-line); }
+/* 焦点框：全站的半透明青色在深底上太淡，顶栏里用和侧栏一样的亮青 */
+.topbar :focus-visible { outline-color: var(--on-deep-focus); }
+.topbar .acct-chip:focus-within { box-shadow: 0 0 0 3px var(--on-deep-focus); }
+.topbar .acct-name { color: var(--on-deep); }
+.topbar .acct-chip .chev { color: var(--on-deep-muted); }
+.topbar .acct-switch-why { color: var(--on-deep-muted); }
+
+/* 陪跑页放进顶栏的控件：白底按钮和小胶囊本身有底色不用改；三盏灯是透明底的文字，换成深底上的颜色。 */
+.topbar .live-lights { color: var(--on-deep-muted); }
+.topbar .live-light i { background: var(--on-deep-muted); }
+.topbar .live-light.is-ok i { background: var(--ok); }
+.topbar .live-light.is-down { color: var(--attention); }
+.topbar .live-light.is-down i { background: var(--attention); }
+.topbar .btn-link { color: var(--on-deep); }

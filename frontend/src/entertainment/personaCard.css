@@ -1,0 +1,135 @@
+/* G5 人设名片 + 四块 + 依据抽屉。全部用 design-tokens，不写死颜色。 */
+.persona-card { display: grid; gap: 12px; margin-bottom: 14px; }
+
+.pc-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 300px); gap: 20px; padding: 22px 24px; border-radius: var(--r-l); background: var(--surface); box-shadow: var(--e-2); }
+.pc-main { min-width: 0; display: grid; gap: 10px; align-content: start; }
+.pc-id { display: flex; align-items: center; gap: 12px; }
+.pc-id h2 { margin: 0; font-size: var(--fs-22); line-height: 1.3; }
+.pc-id small { display: block; font-size: var(--fs-12); color: var(--muted); }
+.pc-line { margin: 2px 0 0; font-size: var(--fs-22); font-weight: 800; line-height: 1.5; color: var(--ink); text-wrap: pretty; border-radius: var(--r-s); }
+.pc-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.pc-tag { padding: 3px 12px; border-radius: 999px; background: var(--ok-bg); color: var(--ok-ink); font-size: var(--fs-14); font-weight: 600; }
+.pc-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+
+.pc-works { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-content: start; }
+.pc-work { display: grid; grid-template-rows: 1fr auto; gap: 6px; min-height: 120px; padding: 10px; border: 1px solid var(--line); border-radius: var(--r-m); background: linear-gradient(160deg, var(--surface-2), var(--ok-bg)); color: var(--ink); text-align: left; cursor: pointer; font: inherit; }
+.pc-work:disabled { cursor: default; }
+.pc-work:hover:not(:disabled) { border-color: var(--teal-d); }
+/* 代表作封面（竖版 3:4），没有封面时一块浅色占位。 */
+.pc-work.has-cover, .pc-work { grid-template-rows: auto 1fr auto; }
+.pc-work-cover { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--r-s); background: var(--surface-2); }
+.pc-work-cover-empty { display: grid; place-items: center; color: var(--muted); }
+.pc-work-cover-empty svg { width: 22px; height: 22px; }
+.pc-work-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: var(--fs-12); line-height: 1.5; color: var(--ink-2); }
+.pc-work b { font-size: var(--fs-12); color: var(--teal-d); }
+.pc-works-note { grid-column: 1 / -1; margin: 0; font-size: var(--fs-12); color: var(--muted); }
+
+.pc-progress > * { margin: 0; }
+.pc-progress-more { margin-top: 6px; }
+.pc-progress-more > summary { cursor: pointer; font-size: var(--fs-14); color: var(--teal-d); padding: 4px 0; }
+.pc-updated { display: flex; align-items: center; gap: 6px; margin: 0; padding: 8px 12px; border-radius: var(--r-m); background: var(--ok-bg); color: var(--ok-ink); font-size: var(--fs-14); }
+.pc-updated svg { width: 16px; height: 16px; flex: none; }
+/* 底部「已更新 · 撤销」。 */
+.pc-undo { padding: 2px 6px; border: 0; border-radius: var(--r-s); background: none; color: var(--teal-d); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.pc-undo:disabled { color: var(--muted); cursor: default; }
+.pc-sentence { margin: 0; font-size: var(--fs-16); line-height: 1.7; color: var(--ink); text-wrap: pretty; }
+.pc-waiting { margin: 0; font-size: var(--fs-14); color: var(--muted); }
+
+.pc-four { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.pc-block { padding: 16px 18px; border-radius: var(--r-l); background: var(--surface); box-shadow: var(--e-1); min-width: 0; }
+.pc-block.unsure { background: transparent; box-shadow: none; border: 1.5px dashed var(--line); }
+.pc-block h3 { display: flex; align-items: baseline; gap: 8px; margin: 0 0 8px; font-size: var(--fs-16); }
+.pc-block h3 small { font-size: var(--fs-12); font-weight: 400; color: var(--muted); }
+.pc-block ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.pc-item { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 7px 6px; border-radius: var(--r-s); transition: background var(--dur-2) var(--ease-out); }
+.pc-item + .pc-item { border-top: 1px solid var(--line); }
+.pc-text { min-width: 0; font-size: var(--fs-14); line-height: 1.6; color: var(--ink); overflow-wrap: anywhere; }
+.pc-text small { display: block; font-size: var(--fs-12); color: var(--muted); }
+.pc-link { flex: none; display: inline-flex; align-items: center; gap: 2px; padding: 2px 4px; border: 0; background: none; color: var(--teal-d); font: inherit; font-size: var(--fs-14); font-weight: 600; cursor: pointer; white-space: nowrap; }
+.pc-link svg { width: 14px; height: 14px; }
+.pc-src { flex: none; font-size: var(--fs-12); color: var(--muted); white-space: nowrap; }
+.pc-empty { margin: 0; font-size: var(--fs-14); color: var(--muted); }
+/* 改过的句子亮 1.2 秒（前 0.85 秒浅黄底 + 左侧色条不变，最后淡出）；以前一开始就在淡，几乎看不出来。 */
+.pc-item.pc-flash, .pc-line.pc-flash, .pc-tag.pc-flash { animation: pc-flash var(--dur-highlight) linear both; }
+@keyframes pc-flash {
+ 0%, 70% { background: var(--attention-bg); box-shadow: inset 3px 0 0 var(--attention-ink); }
+ 100% { background: transparent; box-shadow: inset 3px 0 0 transparent; }
+}
+.pc-tag.pc-flash { color: var(--attention-ink); }
+
+.pc-drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 60; width: min(380px, 100vw); display: grid; align-content: start; gap: 10px; padding: 22px 20px; overflow-y: auto; background: var(--surface); box-shadow: var(--e-3); }
+.pc-drawer h4 { margin: 0; font-size: var(--fs-18); outline: none; }
+.pc-drawer-sub { font-size: var(--fs-12); color: var(--muted); }
+.pc-drawer-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+
+@media (max-width: 900px) {
+ .pc-hero { grid-template-columns: minmax(0, 1fr); padding: 18px 16px; }
+ .pc-four { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+ /* 手机上「已更新 · 撤销」贴在底部导航上方，滚动时也看得到。 */
+ .pc-updated { position: sticky; bottom: calc(72px + env(safe-area-inset-bottom)); z-index: 5; box-shadow: var(--e-2); }
+ .pc-line { font-size: var(--fs-18); }
+ .pc-work { min-height: 92px; }
+ .pc-drawer { top: auto; max-height: 78vh; width: 100vw; border-radius: var(--r-l) var(--r-l) 0 0; padding-bottom: calc(22px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+ .pc-item, .pc-item.pc-flash, .pc-line.pc-flash, .pc-tag.pc-flash { animation: none; transition: none; }
+ /* 不播动画时，改过的句子在提示期间保持标出（不靠动画也看得到）。 */
+ .pc-item.pc-flash, .pc-line.pc-flash, .pc-tag.pc-flash { background: var(--attention-bg); }
+}
+/* 空的代表作说明占满一行，不挤进三列里的一列。 */
+.pc-works-empty { grid-column: 1 / -1; }
+/* 抽屉后面一层透明遮罩，点空白处关闭。 */
+.pc-drawer-backdrop { position: fixed; inset: 0; z-index: 59; background: transparent; }
+/* 遮罩只在手机宽度用（桌面上不挡侧栏、顶栏、助理面板的第一次点击）。 */
+@media (min-width: 761px) { .pc-drawer-backdrop { display: none; } }
+
+/* -3 画像页：去掉外层大卡；完整画像、作品和评论收进「依据和细节」。 */
+.profile-save-bar { display: grid; gap: 8px; margin-bottom: 12px; padding: 14px 16px; border-radius: var(--r-l); background: var(--surface); box-shadow: var(--e-1); }
+.profile-save-bar .modal-actions { margin: 0; }
+.profile-next { display: flex; justify-content: flex-end; margin: 0 0 12px; }
+.profile-basis { border-top: 1px solid var(--line); padding-top: 4px; }
+.profile-basis > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 12px 2px; cursor: pointer; list-style: none; }
+.profile-basis > summary::-webkit-details-marker { display: none; }
+.profile-basis > summary::before { content: "›"; display: inline-block; width: 1em; color: var(--teal-d); font-weight: 700; transition: transform var(--dur-2) var(--ease-out); }
+.profile-basis[open] > summary::before { transform: rotate(90deg); }
+.profile-basis > summary span { font-size: var(--fs-16); font-weight: 700; color: var(--ink); }
+.profile-basis > summary small { font-size: var(--fs-12); color: var(--muted); }
+.profile-basis-body { display: grid; gap: 14px; padding: 4px 0 12px; }
+.profile-basis-part { padding-top: 6px; border-top: 1px solid var(--line); }
+@media (prefers-reduced-motion: reduce) { .profile-basis > summary::before { transition: none; } }
+
+/* 一句话人设空着时，名片上直接写一句。D11：没作品时只在名片下说一次、名片占满一行。 */
+.pc-hero.pc-hero-solo { grid-template-columns: minmax(0, 1fr); }
+.pc-tone-form { display: grid; gap: 6px; margin-top: 2px; }
+.pc-tone-form label { font-size: var(--fs-16); font-weight: 700; color: var(--ink); }
+.pc-tone-input { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); color: var(--ink); font: inherit; font-size: var(--fs-16); }
+.pc-tone-input:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.pc-tone-form small { font-size: var(--fs-12); color: var(--muted); }
+.pc-tone-form small.pc-tone-error { color: var(--danger-ink); }
+.pc-noworks { margin: 0; padding: 10px 14px; border-radius: var(--r-m); background: var(--surface); font-size: var(--fs-14); color: var(--muted); line-height: 1.6; }
+
+/* 有没保存的修改时，主栏底部吸附一条保存条；保存后同一位置出「已保存 · 撤销」。
+   放在主栏末尾、sticky 贴底：宽度跟主栏一致，不盖侧栏，也不挡右下角的助理入口。 */
+.profile-savebar { position: sticky; z-index: 44; bottom: 20px; display: flex; align-items: center; gap: var(--sp-4); margin-top: var(--sp-3); padding: var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-5); border-radius: var(--r-l); background: var(--surface); border: 1px solid var(--attention-line); box-shadow: var(--e-3), inset 4px 0 0 var(--attention); animation: bb-enter var(--dur-2) var(--ease-out) both; }
+.profile-savebar-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.profile-savebar-text b { display: inline-flex; align-items: center; gap: var(--sp-1); font-size: var(--fs-16); color: var(--ink); }
+.profile-savebar-text small { font-size: var(--fs-14); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.profile-savebar-actions { flex: none; display: flex; gap: var(--sp-2); }
+.profile-savebar-actions .btn { min-height: var(--touch-min); padding-inline: var(--sp-5); font-size: var(--fs-16); }
+.profile-savebar.is-saved { border-color: var(--ok-line); background: var(--ok-bg); box-shadow: var(--e-3), inset 4px 0 0 var(--ok); }
+.profile-savebar.is-saved .profile-savebar-text b { color: var(--ok-ink); }
+.profile-savebar.is-saved .profile-savebar-text small { color: var(--ink-2); white-space: normal; }
+.profile-savebar.is-saved .profile-savebar-actions .btn { color: var(--ok-ink); border-color: var(--ok-line); font-weight: 700; }
+@media (max-width: 760px) {
+ /* 手机：在底部标签栏之上；文字一行、两个按钮一行，按钮 ≥44px。 */
+ .profile-savebar { bottom: calc(var(--live-nav-h, 66px) + 8px + env(safe-area-inset-bottom, 0px)); flex-wrap: wrap; gap: var(--sp-2); padding: var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-4); }
+ .profile-savebar-text { flex-basis: 100%; }
+ .profile-savebar-actions { flex: 1 1 100%; }
+ .profile-savebar-actions .btn { flex: 1; padding-inline: var(--sp-3); }
+ .profile-savebar.is-saved { flex-wrap: nowrap; }
+ .profile-savebar.is-saved .profile-savebar-text { flex: 1 1 0; flex-basis: auto; }
+ .profile-savebar.is-saved .profile-savebar-actions { flex: none; margin-left: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .profile-savebar { animation: none; } }

@@ -1,0 +1,4 @@
+# Windows must keep these line endings: the knowledge library is checked byte for byte,
+# and start.sh does not run with Windows line endings.
+* text=auto eol=lf
+*.png binary

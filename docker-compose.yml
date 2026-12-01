@@ -1,0 +1,21 @@
+services:
+  app:
+    build: .
+    # This machine only. Do not change it to "8899:8899": see the README.
+    ports:
+      - "127.0.0.1:8899:8899"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - data:/app/.data
+      - secret:/home/app/secret
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  data:
+  secret:

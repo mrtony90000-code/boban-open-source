@@ -1,0 +1,25 @@
+/* 线 1 · S-1：舞台卡叠字。
+   原因：卡片在固定高度的舞台里被 flex 压到比内容还矮（卡片本身、正文按钮都会被压缩），
+   大字一长（三行、调大字号、舞台上方多一行 PK 信息），就溢出按钮、压住「第一步」和「为什么这样说」。
+   改法：卡片和卡内每一块都不再被压缩、按自己的内容占高度，大字放不下时把下面的块往下推，
+   舞台正文自己滚动（页脚按钮仍贴底）。行高固定。只作用于舞台卡，不动布局。 */
+.live-workspace .advice-stage .advice-body > .advice-v3-item { flex: 1 0 auto; }
+.live-workspace .advice-stage .advice-v3-item > * { flex-shrink: 0; }
+.live-workspace .advice-stage .advice-v3-item .advice-text { flex: 1 0 auto; min-height: min-content; }
+.live-workspace .advice-stage .advice-v3-item .advice-text .a-quote { line-height: 1.5; }
+
+/* 线 1 · 线 4 新字段的最小显示（最终形态等线 0 演示）：对谁说、观众标签、节目桥段、口述礼物。 */
+.advice-v3-meta .advice-addressee { font-weight: 700; }
+.advice-v3-meta .a-tag.viewer-tag { background: #fff1dc; color: #8a5200; }
+.advice-bridge { margin: 6px 0 4px; padding: 8px 12px; border-radius: 10px; background: rgba(240, 160, 51, .1); border: 1px solid rgba(240, 160, 51, .28); }
+.advice-bridge-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.advice-bridge ol { margin: 4px 0 0; padding-left: 1.4em; display: grid; gap: 2px; font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
+.advice-bridge-toggle { font-size: 12px; min-height: 28px; padding: 0 10px; }
+.advice-bridge-toggle.off { align-self: flex-start; margin: 4px 0; }
+.advice-spoken-gifts { margin: 4px 0 0; font-size: 12.5px; color: var(--muted-2); overflow-wrap: anywhere; }
+.reading-bridge { margin: 12px 0 0; padding-left: 1.4em; font-size: 22px; line-height: 1.5; }
+.live-workspace .advice-stage .advice-v3-meta .a-tag.viewer-tag { background: rgba(240, 160, 51, .16); color: var(--attention-bg); border-color: rgba(240, 160, 51, .3); }
+.live-workspace .advice-stage .advice-bridge { color: var(--stage-ink); }
+.live-workspace .advice-stage .advice-bridge-head b { color: var(--attention-bg); }
+.live-workspace .advice-stage .advice-bridge-toggle { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .18); color: rgba(242, 247, 250, .82); }
+.live-workspace .advice-stage .advice-spoken-gifts { color: rgba(242, 247, 250, .62); }

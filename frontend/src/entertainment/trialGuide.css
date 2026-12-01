@@ -1,0 +1,118 @@
+/* 新用户引导：欢迎卡、找个正在播的主播、帮助菜单、「?」小圆点、「试看」标记。颜色全部取 design-tokens.css。 */
+.tg-backdrop { position: fixed; inset: 0; z-index: 1200; background: rgba(8, 20, 30, .5); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.tg-sheet { position: relative; background: #fff; color: var(--ink); border-radius: 18px; padding: 24px; width: min(460px, 100%); max-height: calc(100vh - 32px); overflow: auto; outline: none; box-shadow: 0 20px 48px rgba(8, 20, 30, .3); }
+.tg-sheet.wide { width: min(640px, 100%); }
+/* 挑主播的弹层三个标签共用一个固定高度，内容多了在弹层里滚。 */
+.tg-sheet.fixed { height: min(720px, calc(100vh - 32px)); }
+.tg-x { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; border: 0; background: transparent; border-radius: 10px; color: var(--muted); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.tg-x:hover { background: #f1f6f7; }
+.tg-title { font-size: 20px; line-height: 1.4; margin: 4px 40px 8px 0; }
+.tg-lead { margin: 0 0 10px; }
+.tg-note { color: var(--muted); font-size: 12.5px; margin: 10px 0 0; }
+.tg-muted { color: var(--muted); }
+.tg-badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 6px; background: var(--info-bg); color: var(--info-ink); }
+.tg-safe { font-size: 13px; background: var(--ok-bg); color: var(--ok-ink); border-radius: 10px; padding: 8px 12px; margin: 0 0 14px; }
+.tg-error { font-size: 13.5px; background: var(--danger-bg); color: var(--danger-ink); border-radius: 10px; padding: 8px 12px; margin: 0 0 12px; }
+.tg-link { border: 0; background: transparent; color: var(--text-link); padding: 6px 2px; min-height: var(--touch-min-desktop); font: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.tg-link.muted { color: var(--muted); }
+.tg-welcome { display: flex; flex-direction: column; align-items: flex-start; }
+.tg-points { list-style: none; padding: 0; margin: 4px 0 18px; width: 100%; }
+.tg-points li { display: flex; gap: 12px; padding: 8px 0; border-top: 1px solid #eef3f5; font-size: 14px; }
+.tg-points b { color: var(--teal-d); flex: none; }
+.tg-big { width: 100%; min-height: 48px; font-size: 16px; justify-content: center; }
+.tg-alt { display: flex; justify-content: space-between; width: 100%; margin-top: 6px; flex-wrap: wrap; gap: 4px; }
+.tg-tabs { display: flex; gap: 4px; background: #eef3f5; border-radius: 10px; padding: 4px; margin-bottom: 12px; }
+.tg-tabs button { flex: 1; border: 0; background: transparent; border-radius: 8px; padding: 6px 8px; min-height: 36px; font: inherit; color: var(--ink); cursor: pointer; }
+.tg-tabs button.on { background: #fff; font-weight: 600; box-shadow: 0 1px 2px rgba(8, 20, 30, .1); }
+.tg-rooms { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.tg-room { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; border: 1px solid #dfe8eb; background: #fff; border-radius: 12px; padding: 10px; min-height: 64px; font: inherit; color: var(--ink); cursor: pointer; }
+.tg-room:hover:not(:disabled) { border-color: var(--teal-d); }
+.tg-room:disabled { opacity: .6; cursor: default; }
+.tg-room-av { position: relative; flex: none; display: flex; }
+.tg-livering { position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--danger); }
+.tg-room-text { flex: 1; min-width: 0; }
+.tg-room-text b, .tg-room-text small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tg-room-text small { color: var(--muted); font-size: 12.5px; }
+.tg-room-text em { font-style: normal; background: var(--danger-bg); color: var(--danger-ink); border-radius: 4px; padding: 0 5px; margin-right: 6px; }
+.tg-room-go { flex: none; font-size: 13px; color: var(--teal-d); font-weight: 600; }
+.tg-rooms-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; font-size: 12.5px; color: var(--muted); flex-wrap: wrap; }
+.tg-empty { text-align: center; padding: 16px 0; }
+.tg-count { margin: 0 0 8px; font-size: 13px; color: var(--muted); }
+.tg-room-text small.tg-viewers { margin-top: 2px; }
+.tg-other { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 10px; font-size: 13px; color: var(--muted); }
+.tg-empty p { color: var(--muted); margin: 0 0 12px; }
+.tg-linkbox label { display: block; font-weight: 600; margin-bottom: 6px; }
+.tg-linkrow { display: flex; gap: 8px; flex-wrap: wrap; }
+.tg-linkrow input { flex: 1 1 220px; min-width: 0; border: 1px solid #c9d6db; border-radius: 10px; padding: 9px 12px; min-height: 44px; font: inherit; font-size: 16px; /* G6：小于 16px 时 iPhone 聚焦会整页放大 */ }
+.tg-found { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 12px; border: 1px solid #dfe8eb; border-radius: 12px; }
+.tg-found .tg-room-text small { margin-bottom: 4px; }
+.tg-found .btn { flex: none; }
+.tg-live-pill { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; font-weight: 600; }
+.tg-live-pill.on { background: var(--danger-bg); color: var(--danger-ink); }
+.tg-live-pill.off { background: #eef3f5; color: var(--muted); }
+.tg-live-pill.unknown { background: var(--attention-bg); color: var(--attention-ink); }
+.tg-found + .tg-muted, .tg-found + .tg-note { margin-top: 8px; }
+.tg-candidates { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+.tg-candidates p { margin: 0; font-weight: 600; }
+.tg-how { margin: 6px 0 0; padding-left: 20px; font-size: 14px; }
+.tg-how li { margin: 4px 0; }
+
+/* 帮助菜单 */
+.tg-help { position: relative; }
+.tg-help > summary { list-style: none; display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 6px 10px; border: 1px solid var(--line, #d5dfe3); border-radius: 10px; cursor: pointer; font-size: 14px; color: var(--ink); background: #fff; }
+.tg-help > summary::-webkit-details-marker { display: none; }
+.tg-help > summary .ic { width: 18px; height: 18px; }
+.tg-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 900; width: 260px; max-width: calc(100vw - 24px); background: #fff; border-radius: 12px; box-shadow: 0 12px 32px rgba(8, 20, 30, .22); padding: 6px; }
+.tg-menu button { display: block; width: 100%; text-align: left; border: 0; background: transparent; padding: 10px 12px; border-radius: 8px; font: inherit; color: var(--ink); cursor: pointer; }
+.tg-menu button:hover:not(:disabled) { background: #f1f6f7; }
+.tg-menu button:disabled { opacity: .55; cursor: default; }
+.tg-menu small { display: block; color: var(--muted); font-size: 12px; }
+
+/* 「?」小圆点 */
+.tg-dot-wrap { position: relative; display: inline-flex; vertical-align: middle; margin-left: 6px; }
+.tg-dot { position: relative; width: 22px; height: 22px; border-radius: 50%; border: 0; padding: 0; background: var(--attention); color: #3b2500; font-weight: 800; font-size: 13px; line-height: 22px; cursor: pointer; animation: tg-pulse var(--dur-breath) ease-out infinite; }
+.tg-dot::after { content: ""; position: absolute; inset: -11px; }
+.tg-dot.seen, .tg-dot.calm { animation: none; }
+.tg-dot.seen { background: #dfe8eb; color: var(--muted); }
+@keyframes tg-pulse { 0% { box-shadow: 0 0 0 0 rgba(240, 160, 51, .6); } 100% { box-shadow: 0 0 0 9px rgba(240, 160, 51, 0); } }
+@media (prefers-reduced-motion: reduce) { .tg-dot { animation: none; } }
+.tg-tip { position: absolute; left: 50%; transform: translateX(-50%); top: calc(100% + 8px); z-index: 1100; width: 250px; max-width: calc(100vw - 32px); background: #fff; color: var(--ink); border-radius: 10px; padding: 10px 12px; font-size: 13px; font-weight: 400; line-height: 1.55; text-align: left; white-space: normal; box-shadow: 0 10px 28px rgba(8, 20, 30, .25); }
+.tg-tip b { display: block; margin-bottom: 2px; }
+
+.tg-trial-badge { display: inline-block; flex: none; font-size: 12px; line-height: 18px; padding: 0 6px; border-radius: 6px; background: var(--attention-bg); color: var(--attention-ink); border: 1px solid var(--attention-line); font-weight: 600; vertical-align: middle; white-space: nowrap; }
+
+/* 试看说明卡（首页、画像、播前、复盘、陪跑页） */
+.tg-trial-card { background: var(--attention-bg); border: 1px solid var(--attention-line); border-radius: 14px; padding: 14px 16px; color: var(--ink); }
+.tg-trial-card h3 { margin: 0 0 4px; font-size: 16px; }
+.tg-trial-card p { margin: 0; color: var(--ink); font-size: 14px; }
+.tg-trial-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.tg-try-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.tg-try-card p { color: var(--muted); }
+
+@media (max-width: 767px) {
+ .tg-backdrop { align-items: flex-end; padding: 0; }
+ .tg-sheet, .tg-sheet.wide { width: 100%; border-radius: 18px 18px 0 0; padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); max-height: 88vh; }
+ .tg-sheet.fixed { height: 88vh; height: 88dvh; max-height: 88dvh; }
+ .tg-rooms { grid-template-columns: 1fr; }
+ .tg-link, .tg-tabs button { min-height: var(--touch-min); }
+ .tg-linkrow .btn { flex: 1 1 100%; min-height: var(--touch-min); }
+ .tg-help > summary { min-height: var(--touch-min); min-width: var(--touch-min); justify-content: center; padding: 6px 8px; }
+ .tg-help-label { display: none; }
+ .tg-dot { width: 26px; height: 26px; line-height: 26px; }
+ .tg-dot::after { inset: -9px; }
+ .tg-trial-actions .btn { flex: 1 1 100%; }
+ .tg-found { flex-wrap: wrap; }
+ .tg-found .tg-room-text { flex: 1 1 calc(100% - 64px); }
+ .tg-found .btn { flex: 1 1 100%; min-height: var(--touch-min); }
+}
+
+/* 接入向导第 1 步下面的试看入口 */
+.ob-try-others { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+.ob-try-others .ob-text-button { margin-left: 4px; }
+.tg-live-trial b { margin-right: 2px; }
+/* 系统帮你找的体验账号——页面顶部的小字标识。 */
+.sp-note { display: block; font-size: 12px; line-height: 1.4; font-weight: 400; color: var(--muted); margin-top: 2px; }
+/* 「换一个」条（画像页、陪跑页顶部）。手机上按钮至少 44px 高。 */
+.sp-switch-bar { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+.sp-switch-bar .sp-switch { min-height: 36px; }
+@media (max-width: 767px) { .sp-switch-bar .sp-switch, .acct-pick { min-height: 44px; } }

@@ -1,0 +1,79 @@
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - run: pip install uv
+      - run: uv sync --locked --project backend
+      - run: uv run --project backend ruff check --select F,E9 backend/src backend/tests scripts
+      - run: cd backend && uv run pytest -q
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: cd frontend && npm ci && npm run build
+      - run: cd extensions/boban-douyin && npm test
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cp .env.example .env && sed -i 's/^DOUYIN_LOGIN=off/DOUYIN_LOGIN=on/' .env
+      - run: docker compose up --build --detach
+      - name: The page opens and the container keeps its files private
+        run: |
+          for _ in $(seq 1 30); do
+            curl -fsS -o page.html http://127.0.0.1:8899/ && break
+            sleep 2
+          done
+          grep -q "<title>" page.html
+          docker compose exec -T app ffmpeg -version > /dev/null
+          test "$(docker compose exec -T app id -u)" = 1000
+          test "$(docker compose exec -T app stat -c %a /home/app/secret/connection-key)" = 600
+          docker compose exec -T app sh -c 'test ! -e /app/.env && test ! -e /app/.git'
+      - name: A restart keeps the same key
+        run: |
+          before=$(docker compose exec -T app sha256sum /home/app/secret/connection-key)
+          docker compose up --detach --force-recreate
+          sleep 8
+          test "$before" = "$(docker compose exec -T app sha256sum /home/app/secret/connection-key)"
+          curl -fsS -o /dev/null http://127.0.0.1:8899/
+      - if: failure()
+        run: docker compose logs --tail 40
+  start-script:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install uv
+      - name: One command installs, builds and starts
+        run: |
+          ./start.sh --demo > start.log 2>&1 &
+          for _ in $(seq 1 90); do
+            curl -fsS -o page.html http://127.0.0.1:8899/ 2> /dev/null && break
+            sleep 2
+          done
+          cat start.log
+          grep -q "<title>" page.html
+          ls -l .env | grep -q '^-rw-------'

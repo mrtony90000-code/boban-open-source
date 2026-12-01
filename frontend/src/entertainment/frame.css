@@ -1,0 +1,57 @@
+/* 框架层（第四批 F 线）：切页淡入、加载骨架、新版本提示、离开确认、局部忙碌说明、麦克风引导。
+   只放跨页面的公共样式；业务页面的样式仍在各自文件。 */
+
+/* H3：切页内容即时可读，淡入缩短到 0.15 秒。 */
+.ent-app-design .page { animation-duration: var(--dur-1); animation-timing-function: ease-out; }
+@media (prefers-reduced-motion: reduce) { .ent-app-design .page { animation: none; } }
+
+/* 页面加载骨架（分包或首份数据还没到）。延迟 120ms 出现，避免一闪。 */
+.page-skeleton { display: grid; gap: 10px; animation:frameFadeIn var(--dur-1) ease-out .12s both; }
+@keyframes frameFadeIn { from { opacity: 0; } to { opacity: 1; } }
+.chunk-error { display: block; }
+
+/* 原来一个 fieldset 锁整页；现在每个页面各自一个，只在本页的操作进行中时禁用。 */
+.interaction-fields { min-width: 0; border: 0; margin: 0; padding: 0; }
+
+/* 「有新版本，点击刷新」 */
+.update-banner { position: fixed; left: 0; right: 0; margin: 0 auto; width: max-content; top: 12px; z-index: 2147483000; display: flex; align-items: center; gap: 10px; padding: 9px 10px 9px 16px; border-radius: 999px; background: #142a3b; color: #fff; font-size: 14px; box-shadow: 0 10px 30px rgba(9, 24, 36, .25); max-width: calc(100vw - 32px); }
+.update-banner-go { border: 0; border-radius: 999px; padding: 6px 14px; background: #0b9e8f; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.update-banner-close { border: 0; background: transparent; color: #c5d3db; font-size: 18px; line-height: 1; cursor: pointer; padding: 2px 6px; }
+
+/* 未知路由提示、账号切换原因 */
+.app-alert.route-notice { border-color: #f1dfb3; background: #fff8e8; color: #7a5a12; }
+.acct-switch { position: relative; }
+/* A10：这行小字原来挂在胶囊下面，一半压在深色顶栏、一半掉到浅色正文上。现在切换中的提示写进胶囊（替换昵称），
+   这行只留给读屏（.sr-only），正文区另有「正在切换账号，约 1–3 秒」。 */
+.acct-switch-why { position: absolute; right: 0; top: calc(100% + 2px); white-space: nowrap; font-size: 12px; color: var(--muted); }
+
+/* 离开前的未保存提醒 */
+.leave-backdrop { z-index: 96; }
+.leave-dialog h2 { margin: 0 0 8px; font-size: 19px; }
+.leave-dialog ul { margin: 6px 0 0; padding-left: 20px; }
+.leave-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+/* 来自上场复盘 */
+.review-focus-card { margin-bottom: 16px; border-color: #bce6dc; background: linear-gradient(180deg, #f5fcfa, #fff); }
+.review-focus-list { margin: 10px 0 0; padding-left: 22px; display: grid; gap: 8px; }
+.review-focus-list li > span:first-child { margin-right: 8px; }
+.review-focus-actions { display: inline-flex; gap: 6px; vertical-align: middle; }
+.review-focus-list form { display: grid; gap: 6px; }
+
+/* 麦克风授权分步引导 */
+.mic-guide { margin-top: 8px; padding: 12px 14px; border-radius: 12px; border: 1px solid #f1dfb3; background: #fff8e8; color: #5d4511; font-size: 13.5px; line-height: 1.6; }
+.mic-guide b { display: block; margin-bottom: 4px; color: #3f2f0b; }
+.mic-guide ol { margin: 4px 0 8px; padding-left: 20px; }
+.mic-guide .mic-guide-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+@media (max-width: 760px) {
+ .update-banner { top: 8px; font-size: 13px; white-space: nowrap; }
+ .acct-switch-why { position: static; display: block; }
+}
+
+/* H-3：读到工作区之前菜单先不显示（新用户读到后菜单顺序会变），避免一闪。 */
+.ent-app-design .nav.nav-booting { visibility: hidden; }
+
+/* UX-28：跳到正文，平时藏起来，键盘聚焦时出现在左上角。 */
+.skip-link { position: absolute; left: 8px; top: -48px; z-index: 2000; padding: 8px 14px; border-radius: 8px; background: var(--ink, #10232c); color: #fff; font-size: var(--fs-14, 14px); text-decoration: none; }
+.skip-link:focus, .skip-link:focus-visible { top: 8px; outline: none; box-shadow: var(--focus-ring); }

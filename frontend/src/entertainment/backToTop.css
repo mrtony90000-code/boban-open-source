@@ -1,0 +1,15 @@
+/* G12 / MOB-20：手机长页面的「回到顶部」。电脑宽度不显示。
+   位置：底部标签栏（66px）上方；页面有浮动主按钮（画像「去准备下一场」、复盘「带入下一场」、播前底部条）时再往上让开。 */
+.back-to-top { display: none; }
+@media (max-width: 760px) {
+  .back-to-top {
+    position: fixed; z-index: 44; right: 16px; bottom: calc(66px + 12px + env(safe-area-inset-bottom, 0px));
+    display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+    border: 1px solid var(--line); border-radius: 50%; background: var(--surface, #fff); color: var(--ink);
+    box-shadow: var(--e-3); cursor: pointer;
+  }
+  .back-to-top .ic { width: 20px; height: 20px; transform: rotate(180deg); }
+  body:has(.topbar .top-cta > .btn-primary) .back-to-top,
+  body:has(.rv-next-actions > .btn-primary) .back-to-top { bottom: calc(66px + 10px + 50px + 12px + env(safe-area-inset-bottom, 0px)); }
+  body:has(.tc-bar) .back-to-top { bottom: calc(66px + 96px + env(safe-area-inset-bottom, 0px)); }
+}

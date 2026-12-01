@@ -1,0 +1,15 @@
+{
+  "name": "Boban Open",
+  "short_name": "Boban",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f2f6f8",
+  "theme_color": "#0c2235",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

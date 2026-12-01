@@ -1,0 +1,46 @@
+/* 统一错误展示 ErrorNotice 与状态组件 StatusView。只用 design-tokens.css 的变量。 */
+.bb-notice { display: flex; gap: var(--sp-3); align-items: flex-start; border: 1px solid var(--line); border-radius: var(--r-m); padding: var(--sp-3) var(--sp-4); background: var(--surface); color: var(--ink); font-size: var(--fs-14); line-height: 1.6; animation: bb-enter var(--dur-2) var(--ease-out) both; }
+.bb-notice.tone-action { background: var(--danger-bg); border-color: var(--danger-line); }
+.bb-notice.tone-system { background: var(--attention-bg); border-color: var(--attention-line); }
+.bb-notice-icon { flex: none; width: 24px; height: 24px; border-radius: var(--r-s); display: grid; place-items: center; font-weight: 800; font-size: var(--fs-14); background: var(--surface); }
+.tone-action .bb-notice-icon { color: var(--danger-ink); }
+.tone-system .bb-notice-icon { color: var(--attention-ink); }
+.bb-notice-body { min-width: 0; flex: 1; display: grid; gap: var(--sp-1); }
+.bb-notice-feature { font-size: var(--fs-14); }
+.tone-action .bb-notice-feature { color: var(--danger-ink); }
+.tone-system .bb-notice-feature { color: var(--attention-ink); }
+.bb-notice-text { margin: 0; overflow-wrap: anywhere; }
+.bb-notice-code { font-size: var(--fs-12); color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bb-notice-next { margin: 0; font-size: var(--fs-12); color: var(--muted); }
+.bb-notice-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-1); }
+.bb-notice-btn { min-height: var(--touch-min-desktop); padding: 0 var(--sp-3); border-radius: var(--r-s); border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font: inherit; font-size: var(--fs-14); cursor: pointer; transition: background-color var(--dur-1) var(--ease-out); }
+.bb-notice-btn:hover { background: var(--surface-2); }
+.bb-notice-btn.primary { background: var(--teal-d); border-color: var(--teal-d); color: var(--surface); font-size: var(--fs-14); }
+.bb-notice-btn.ghost { border-color: transparent; background: transparent; color: var(--muted); }
+.bb-notice-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.bb-notice-inline { padding: var(--sp-2) var(--sp-3); }
+.bb-notice-card { border-radius: var(--r-l); padding: var(--sp-4) var(--sp-5); box-shadow: var(--e-1); }
+.bb-notice-toast { box-shadow: var(--e-3); max-width: min(520px, calc(100vw - 32px)); }
+@media (max-width: 767px), (pointer: coarse) { .bb-notice-btn { min-height: var(--touch-min); } }
+@media (max-width: 767px) { .bb-notice-card { padding: var(--sp-3) var(--sp-4); } }
+
+.bb-status { display: flex; gap: var(--sp-3); align-items: flex-start; border: 1px solid var(--line); border-radius: var(--r-l); padding: var(--sp-4) var(--sp-5); background: var(--surface); color: var(--ink); font-size: var(--fs-14); animation: bb-enter var(--dur-2) var(--ease-out) both; }
+.bb-status.compact { border-radius: var(--r-m); padding: var(--sp-3) var(--sp-4); }
+.bb-status-icon { flex: none; width: 36px; height: 36px; border-radius: var(--r-m); display: grid; place-items: center; font-weight: 800; }
+.bb-status-empty .bb-status-icon { background: var(--teal-l); color: var(--teal-d); }
+.bb-status-loading .bb-status-icon { background: var(--info-bg); color: var(--info-ink); }
+.bb-status-channel { background: var(--attention-bg); border-color: var(--attention-line); }
+.bb-status-channel .bb-status-icon { background: var(--surface); color: var(--attention-ink); }
+.bb-status-body { min-width: 0; flex: 1; display: grid; gap: var(--sp-2); justify-items: start; }
+.bb-status-body > * { margin: 0; }
+.bb-status h4 { font-size: var(--fs-16); }
+.bb-status p { color: var(--ink-2); }
+.bb-status .bb-status-next { font-size: var(--fs-12); color: var(--muted); }
+.bb-skeleton { display: grid; gap: var(--sp-2); width: 100%; }
+.bb-skeleton i { display: block; height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--skeleton) 0%, var(--skeleton-hi) 40%, var(--skeleton) 80%); background-size: 200% 100%; animation: bb-shimmer var(--dur-breath) linear infinite; }
+@keyframes bb-shimmer { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .bb-notice, .bb-status, .bb-skeleton i { animation: none; } }
+.app-crash { min-height: 100vh; display: grid; place-items: center; padding: var(--sp-4); box-sizing: border-box; background: var(--bg); }
+.app-crash > .bb-notice { width: min(560px, 100%); }
+.app-alert-slot { margin: 0 0 var(--sp-3); }
+.bb-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

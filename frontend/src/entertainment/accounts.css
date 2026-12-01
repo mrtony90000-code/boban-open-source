@@ -1,0 +1,97 @@
+/* 第 4、5 项、D5、D7、D14、MOB-25：账号接入页「已接入的账号」列表。
+   只用变量（design-tokens.css / design.css 的 --line 等）；字号只用 12/14/16/18/22；手机断点 ≤760px。 */
+.acct-page { display: grid; gap: var(--sp-4); max-width: 920px; }
+.acct-list-card { padding: var(--sp-5); }
+.acct-list-head { display: flex; align-items: baseline; gap: var(--sp-2); margin-bottom: var(--sp-3); }
+.acct-list-head h2 { font-size: var(--fs-18); font-weight: 800; }
+.acct-list-head span { font-size: var(--fs-14); color: var(--muted); }
+.acct-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.acct-row { display: flex; align-items: center; gap: var(--sp-4); padding: var(--sp-3) 0; border-top: 1px solid var(--line); }
+.acct-row:first-child { border-top: 0; }
+.acct-row-main { flex: 1; min-width: 0; display: grid; gap: var(--sp-1); }
+.acct-row-name { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2); }
+.acct-row-name b { font-size: var(--fs-16); overflow-wrap: anywhere; }
+.acct-tag { display: inline-flex; align-items: center; padding: 0 var(--sp-2); border-radius: 999px; font-size: var(--fs-12); font-weight: 700; line-height: 20px; }
+.acct-tag.now { background: var(--teal-d); color: var(--surface); }
+.acct-tag.trial { background: var(--info-bg); color: var(--info-ink); }
+.acct-row-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-3); font-size: var(--fs-14); color: var(--muted); }
+.acct-plat { display: inline-flex; align-items: center; gap: var(--sp-1); overflow-wrap: anywhere; }
+.acct-state { display: inline-flex; align-items: center; gap: var(--sp-1); }
+.acct-state::before { content: ""; width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--muted-2); }
+.acct-state.ok { color: var(--ok-ink); }
+.acct-state.ok::before { background: var(--ok); }
+.acct-state.work { color: var(--attention-ink); }
+.acct-state.work::before { background: var(--attention); }
+.acct-state.plain::before { display: none; }
+.acct-ks-note { display: block; margin-top: var(--sp-1); font-size: var(--fs-12); color: var(--muted); }
+.acct-row-actions { flex: none; display: flex; align-items: center; gap: var(--sp-2); }
+.acct-set { min-height: var(--touch-min-desktop); font-size: var(--fs-14); }
+.acct-remove-btn { min-height: var(--touch-min-desktop); padding: 0 var(--sp-2); border: 0; border-radius: var(--r-s); background: none; color: var(--muted); font-size: var(--fs-14); cursor: pointer; }
+.acct-remove-btn:hover:not(:disabled) { color: var(--danger-ink); background: var(--danger-bg); }
+.acct-add { margin-top: var(--sp-3); width: 100%; min-height: var(--touch-min); font-size: var(--fs-16); border-style: dashed; gap: var(--sp-2); }
+.acct-analysis { padding: var(--sp-4) var(--sp-5); }
+.acct-analysis .btn { margin-top: var(--sp-2); }
+
+/* 空状态：一个账号都没有 */
+.acct-empty { max-width: 640px; padding: var(--sp-6) var(--sp-5); display: grid; justify-items: center; gap: var(--sp-3); text-align: center; }
+.acct-empty-ic { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--ok-bg); color: var(--teal-d); }
+.acct-empty-ic .ic { width: 30px; height: 30px; }
+.acct-empty h2 { font-size: var(--fs-22); font-weight: 800; }
+.acct-empty p { font-size: var(--fs-16); color: var(--muted); line-height: 1.7; max-width: 520px; }
+.acct-empty-actions { display: grid; gap: var(--sp-2); width: min(360px, 100%); margin-top: var(--sp-2); }
+.acct-empty-actions .btn { min-height: 48px; font-size: var(--fs-16); }
+.acct-empty p.acct-empty-foot { font-size: var(--fs-14); }
+
+/* MOB-25 ①：还保留的折叠卡，右侧「展开 ▾ / 收起 ▴」 */
+.account-fold.acct-fold > summary { display: flex; flex-direction: row; text-align: left; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: var(--touch-min-desktop); }
+.acct-fold-title { display: grid; gap: 2px; min-width: 0; }
+.acct-fold .acct-fold-title b { font-size: var(--fs-16); }
+.acct-fold .acct-fold-title small { font-size: var(--fs-12); color: var(--muted); }
+.acct-fold-hint { flex: none; font-size: var(--fs-14); font-weight: 500; color: var(--teal-d); }
+.acct-fold-body { font-size: var(--fs-14); color: var(--ink-2); line-height: 1.7; margin-bottom: var(--sp-3); }
+
+/* 移除确认弹窗 */
+.acct-remove-backdrop { z-index: 170; }
+.acct-remove .modal-title { font-size: var(--fs-18); }
+.acct-remove .modal-body { font-size: var(--fs-16); color: var(--ink-2); line-height: 1.7; }
+.acct-remove-note, .acct-remove-problem { margin-top: var(--sp-2); font-size: var(--fs-14); line-height: 1.6; color: var(--ink-2); }
+.acct-remove-problem { padding: var(--sp-2) var(--sp-3); border-radius: var(--r-s); background: var(--attention-bg); color: var(--attention-ink); }
+.acct-remove .modal-actions { gap: var(--sp-2); }
+.acct-remove .modal-actions .btn { min-height: var(--touch-min-desktop); font-size: var(--fs-14); }
+.acct-remove .btn-danger { background: var(--danger); color: var(--surface); }
+.acct-remove .btn-danger:hover:not(:disabled) { background: var(--danger-ink); }
+
+/* D5：账号页上的抖音连接——一行状态 */
+.acct-conn { padding: var(--sp-4) var(--sp-5); }
+.acct-conn-line { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); }
+.acct-conn-title { display: grid; }
+.acct-conn-title b { font-size: var(--fs-16); }
+.acct-conn-title small { font-size: var(--fs-12); color: var(--muted); }
+.acct-conn-state { flex: 1; min-width: 220px; display: inline-flex; align-items: center; gap: var(--sp-1); font-size: var(--fs-14); color: var(--ink-2); line-height: 1.6; }
+.acct-conn-state.ok { color: var(--ok-ink); font-weight: 600; }
+.acct-conn .btn { min-height: var(--touch-min-desktop); font-size: var(--fs-14); }
+.acct-conn-phone { display: none; }
+
+@media (max-width: 760px) {
+  .acct-list-card, .acct-conn, .acct-analysis { padding: var(--sp-4); }
+  .acct-row { position: relative; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-3); }
+  .acct-row-main { flex: 1 1 0; }
+  .acct-row-name { padding-right: 64px; }
+  .acct-row-actions { flex: 1 1 100%; padding-left: 60px; }
+  .acct-row-actions:not(:has(.acct-set)) { display: contents; }
+  .acct-remove-btn { position: absolute; top: var(--sp-2); right: 0; }
+  .acct-set, .acct-remove-btn, .acct-add, .acct-conn .btn, .acct-remove .modal-actions .btn { min-height: var(--touch-min); }
+  .acct-set { flex: 1; }
+  .acct-conn-state { min-width: 0; flex-basis: 100%; }
+  .acct-conn .btn { width: 100%; }
+  /* 手机上不能装 Chrome 连接助手：不给「去连接」，直接说清楚 */
+  .acct-conn-desktop { display: none; }
+  .acct-conn-phone { display: block; flex-basis: 100%; font-size: var(--fs-14); color: var(--muted); line-height: 1.6; }
+  .acct-empty { padding: var(--sp-5) var(--sp-4); }
+  .acct-empty-actions .btn { white-space: normal; }
+  .acct-remove .modal-actions .btn { flex: 1; }
+  .account-fold.acct-fold > summary { min-height: var(--touch-min); }
+}
+.douyin-connection > .dc-collapse { float: right; margin: 0 0 var(--sp-2) var(--sp-2); min-height: var(--touch-min-desktop); font-size: var(--fs-14); }
+/* MOB-25 ③：页面上方入口按钮之间留 8px，不贴边。 */
+.onboarding-entry { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-bottom: var(--sp-3); }

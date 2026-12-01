@@ -1,0 +1,161 @@
+/* Live route only; keep the approved Claude palette and component language. */
+body[data-route="live"] .main{padding:16px}body[data-route="live"] .topbar{padding-inline:16px}body[data-route="live"] .top-title>span{display:none}body[data-route="live"] .account-native-select{max-width:170px}
+.live-workspace{display:flex;flex-direction:column;gap:12px;min-width:0;height:calc(100dvh - var(--top) - var(--ribbon) - 32px);min-height:610px}
+.live-workspace .live-status-stack:empty{display:none}.live-workspace .live-status-stack{display:flex;flex-direction:column;gap:8px;flex:none}.live-workspace .live-status-stack>*{margin:0}.live-workspace .alert{padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;overflow-wrap:anywhere}.live-workspace .preparation-required{padding:10px 14px}.live-workspace .preparation-required h3,.live-workspace .live-review-entry h3{font-size:16px}.live-workspace .live-review-entry p{font-size:14px}
+.live-workspace .live-inline-controls{flex:none;position:sticky;top:0;z-index:12;padding:8px 0;background:var(--bg)}.live-workspace-controls{display:flex;align-items:center;gap:8px;min-width:0}body[data-route="live"] .live-workspace-controls .lpill{display:inline-flex;font-size:14px;padding:6px 10px}.live-workspace-controls .btn{padding:8px 12px;min-height:40px;font-size:14px}
+.live-workspace-grid{flex:1;min-height:0;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) clamp(192px,16.4vw,224px);grid-template-rows:minmax(280px,.92fr) minmax(260px,1.08fr);gap:16px}.live-workspace-grid>*{min-width:0;min-height:0}
+.live-workspace .advice-card{grid-area:1 / 1 / 2 / 3;display:flex;flex-direction:column;padding:16px 18px 12px;border-color:#b9e7dc}.live-workspace .advice-head{gap:10px;align-items:center;flex:none}.live-workspace .advice-head .bot{width:36px;height:36px}.live-workspace .advice-title h3{font-size:18px}.live-workspace .advice-title p{font-size:14px;margin:0}.live-workspace .advice-tools{gap:6px}.live-workspace .tool-btn{font-size:14px;height:36px;padding:0 10px}.live-workspace .tool-btn.sq{width:36px;padding:0}
+.live-workspace .advice-body{display:block;flex:1;min-height:0;margin-top:10px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;border-radius:12px;background:linear-gradient(120deg,#e3faf3,#ecfcf8 60%,#e3f8f5)}.live-workspace .advice-text{display:block;min-height:100%;padding:14px 18px;border:0;border-radius:12px;background:transparent}.live-workspace .advice-card[data-scale="0"] .advice-text{--adv:24px}.live-workspace .advice-card[data-scale="1"] .advice-text{--adv:32px}.live-workspace .advice-card[data-scale="2"] .advice-text{--adv:40px}.live-workspace .advice-card[data-scale="3"] .advice-text{--adv:48px}.live-workspace .a-quote{display:block;white-space:pre-wrap;line-height:1.55}.live-workspace .advice-empty{min-height:100%;padding:16px;border-radius:12px}.live-workspace .advice-empty strong{font-size:22px}.live-workspace .advice-empty p{font-size:14px}.live-workspace .advice-text:has(+.advice-context){min-height:calc(100% - 52px)}.live-workspace .advice-context{padding:0 18px 12px;color:#416c66;font-size:14px}.live-workspace .advice-context summary{cursor:pointer;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.live-workspace .advice-context[open] summary{display:list-item}.live-workspace .advice-context p{margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.live-workspace .advice-foot{flex:none;margin-top:8px;gap:6px 10px}.live-workspace .life{flex:none;margin-top:6px}.live-workspace .life-text{font-size:12px}.live-workspace .a-tag{padding:2px 8px;font-size:12px}.live-workspace .chip-btn{min-height:30px;padding:3px 9px;font-size:14px;white-space:normal}.live-workspace .advice-explanation,.live-workspace .local-notice,.live-workspace .pending-tag{flex:none;font-size:12px;line-height:1.55;margin-top:5px;color:var(--teal-d);overflow-wrap:anywhere}.live-workspace .advice-explanation{max-height:44px;overflow:auto;color:var(--muted)}.live-workspace .advice-explanation[role="alert"]{color:#a43845}
+.live-workspace .live-text-card{display:flex;flex-direction:column;padding:14px;gap:10px;overflow:visible}.live-workspace .live-speech-card{grid-area:2 / 1}.live-workspace .live-events-card{grid-area:2 / 2}.live-workspace .live-text-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;flex:none;position:relative}.live-workspace .live-text-head h3{font-size:18px}.live-workspace .live-channel-state{font-size:12px;color:var(--muted)}.live-workspace .live-info{margin-left:auto;font-size:12px;color:var(--muted)}.live-workspace .live-info summary{cursor:pointer;color:var(--teal-d)}.live-workspace .live-info[open] p{position:absolute;z-index:8;right:0;top:28px;width:min(300px,100%);padding:12px;border-radius:10px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);font-size:14px}
+.live-workspace .live-text-card .feed{flex:1;height:auto;min-height:0;padding:0 4px 0 0;overflow:auto;overscroll-behavior:contain;overflow-anchor:none}.live-workspace .feed-empty{padding:18px 8px}.live-workspace .feed-empty strong{font-size:16px}.live-workspace .feed-empty p{font-size:14px}.live-workspace .live-events-card .ev{align-items:flex-start;padding:10px 0;font-size:16px;line-height:1.6}.live-workspace .ev-main{flex:1;min-width:0}.live-workspace .ev-who{display:block;max-width:none;font-size:14px;white-space:normal;overflow-wrap:anywhere}.live-workspace .ev-text{display:block;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere}.live-workspace .ev-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:5px}.live-workspace .feed time{margin:0;font-size:12px;color:var(--muted)}.live-workspace .ev-pri{position:static;opacity:1;transform:none;box-shadow:none;font-size:12px;min-height:28px}.live-workspace .ev-pri[aria-pressed="true"]{background:var(--teal-l)}
+.live-workspace .speech-feed .ev{display:flex;align-items:baseline;gap:4px 8px;padding:10px 0}.live-workspace .speech-feed .ev p{flex:1 0 100%;min-width:0;font-size:18px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.live-workspace .speech-feed .ev em{font-size:12px}.live-workspace .feed-larger .ev-text{font-size:20px}.live-workspace .speech-feed.feed-larger .ev p{font-size:22.5px}.live-workspace .live-text-tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap;flex:none}.live-workspace .live-text-tools .follow-control{margin-right:auto}.live-workspace .live-text-tools small{color:var(--muted);font-size:12px}.live-workspace .live-channel-error{flex:none;max-height:88px;overflow:auto;padding:6px 8px;background:var(--amber-l);color:#925810;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.live-workspace .live-aux{grid-area:1 / 3 / 3 / 4;display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto;scrollbar-width:thin}.live-workspace .video-card{flex:none;border-radius:14px;padding:0}.live-workspace .video-stage{width:100%;aspect-ratio:9 / 16}.live-workspace .video-stage video{object-fit:contain}.live-workspace .v-center{padding:12px}.live-workspace .v-center strong{font-size:16px}.live-workspace .live-video-status{padding:7px 10px;font-size:12px;line-height:1.5;color:var(--muted)}.live-workspace .live-playback-prompt{position:absolute;inset:auto 6px 36px;padding:8px;gap:6px;font-size:14px}.live-workspace .live-playback-prompt button{font-size:14px;padding:5px 8px}
+.live-workspace .metric-row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;flex:none;padding-bottom:18px}.live-workspace .metric{display:block;padding:10px 8px;border-radius:12px}.live-workspace .metric small{font-size:14px}.live-workspace .metric strong{display:block;font-size:28px;line-height:1.25;overflow-wrap:anywhere}.live-workspace .metric-info{position:absolute;right:3px;bottom:0;line-height:1.4}.live-workspace .metric-info[open] p{top:auto;bottom:20px;width:216px}
+.live-workspace .phase-card{flex:none;padding:12px;border-radius:12px}.live-workspace .phase-summary{display:flex;align-items:center;gap:8px}.live-workspace .phase-summary>div{flex:1;min-width:0}.live-workspace .phase-summary small{display:block;color:var(--muted);font-size:12px}.live-workspace .phase-summary strong{display:block;font-size:14px;overflow-wrap:anywhere}.live-workspace .phase-choices{display:flex;flex-direction:column;gap:8px;padding-top:10px}.live-workspace .phase-choices .ph{display:flex;width:100%;justify-content:space-between;padding:8px;font-size:14px;text-align:left;min-width:0}.live-workspace .phase-choices small{font-size:12px}
+.live-workspace .live-settings-panel{position:fixed;top:calc(var(--top) + var(--ribbon) + 8px);bottom:max(16px,env(safe-area-inset-bottom));right:16px;z-index:45;width:min(380px,calc(100vw - 32px));padding:20px;overflow:auto;box-shadow:0 14px 44px rgba(20,42,59,.2)}.live-workspace .live-settings-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.live-workspace .live-settings-head h2{font-size:20px}.live-workspace .live-room-identity{display:flex;flex-direction:column;gap:8px;overflow-wrap:anywhere}.live-workspace .live-room-identity small{font-size:14px}.live-workspace .live-room-identity a{color:var(--teal-d)}.live-workspace .live-settings-options{display:flex;flex-direction:column;gap:14px;margin:20px 0}.live-workspace .live-check{display:flex;gap:8px;align-items:center;font-size:16px}.live-workspace .live-check input{width:20px;height:20px}.live-workspace .live-settings-options small,.live-workspace .live-settings-note{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.live-workspace .reading{z-index:110;min-width:0}.live-reading-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.live-reading-controls .lpill{font-size:14px}.live-workspace .reading-meta{min-width:0}.live-workspace .reading-reply{max-height:20vh;overflow:auto;margin-top:14px;font-size:14px;overflow-wrap:anywhere}.live-workspace .reading-reply p{margin-top:8px}.live-workspace .reading-text{min-height:0;display:block;white-space:pre-wrap}.live-workspace .reading-modal{display:flex;flex-direction:column;max-height:calc(100dvh - 40px);min-width:0}.live-workspace .reading-head{flex:none;flex-wrap:wrap;margin-bottom:12px}.live-workspace .reading-content{min-height:0;overflow:auto;overscroll-behavior:contain}
+@media(min-width:1100px) and (max-height:680px){.live-workspace{height:auto;min-height:760px}.live-workspace-grid{height:680px;min-height:680px;flex:none}}
+@media(min-width:761px) and (max-width:1099px){.live-workspace{height:auto;min-height:calc(100dvh - var(--top) - 32px)}.live-workspace-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:320px 360px auto}.live-workspace .live-aux{grid-area:3 / 1 / 4 / 3;display:grid;grid-template-columns:144px minmax(0,1fr) minmax(0,1fr);align-items:start;overflow:visible}body[data-route="live"] .top-title h1{font-size:22px}body[data-route="live"] .account-native-select{max-width:120px}}
+@media(max-width:760px){body[data-route="live"] .main{padding:12px}body[data-route="live"] .topbar{padding:8px 12px}.live-workspace{height:auto;min-height:0;gap:12px}.live-workspace-controls{width:100%;gap:6px;justify-content:flex-end;flex-wrap:wrap}body[data-route="live"] .live-workspace-controls .lpill{display:inline-flex;margin-right:auto;padding:5px 8px}.live-workspace-controls .btn{min-height:44px}.live-workspace-grid{display:flex;flex-direction:column;gap:12px}.live-workspace .advice-card{order:1;min-height:300px;height:360px;padding:12px}.live-workspace .advice-head{flex-wrap:wrap}.live-workspace .advice-head .bot{display:none}.live-workspace .advice-tools{margin-left:auto}.live-workspace .advice-tools .tool-btn{height:44px}.live-workspace .advice-tools .advice-read-btn{font-size:0;padding:0 10px}.live-workspace .advice-tools .advice-read-btn .ic{font-size:18px}.live-workspace .advice-text{padding:12px}.live-workspace .advice-empty strong{font-size:20px}.live-workspace .advice-foot .fb{margin-left:0}.live-workspace .chip-btn{min-height:36px}.live-workspace .live-speech-card{order:3;height:240px}.live-workspace .live-events-card{order:4;height:240px}.live-workspace .live-aux{display:contents}.live-workspace .metric-row{order:2}.live-workspace .metric strong{font-size:32px}.live-workspace .video-card{order:5;width:162px;align-self:center}.live-workspace .phase-card{order:6}.live-workspace .live-settings-panel{top:122px;bottom:calc(80px + env(safe-area-inset-bottom));left:12px;right:12px;width:auto;max-width:none}.live-workspace .live-settings-head .icon-btn{width:44px;height:44px}.live-workspace .reading{padding:16px 12px calc(16px + env(safe-area-inset-bottom))}.live-workspace .reading .reading-text{font-size:var(--rd)}.live-workspace .reading-meta{gap:6px}.live-workspace .reading-modal{width:calc(100vw - 24px);padding:16px 12px;max-height:calc(100dvh - 24px)}.live-workspace .reading-head h2{font-size:20px}.live-workspace .reading-backdrop{padding:12px}}
+@media(max-width:359px){.live-workspace .advice-card[data-scale="1"] .advice-text{--adv:24px}.live-workspace .advice-card[data-scale="2"] .advice-text{--adv:32px}.live-workspace .advice-card[data-scale="3"] .advice-text{--adv:40px}.live-workspace .advice-card{height:380px}.live-workspace .video-card{width:135px}.live-workspace .live-text-card{padding:10px}.live-workspace .live-text-tools{gap:4px}.live-workspace .live-text-tools .chip-btn{padding:3px 6px}}
+/* The old compact shell hid its first status pill and mobile clock. Both remain essential here. */
+body[data-route="live"] .live-reading-controls .lpill{display:inline-flex}
+body[data-route="live"] .live-workspace-controls .lpill b,body[data-route="live"] .live-reading-controls .lpill b{display:inline;font-size:inherit}
+
+/* In the compact live layout, keep workspace initialization in document flow
+   so its entry cannot cover advice or reading controls. The existing dialog
+   and confirmation behavior stay unchanged. */
+@media(max-width:1099px){body[data-route="live"] .workspace-reset-control{position:static;inset:auto;width:auto;margin:12px 16px calc(84px + env(safe-area-inset-bottom));text-align:right;z-index:auto}body[data-route="live"] .workspace-reset-control .workspace-reset-entry{width:auto}}
+
+.live-workspace .live-history-notice{font-size:12px;color:var(--muted);flex:none}
+
+/* layout (v2 scene present): advice | open questions on top, summary/transcript | interactions below, picture + metrics on the right.
+   The questions card sits next to the advice so both stay in view at 1280 and 1440 wide. */
+/* Rows: questions take what they need (capped), the rest splits between advice/summary (left) and interactions (right). */
+.live-workspace-grid.has-questions{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) clamp(184px,15vw,224px);grid-template-rows:auto minmax(150px,.6fr) minmax(0,1.4fr)}
+.live-workspace .has-questions .advice-card{grid-area:1 / 1 / 3 / 2}.live-workspace .has-questions .live-questions-card{grid-area:1 / 2 / 2 / 3;max-height:clamp(140px,30vh,300px)}.live-workspace .has-questions .live-speech-card{grid-area:3 / 1 / 4 / 2}.live-workspace .has-questions .live-events-card{grid-area:2 / 2 / 4 / 3}.live-workspace .has-questions .live-aux{grid-area:1 / 3 / 4 / 4}
+/* The suggestion text no longer fills the whole body, so 为什么这样说 and the feedback buttons stay visible without scrolling. */
+.live-workspace .advice-v3-item .advice-text,.live-workspace .advice-v3-item .advice-text:has(+.advice-context){min-height:0;padding:6px 4px}
+.live-workspace .advice-v3-item{padding:10px 14px}.live-workspace .advice-v3-item .advice-context{padding:4px 4px 0}.live-workspace .advice-v3-item .advice-context summary{font-size:13px}.live-workspace .advice-v3-item .advice-context p{margin-top:4px;font-size:15px;line-height:1.6;color:#2f5a54}
+.live-workspace .advice-v3-item .life{margin-top:10px}
+.live-workspace .live-questions-card{border-color:#f1d9a6}
+@media(min-width:1100px) and (max-width:1300px){.live-workspace .has-questions .advice-card[data-scale="0"] .advice-text{--adv:22px}.live-workspace .has-questions .advice-head .bot{display:none}.live-workspace .has-questions .advice-tools .advice-read-btn span{display:none}}
+@media(min-width:761px) and (max-width:1099px){.live-workspace-grid.has-questions{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:320px auto 360px auto}.live-workspace .has-questions .advice-card{grid-area:1 / 1 / 2 / 3}.live-workspace .has-questions .live-questions-card{grid-area:2 / 1 / 3 / 3;max-height:260px}.live-workspace .has-questions .live-speech-card{grid-area:3 / 1}.live-workspace .has-questions .live-events-card{grid-area:3 / 2}.live-workspace .has-questions .live-aux{grid-area:4 / 1 / 5 / 3}.live-workspace .has-questions .live-questions-card,.live-workspace .has-questions .advice-card,.live-workspace .has-questions .live-speech-card,.live-workspace .has-questions .live-events-card{max-height:none}.live-workspace .has-questions .live-questions-card{max-height:260px}}
+@media(max-width:760px){.live-workspace .live-questions-card{order:3}.live-workspace .has-questions .live-questions-card{max-height:320px}.live-workspace .has-questions .live-speech-card{order:4}}
+/* Desktop: the pause/resume control moves up next to the title tools so the card body gets its height. */
+@media(min-width:1100px){.live-workspace .has-questions .advice-body{margin-top:8px}}
+.live-workspace .phase-pk-detail,.live-workspace .phase-pk-plan{display:block;font-size:12px;color:var(--muted);overflow-wrap:anywhere}.live-workspace .phase-pk strong{color:var(--rose-d,#b23a4a)}
+
+/* ---- Batch 4 (C1/C2/B3/J1/H2): the advice card reads in one glance ----
+   The card grows with its content instead of scrolling inside; the page scrolls if it must.
+   The picture column is narrower so the suggestion gets the width. */
+.live-workspace{height:auto;min-height:calc(100dvh - var(--top) - var(--ribbon) - 32px)}
+/* Desktop only (≥1100): the tablet and phone blocks keep their own columns and areas. */
+@media(min-width:1100px){.live-workspace-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) clamp(164px,12vw,190px);grid-template-rows:auto minmax(300px,1fr)}
+.live-workspace-grid.has-questions{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) clamp(164px,12vw,190px);grid-template-rows:auto minmax(300px,1fr)}
+.live-workspace .live-aux,.live-workspace .has-questions .live-aux{grid-area:1 / 3 / 3 / 4}
+/* Only the advice card sizes its row; the feeds, questions/interactions column and picture column fill what is left and scroll inside. */
+.live-workspace .live-speech-card,.live-workspace .live-side-col,.live-workspace .live-aux{contain:size}}
+@media(min-width:1100px) and (max-height:680px){.live-workspace-grid{height:auto;min-height:680px}}
+@media(min-width:1100px){.live-workspace .live-side-col{grid-area:1 / 2 / 3 / 3;display:flex;flex-direction:column;gap:16px;min-width:0;min-height:0}.live-workspace .live-side-col>.live-questions-card{flex:none}.live-workspace .live-side-col>.live-events-card{flex:1 1 0;min-height:300px}
+.live-workspace .has-questions .advice-card{grid-area:1 / 1 / 2 / 2}.live-workspace .has-questions .live-speech-card{grid-area:2 / 1 / 3 / 2}}
+@media(max-width:1099px){.live-workspace .live-side-col{display:contents}}
+.live-workspace .advice-card{height:auto;min-height:220px}
+.live-workspace .advice-body,.live-workspace .has-questions .advice-body{flex:none;overflow:visible;min-height:0}
+.live-workspace .live-speech-card,.live-workspace .live-events-card{min-height:300px}
+.live-workspace .video-stage{max-height:min(46vh,330px);aspect-ratio:9 / 16;margin-inline:auto}
+.live-workspace .live-video-toggle{display:none}
+/* Main line: steps down with its length so 60 characters fit without scrolling (desktop ≥20px, phone ≥18px). */
+.live-workspace .advice-v3-item{--adv-cut:0px;--adv-min:20px}.live-workspace .advice-v3-item[data-len="m"]{--adv-cut:4px}.live-workspace .advice-v3-item[data-len="l"]{--adv-cut:8px}.live-workspace .advice-v3-item[data-len="xl"]{--adv-cut:12px}
+.live-workspace .advice-v3-item .a-quote{font-size:max(var(--adv-min),calc(var(--adv) - var(--adv-cut)));line-height:1.45}
+/* 为什么这样说: one line with its opening words; click to read the rest. */
+.live-workspace .advice-why summary{display:flex;align-items:baseline;gap:8px;list-style:none;-webkit-line-clamp:unset;overflow:hidden}
+.live-workspace .advice-why summary::-webkit-details-marker{display:none}
+.live-workspace .advice-why-label{flex:none;font-weight:700;color:var(--teal-d)}.live-workspace .advice-why-label::before{content:"▸ "}
+.live-workspace .advice-why[open] .advice-why-label::before{content:"▾ "}
+.live-workspace .advice-why-preview{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#416c66;font-weight:400}
+.live-workspace .advice-why[open] .advice-why-preview{display:none}
+/* C2: reading hold and the queued-card prompt. */
+.live-workspace .advice-body.is-holding{box-shadow:inset 0 0 0 2px #9fdccd}
+/* 陪伴带播: encouragement first (warm), then the topic line, then numbered steps. */
+.live-workspace .advice-companion .advice-cheer{margin:0 4px 6px;padding:8px 12px;border-radius:10px;background:#fff6e5;color:#8a5a12;font-size:16px;line-height:1.6;font-weight:600}
+.live-workspace .advice-steps{margin:6px 4px 0;padding:0;list-style:none;display:grid;gap:6px}
+.live-workspace .advice-steps li{display:flex;gap:10px;align-items:baseline;font-size:17px;line-height:1.55;color:#0f2433}
+.live-workspace .advice-steps b{flex:none;padding:1px 8px;border-radius:999px;background:#d6f3ec;color:var(--teal-d);font-size:13px}
+/* B3: stop sits apart from the other controls; first click arms it in place. */
+.live-workspace-controls .live-stop-btn{margin-left:10px}.btn.live-stop-btn{background:#fff;color:#c2394b;border:1.5px solid #e58b97}
+.btn.live-stop-btn:hover:not(:disabled){background:#fff1f3}
+.btn.live-stop-btn.armed{background:#d64357;color:#fff;border-color:#d64357}
+/* 建议 多 / 标准 / 少 */
+.live-workspace .live-density{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.live-workspace .live-density>span{font-weight:700;margin-right:4px}.live-workspace .live-density .chip-btn.on{background:var(--teal-l);border-color:#29b9a8;color:var(--teal-d);font-weight:700}.live-workspace .live-density small{flex-basis:100%;color:var(--muted);font-size:12px}
+/* Gifts: say plainly when only part of them can be seen. */
+.live-workspace .live-gift-full{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--green-l,#e7f6ec);color:#1f7a3f;font-weight:700}.live-workspace .live-gift-partial{position:relative;font-size:12px}.live-workspace .live-gift-partial summary{cursor:pointer;list-style:none;padding:2px 8px;border-radius:999px;background:var(--amber-l);color:#925810;font-weight:700}.live-workspace .live-gift-partial summary::-webkit-details-marker{display:none}
+.live-workspace .live-gift-partial-pop{position:absolute;z-index:9;left:0;top:26px;width:min(280px,70vw);padding:12px;border-radius:10px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);font-size:14px;line-height:1.6}.live-workspace .live-gift-partial-pop p{margin:0 0 8px}
+/* 自己人 / 迎宾 / 场控 */
+.live-workspace .ev{-webkit-touch-callout:none}@media(hover:none){.live-workspace .live-events-card .ev{-webkit-user-select:none;user-select:none}}
+.live-workspace .ev-role{display:inline-block;margin-left:6px;padding:0 6px;border-radius:6px;font-size:12px;font-weight:600;background:#eef1f4;color:#5b6b78;vertical-align:1px}
+.live-workspace .ev-role-tag-insider{background:#e6f0ff;color:#2f5aa8}
+.live-workspace .ev[class*="ev-role-"] .ev-text{color:var(--muted)}
+.live-workspace .ev-mark-menu{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;padding:8px;border-radius:10px;background:#f4f8fb;border:1px solid var(--line)}.live-workspace .ev-mark-menu small{flex-basis:100%;color:var(--muted);font-size:12px}
+@media(min-width:761px) and (max-width:1099px){.live-workspace-grid,.live-workspace-grid.has-questions{grid-template-rows:auto}.live-workspace .live-speech-card,.live-workspace .live-events-card{height:380px}.live-workspace .advice-card{max-height:none}}
+@media(max-width:760px){
+ /* Phone order (H2): PK / 节奏 → 建议 → 指标 → 互动 → 问题 → 转写; the picture folds to one line. */
+ .live-workspace .phase-card{order:0}
+ .live-workspace .advice-card{order:1;height:auto;min-height:240px}
+ .live-workspace .metric-row{order:2}
+ .live-workspace .live-events-card{order:3;height:320px}
+ .live-workspace .live-questions-card{order:4}
+ .live-workspace .live-speech-card,.live-workspace .has-questions .live-speech-card{order:5;height:280px}
+ .live-workspace .video-card{order:6;width:auto;align-self:stretch}
+ .live-workspace .video-card:not(.video-open) .video-stage{display:none}
+ .live-workspace .video-card.video-open .video-stage{width:180px;max-height:none}
+ .live-workspace .live-video-toggle{display:inline-flex;margin:8px 10px 0}
+ .live-workspace-controls .live-stop-btn{margin-left:0}
+ .live-workspace .advice-v3-item{--adv-min:18px}
+ .live-workspace .live-gift-partial-pop{left:50%;transform:translateX(-50%);width:min(280px,calc(100vw - 40px))}
+ /* Phone touch targets ≥44px. */
+ .live-workspace .chip-btn,.live-workspace .ev-pri,.live-workspace .tool-btn,.live-workspace .advice-next{min-height:44px}
+ .live-workspace .tool-btn.sq{width:44px}
+ .live-workspace .advice-why summary{min-height:44px;align-items:center}
+}
+.live-workspace .live-questions-card,.live-workspace .live-text-card.live-questions-card{min-height:0}
+/* H2: every control on the phone live page is at least 44px tall. */
+@media(max-width:760px){.live-workspace button,.live-workspace .btn{min-height:44px}.live-workspace .live-info>summary,.live-workspace .live-gift-partial>summary{min-height:44px;display:inline-flex;align-items:center}}
+@media(max-width:760px){body[data-route="live"] .live-workspace .feed-summary .chip-btn{min-height:44px}}
+/* J1: on the phone live page the assistant is a small round button so it covers as little of the cards as possible (its name stays for screen readers). */
+@media(max-width:760px){body[data-route="live"] .ast-launcher.compact{padding:5px;border-radius:50%;min-height:46px;min-width:46px;justify-content:center}body[data-route="live"] .ast-launcher.compact b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+
+/* ---- R2 陪跑线 batch 1: K1 banner, K2/D4 one card on stage, K3/F2 one amber notice ---- */
+/* K1: the status stack never clips (no inner scroll box); the end-of-session banner is outside it, first in the page. */
+.live-workspace .live-review-banner{flex:none;margin:0;padding:12px 16px;border-color:#b9e7dc;background:var(--teal-ll,#f1fbf9)}
+.live-workspace .live-review-banner .btn{flex:none;white-space:nowrap}
+.live-workspace .live-status-stack .alert>span,.live-workspace .live-status-stack .alert>div{min-width:0;flex:1}
+/* K2: the card on stage keeps its height, so what is below it (待点名) does not move when cards change. */
+.live-workspace .advice-body,.live-workspace .has-questions .advice-body{min-height:280px}
+.live-workspace .advice-card>.rollcall{flex:none;max-height:none;margin:10px 0 0}
+.live-workspace .advice-v3-item{animation:advFadeIn var(--dur-3) ease-out both}
+@keyframes advFadeIn{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.live-workspace .advice-v3-item{animation:none}}
+/* D4: the next card waits in the footer row (always present), with a small protection ring. */
+.live-workspace .advice-v3-item .advice-foot{display:flex;align-items:center;flex-wrap:wrap}
+.live-workspace .advice-next{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:3px 10px;border:1px solid #cfe3de;border-radius:999px;background:#fff;color:var(--muted);font-size:14px;cursor:pointer}
+.live-workspace .advice-next.ready{border-color:#29b9a8;color:var(--teal-d);font-weight:700;background:var(--teal-ll,#f1fbf9)}
+.live-workspace .protect-ring{flex:none;transform:rotate(-90deg)}
+.live-workspace .protect-ring circle{fill:none;stroke-width:2.5}
+.live-workspace .protect-ring-track{stroke:#e2ece9}.live-workspace .protect-ring-left{stroke:#29b9a8;transition:stroke-dashoffset var(--dur-tick) linear}
+.live-workspace .live-switch-mode{margin-top:2px}
+@media(max-width:760px){.live-workspace .advice-body,.live-workspace .has-questions .advice-body{min-height:240px}.live-workspace .live-review-banner{padding:12px}.live-workspace .advice-next{min-height:44px}}
+/* K1: before start / after stop (no questions card) the interactions column already fills column 2,
+   so the advice card stays in column 1 instead of spanning under it. */
+@media(min-width:1100px){.live-workspace .live-workspace-grid:not(.has-questions) .advice-card{grid-area:1 / 1 / 2 / 2}}
+/* The feedback buttons and small chips keep their words on one line (390: they used to squeeze to one character per line). */
+.live-workspace .advice-v3-item .advice-foot .fb{flex:none;display:flex;gap:6px;margin-left:auto}
+.live-workspace .advice-v3-item .advice-foot .fb .chip-btn,.live-workspace .advice-next,.live-workspace .phase-summary>.chip-btn{flex:none;white-space:nowrap}
+@media(max-width:760px){.live-workspace .advice-v3-item .advice-foot .fb{margin-left:0}}
+/* .page 的入场动画带 transform，动画期间会让 position:fixed 的「陪跑设置」面板以本页为定位基准（390 宽时贴左边）。陪跑页只淡入，不位移。 */
+.page.live-workspace{animation:none}
+/* 已登录、正在等第一条礼物是正常状态，用中性色，不用提醒色。 */
+.live-workspace .live-gift-partial.is-waiting summary{background:var(--surface-2,#eef2f5);color:var(--muted,#5b7486);font-weight:600}
+/* 试看停止后，提示条里两个按钮并排（主按钮「接入我自己的账号」在前）。 */
+.live-workspace .live-review-banner .live-review-actions{display:flex;flex-wrap:wrap;gap:8px;flex:none}
