@@ -144,7 +144,8 @@ def test_nothing_is_readable_without_a_session(tmp_path):
             for method in ("GET", "POST", "DELETE"):
                 answer = await client.request(method, path, json={})
                 assert answer.status_code == 404, (method, path)
-                assert "138" not in answer.text
+                # Not just "138": a random trace id may contain it.
+                assert not any(n in answer.text for n in (USER, ADMIN, "138****"))
 
     use(app, scenario)
 
